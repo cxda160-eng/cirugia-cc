@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>try{if(!localStorage.getItem("cc_theme_v2")){localStorage.setItem("cc_theme",'"light"');localStorage.setItem("cc_theme_v2","1");}var t=JSON.parse(localStorage.getItem("cc_theme")||'"light"');if(t!=="auto")document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -2180,14 +2181,14 @@ function openUCI(id){uciSel=id;showView("uci");renderUCI();if(location.hash!=="#
 /* ---------- favoritas, recientes, tema, impresión ---------- */
 let favs=new Set(store.get("cc_fav",[]));
 function pushRecent(id){const r=store.get("cc_recent",[]).filter(x=>x!==id);r.unshift(id);store.set("cc_recent",r.slice(0,6));}
-const THEMES=["auto","light","dark"], THN={auto:"automático (según el sistema)",light:"claro",dark:"oscuro"};
+const THEMES=["light","dark","auto"], THN={auto:"automático (según el sistema)",light:"claro",dark:"oscuro"};
 function applyTheme(){
-  const t=store.get("cc_theme","auto"), R=document.documentElement;
+  const t=store.get("cc_theme","light"), R=document.documentElement;
   if(t==="auto") delete R.dataset.theme; else R.dataset.theme=t;
   const b=$("#themebtn"); if(b){b.textContent=t==="dark"?"☾":t==="light"?"☀":"◐";b.title="Tema: "+THN[t];b.setAttribute("aria-label","Cambiar tema (actual: "+THN[t]+")");}
   const m=document.querySelector('meta[name="theme-color"]'); if(m){const c=getComputedStyle(R).getPropertyValue("--panel").trim();if(c)m.setAttribute("content",c);}
 }
-function cycleTheme(){const t=store.get("cc_theme","auto");store.set("cc_theme",THEMES[(THEMES.indexOf(t)+1)%3]);applyTheme();if($("#v-sc").classList.contains("active"))renderSch();}
+function cycleTheme(){const t=store.get("cc_theme","light");store.set("cc_theme",THEMES[(THEMES.indexOf(t)+1)%3]);applyTheme();if($("#v-sc").classList.contains("active"))renderSch();}
 function printFicha(){
   document.querySelectorAll("#detail details").forEach(d=>d.open=true);
   document.body.classList.add("printing");
@@ -2528,7 +2529,7 @@ if(CC.some(c=>c.id===startId)||startId==="procedimientos"||startId==="apuntes"||
 else { openCC("tof",true); if(window.matchMedia("(max-width:760px)").matches) $("#v-cc").classList.remove("showdetail"); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v21" defer></script>
+<script src="data/moss.js?v=v22" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
