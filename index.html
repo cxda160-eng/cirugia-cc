@@ -1449,14 +1449,15 @@ function drawSch(st,ov){
     let out="";
     if(st.paAtr) return g("pa","Atresia pulmonar: cordón fibroso sin flujo",`<path d="M${paX} 310 L${paX} 140" stroke="var(--myo-d)" stroke-width="4" stroke-dasharray="5 4" fill="none"/>`);
     if(st.paDiv){out+=ves("pa","Tronco pulmonar (muñón cerrado)",`M${paX} 312 L${paX} 292`,pw,col.vi)+`<path d="M${paX-pw/2-3} 292 L${paX+pw/2+3} 292" stroke="var(--metal)" stroke-width="3"/>`;out+=ves("pa","Arteria pulmonar distal",`M${paX} 252 L${paX} 135`,pw,col.pa);}
-    else out+=(st.paGraft?graft("pa","Homoinjerto en posición pulmonar (Ross)",`M${paX} 312 L${paX} 135`,pw,col.pa):ves("pa",st.sw?"Neopulmonar (tronco pulmonar)":"Tronco de la arteria pulmonar",`M${paX} 312 L${paX} 135`,pw,col.pa))+cusps(paX);
+    else out+=(st.paGraft?graft("pa",st.ross?"Homoinjerto en posición pulmonar (Ross)":"Homoinjerto / conducto valvulado en posición pulmonar",`M${paX} 312 L${paX} 135`,pw,col.pa):ves("pa",st.sw?"Neopulmonar (tronco pulmonar)":"Tronco de la arteria pulmonar",`M${paX} 312 L${paX} 135`,pw,col.pa))+cusps(paX);
     if(st.pvBalloon){out+=g("pvballoon","Balón de valvuloplastia inflado en la válvula pulmonar",`<path d="M100 480 L100 262 Q100 250 160 256 Q 250 300 250 360 Q 262 400 ${paX} 340 L${paX} 250" stroke="var(--metal)" stroke-width="2" fill="none"/><rect x="${paX-12}" y="262" width="24" height="56" rx="11" fill="#fff" fill-opacity=".9" stroke="var(--metal)" stroke-width="2"/>`);lbl(paX-18,250,"balón","end");ring("pvballoon",paX,290,34);}
     if(st.pst){out+=`<polygon points="${paX-pw/2-3},280 ${paX-pw/2+4},295 ${paX-pw/2-3},310" fill="var(--panel)"/><polygon points="${paX+pw/2+3},280 ${paX+pw/2-4},295 ${paX+pw/2+3},310" fill="var(--panel)"/>`;ring("pst",paX,295,24);}
     if(st.tap){out+=g("tap","Parche transanular",`<path d="M${paX+pw/2+3} 314 L${paX+pw/2+3} 238" stroke="var(--patch)" stroke-width="6" stroke-linecap="round"/>`);ring("tap",paX+pw/2,276,44);}
     return out;
   };
   const vcs=()=>st.warden?ves("vcs","VCS craneal anastomosada a la orejuela derecha (Warden)","M180 0 L180 96 Q180 152 156 196",16,col.vcs)+ves("vcsst","Muñón de VCS que recibe la vena anómala; se conduce a la AI por la CIA","M180 128 L180 204",14,col.pv)+`<path d="M166 112 L194 112" stroke="var(--metal)" stroke-width="4"/>`:ves("vcs",st.glenn?"Vena cava superior anastomosada a la rama derecha (Glenn)":"Vena cava superior",st.glenn?"M180 0 L180 135":"M180 0 L180 204",16,col.vcs);
-  const vci=()=>st.fontan?graft("fontan","Conducto de Fontan extracardíaco (VCI → rama pulmonar)","M100 480 L100 162 Q100 135 127 135",18,col.vci):ves("vci","Vena cava inferior","M100 480 L100 265 Q100 250 154 250",18,col.vci);
+  const vci=()=>st.azy?((st.fontan?graft("fontan","Conducto de venas suprahepáticas → rama pulmonar (completa el Fontan)","M124 480 L124 162 Q124 135 151 135",14,col.vci):ves("hep","Venas suprahepáticas: drenan directo en la AD","M124 480 L124 296 Q124 262 156 262",12,col.vci))
+      +ves("azy","Continuación ácigos de la VCI interrumpida → VCS","M66 480 L66 72 Q66 40 98 40 L172 40",10,col.vci)):st.fontan?graft("fontan","Conducto de Fontan extracardíaco (VCI → rama pulmonar)","M100 480 L100 162 Q100 135 127 135",18,col.vci):ves("vci","Vena cava inferior","M100 480 L100 265 Q100 250 154 250",18,col.vci);
   const aorta=()=>{
     let out="";
     if(st.dblArch){
@@ -1523,12 +1524,34 @@ function drawSch(st,ov){
   // VD de doble cámara
   if(st.rvBand===1){s+=g("rvband","Banda muscular anómala: separa la cámara proximal (alta presión) del infundíbulo distal",`<path d="M262 334 C 288 376, 318 382, 338 372" stroke="var(--myo-d)" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M262 334 C 288 376, 318 382, 338 372" stroke="var(--myo)" stroke-width="6" fill="none" stroke-linecap="round"/>`);lbl(298,404,"banda muscular");ring("rvband",300,360,40);}
   if(st.rvBand===2){s+=g("rvband","Bandas musculares resecadas",`<path d="M262 334 C 288 376, 318 382, 338 372" stroke="var(--myo-d)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>`);lbl(298,404,"resección");ring("rvband",300,360,40);}
+
+  // ventana aortopulmonar
+  if(st.apw===1){s+=ves("apw","Ventana aortopulmonar: comunicación entre aorta ascendente y tronco pulmonar",`M${paX+12} 166 L${aoX-12} 166`,18,col.cia||"M");lbl((paX+aoX)/2,152,"ventana AP");ring("apw",(paX+aoX)/2,166,30);}
+  if(st.apw===2){s+=g("apw","Parche de cierre de la ventana aortopulmonar",`<path d="M${(paX+aoX)/2} 152 L${(paX+aoX)/2} 180" stroke="var(--patch)" stroke-width="9" stroke-linecap="round"/>`);lbl((paX+aoX)/2,148,"parche");ring("apw",(paX+aoX)/2,166,28);}
+  // cor triatriatum
+  if(st.cortri===1){s+=g("membr","Membrana del cor triatriatum: separa la cámara de las venas pulmonares de la aurícula izquierda verdadera",`<path d="M364 234 Q400 246 440 236 M462 236 Q510 248 546 232" stroke="var(--myo-d)" stroke-width="5" fill="none" stroke-linecap="round"/>`);lbl(455,226,"membrana (orificio)");ring("membr",455,238,48);}
+  if(st.cortri===2){s+=g("membr","Membrana resecada",`<path d="M364 234 Q400 246 440 236 M462 236 Q510 248 546 232" stroke="var(--myo-d)" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>`);lbl(455,226,"membrana resecada");ring("membr",455,238,48);}
+  // estenosis de venas pulmonares
+  if(st.pvSten===1){s+=g("pvst","Estenosis de las venas pulmonares en su entrada a la AI",`<circle cx="374" cy="202" r="8" fill="none" stroke="var(--myo-d)" stroke-width="5"/><circle cx="552" cy="198" r="8" fill="none" stroke="var(--myo-d)" stroke-width="5"/>`);lbl(374,186,"estenosis");lbl(560,186,"estenosis");ring("pvst",374,202,20);ring("pvst",552,198,20);}
+  if(st.pvSten===2){s+=g("pvst","Reparación sin sutura: parche de pericardio suturado a la pared auricular, sin tocar las venas",`<path d="M352 214 Q 352 178 392 186 L404 200" stroke="var(--patch)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M572 214 Q 576 178 540 184 L530 198" stroke="var(--patch)" stroke-width="6" fill="none" stroke-linecap="round"/>`);lbl(372,172,"pericardio");lbl(560,172,"pericardio");ring("pvst",380,200,26);ring("pvst",550,198,26);}
+  // estenosis supravalvular aórtica
+  if(st.supra===1){const hw=13;s+=g("supra","Estenosis supravalvular aórtica (unión sinotubular en reloj de arena)",`<polygon points="${aoX-hw-3},252 ${aoX-hw+6},264 ${aoX-hw-3},276" fill="var(--panel)"/><polygon points="${aoX+hw+3},252 ${aoX+hw-6},264 ${aoX+hw+3},276" fill="var(--panel)"/>`);lbl(aoX+24,268,"supravalvular","start");ring("supra",aoX,264,24);}
+  if(st.supra===2){s+=g("supra","Aortoplastia con parche en Y invertida (Doty)",`<path d="M${aoX} 236 L${aoX} 262 M${aoX} 262 L${aoX-9} 292 M${aoX} 262 L${aoX+9} 292" stroke="var(--patch)" stroke-width="5" fill="none" stroke-linecap="round"/>`);lbl(aoX+22,262,"parche (Doty)","start");ring("supra",aoX,264,30);}
+  // membrana subaórtica
+  if(st.subAo===1){s+=g("subao","Membrana subaórtica (rodete fibromuscular debajo de la válvula)",`<path d="M366 330 L404 322" stroke="var(--myo-d)" stroke-width="6" stroke-linecap="round"/><path d="M462 320 L428 324" stroke="var(--myo-d)" stroke-width="6" stroke-linecap="round"/>`);lbl(470,342,"membrana subaórtica","start");ring("subao",415,326,34);}
+  if(st.subAo===2){s+=g("subao","Resección de la membrana y miectomía septal",`<path d="M366 330 L404 322 M462 320 L428 324" stroke="var(--myo-d)" stroke-width="1.5" stroke-dasharray="3 3"/>`);lbl(470,342,"resección + miectomía","start");ring("subao",415,326,34);}
+  // valvuloplastia aórtica con balón (retrógrada)
+  if(st.avBal){s+=g("avbal","Balón de valvuloplastia aórtica inflado (vía retrógrada femoral)",`<path d="M640 480 L640 75 Q640 45 610 45 L${aoX+35} 45 Q${aoX} 45 ${aoX} 80 L${aoX} 300" stroke="var(--metal)" stroke-width="2" fill="none"/><rect x="${aoX-12}" y="282" width="24" height="52" rx="11" fill="#fff" fill-opacity=".9" stroke="var(--metal)" stroke-width="2"/>`);lbl(aoX+22,300,"balón","start");ring("avbal",aoX,306,32);}
+  // vía aérea comprimida (válvula pulmonar ausente)
+  if(st.bronchi){s+=g("bronq","Bronquios comprimidos por las ramas pulmonares aneurismáticas",`<path d="M350 0 L350 92 M350 92 Q300 112 210 150 M350 92 Q400 112 500 150" stroke="#9aa6b6" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85"/><path d="M200 154 L222 146 M488 146 L510 154" stroke="var(--myo-d)" stroke-width="4"/>`);lbl(350,104,"bronquios");ring("bronq",210,150,22);ring("bronq",500,150,22);}
+  if(st.apvNoValve){s+=`<rect x="${paX-16}" y="302" width="32" height="22" fill="${C(col.pa)}"/>`;lbl(paX-24,300,"sin válvula","end");}
   if(st.fenestr){s+=ves("fen","Fenestración (conducto → aurícula)","M110 262 L152 262",5,"M");ring("fen",128,262,18);}
 
   // etiquetas de vasos
   lbl(192,20,"VCS","start");
   if(st.fontan) lbl(90,305,"Fontan","end"); else lbl(112,472,"VCI","start");
-  if(st.glenn) lbl(192,122,"Glenn","start");
+  if(st.glenn) lbl(192,122,st.azy?"Kawashima":"Glenn","start");
+  if(st.azy){lbl(60,468,"ácigos","end");lbl(130,476,st.fontan?"conducto":"suprahepáticas","start");}
   lbl(628,420,"Ao desc","end");
   if(nw){lbl(273,175,"Neoaorta","end");lbl(427,175,"Ao nativa","start");}
   else if(tr){lbl(372,175,st.trSep?"Ao":"Tronco común","start");if(st.trSep)lbl(240,128,"ramas AP");}
@@ -1682,6 +1705,51 @@ Object.assign(POSTOP,{
  dcvd:{e:["Caída del gradiente intraventricular"],v:["Bloqueo AV completo (resección cerca del sistema de conducción y cierre de la CIV)","CIV residual","Membrana subaórtica asociada"],m:["Cables de marcapasos","Eco antes del alta y seguimiento del TSVI"]}
 });
 SCHGR.ramas="Cateterismo";
+SCH.push(
+{id:"ventana",n:"Cierre de ventana aortopulmonar",cc:["ventana"],steps:[
+ {t:"Ventana aortopulmonar",sat:"Cortocircuito I → D grande · hiperflujo pulmonar",x:"Comunicación entre la aorta ascendente y el tronco pulmonar, por encima de dos válvulas semilunares separadas (a diferencia del truncus). Insuficiencia cardíaca precoz e hipertensión pulmonar.",st:{apw:1,fade:["pa"],col:{pa:"M",vd:"D",ad:"D"},hi:["apw"]}},
+ {t:"Cierre con parche",sat:"Con CEC, en las primeras semanas o meses",x:"A través de la aorta (o de la propia ventana) se cierra el defecto con un parche, cuidando los ostia coronarios y el origen de la rama derecha. Algunas ventanas pequeñas se cierran con dispositivo.",st:{apw:2,fade:["pa"],hi:["apw"]}}]},
+{id:"cortri",n:"Resección de la membrana del cor triatriatum",cc:["cortri"],steps:[
+ {t:"Cor triatriatum sinistrum",sat:"Obstrucción al retorno venoso pulmonar",x:"Una membrana divide la aurícula izquierda: la cámara posterosuperior recibe las venas pulmonares y se comunica con la AI verdadera (con la orejuela y la mitral) por un orificio a menudo restrictivo. Clínica parecida a la estenosis mitral o a la obstrucción venosa pulmonar.",st:{cortri:1,view:[0.2,2.35],col:{pv:"O"},hi:["membr"]}},
+ {t:"Resección de la membrana",sat:"Con CEC · excelente pronóstico",x:"Por la AD y el septo, o por la AI, se reseca toda la membrana cuidando la mitral y las venas pulmonares. La recurrencia es rara.",st:{cortri:2,view:[0.2,2.35],hi:["membr"]}}]},
+{id:"evp",n:"Estenosis de venas pulmonares: reparación sin sutura",cc:["evp"],steps:[
+ {t:"Estenosis de venas pulmonares",sat:"Hipertensión pulmonar progresiva",x:"Estrechez de una o varias venas en su unión con la AI, congénita o tras la reparación de un DVPAT. Tiende a progresar por proliferación miofibroblástica hacia el interior del pulmón.",st:{pvSten:1,view:[0.2,2.35],hi:["pvst"]}},
+ {t:"Reparación sin sutura (sutureless)",sat:"Con CEC · riesgo de recurrencia",x:"Se resecan las zonas estenóticas y se sutura un parche de pericardio (o la pared auricular) al pericardio vecino, sin suturar directamente el endotelio de las venas, para disminuir la reestenosis. Pueden requerirse stents y reintervenciones.",st:{pvSten:2,view:[0.2,2.35],hi:["pvst"]}}]},
+{id:"esupra",n:"Aortoplastia supravalvular (Doty)",cc:["esupra"],steps:[
+ {t:"Estenosis aórtica supravalvular",sat:"Gradiente sistólico · hipertrofia del VI",x:"Estrechez en reloj de arena a nivel de la unión sinotubular, típica del síndrome de Williams (deleción del gen de la elastina). Puede afectar los ostia coronarios y asociarse a estenosis de ramas pulmonares.",st:{supra:1,fade:["pa"],hi:["supra"]}},
+ {t:"Aortoplastia con parche en Y invertida",sat:"Con CEC",x:"Doty: incisión en Y invertida hacia dos senos y parche en forma de pantalón. Brom: parches en los tres senos para una reconstrucción simétrica. Revisar y liberar los ostia coronarios.",st:{supra:2,fade:["pa"],hi:["supra"]}}]},
+{id:"subao",n:"Resección de membrana subaórtica",cc:["esubao"],steps:[
+ {t:"Membrana subaórtica",sat:"Gradiente subaórtico progresivo",x:"Rodete fibromuscular circunferencial por debajo de la válvula aórtica. El chorro turbulento daña la válvula y produce insuficiencia aórtica.",st:{subAo:1,fade:["pa"],hi:["subao"]}},
+ {t:"Resección + miectomía",sat:"Con CEC, a través de la válvula aórtica",x:"Se reseca la membrana completa y, en general, se agrega una miectomía septal para disminuir la recurrencia (que sigue siendo frecuente). Cuidado con el haz de His y la valva anterior mitral.",st:{subAo:2,fade:["pa"],hi:["subao"]}}]},
+{id:"avbal",n:"Valvuloplastia aórtica con balón",cc:["eao"],steps:[
+ {t:"Estenosis aórtica valvular",sat:"Gradiente alto · hipertrofia del VI",x:"Válvula engrosada y a menudo bicúspide o unicúspide. En el neonato crítico la circulación sistémica puede depender del ductus.",st:{as:1,fade:["pa"],hi:["as"]}},
+ {t:"Balón inflado en la válvula",sat:"Cateterismo · balón 0,8-1,0 × anillo",x:"Por vía retrógrada (arteria femoral, carótida o umbilical en el neonato) se cruza la válvula y se infla el balón. Objetivo: aliviar el gradiente sin provocar insuficiencia aórtica significativa.",st:{as:1,avBal:1,fade:["pa"],hi:["avbal"]}},
+ {t:"Resultado",sat:"Gradiente residual bajo",x:"La reestenosis y la insuficiencia aórtica progresiva son frecuentes: muchos pacientes necesitan nuevas dilataciones, reparación valvular o Ross en la evolución.",st:{fade:["pa"],hi:["sv"]}}]},
+{id:"apvrep",n:"Fallot con válvula pulmonar ausente",cc:["apv"],steps:[
+ {t:"Anatomía",sat:"Dificultad respiratoria · SatO₂ variable",x:"Fallot con un anillo pulmonar de tejido rudimentario, sin valvas funcionantes: insuficiencia pulmonar libre y dilatación aneurismática del tronco y las ramas, que comprimen la tráquea y los bronquios (traqueobroncomalacia).",st:{anat:"tof",civ:1,paw:44,brw:30,apvNoValve:1,bronchi:1,col:{ad:"D",vd:"D",ao:"M",ai:"O",vi:"O",pa:"D"},hi:["pa","bronq"]}},
+ {t:"Reparación",sat:"Con CEC",x:"Cierre de la CIV, reducción (plicatura) del tronco y las ramas o maniobra de Lecompte para alejarlas de la vía aérea, y colocación de una válvula pulmonar (homoinjerto o conducto valvulado).",st:{anat:"tof",civPatch:1,paw:24,brw:16,paGraft:1,hi:["patch","pa"]}}]},
+{id:"dsvdciv",n:"DSVD tipo CIV: túnel intraventricular",cc:["dsvd"],steps:[
+ {t:"DSVD con CIV subaórtica",sat:"Fisiología de CIV grande · hiperflujo",x:"Ambas grandes arterias nacen del VD; la CIV está debajo de la aorta y no hay estenosis pulmonar: se comporta como una CIV grande con hiperflujo pulmonar.",st:{anat:"tof",civ:1,paw:26,col:{ad:"D",vd:"M",ao:"M",ai:"O",vi:"O",pa:"M"},hi:["civ"]}},
+ {t:"Túnel VI → aorta",sat:"Con CEC · reparación biventricular",x:"Se construye un túnel con un parche que conduce la sangre del VI a la aorta a través de la CIV; si la CIV es restrictiva, se amplía para evitar obstrucción subaórtica.",st:{anat:"tof",tunnel:1,paw:26,hi:["tunnel"]}}]},
+{id:"kawashima",n:"Heterotaxia: VCI interrumpida y Kawashima",cc:["heterotaxia","vsist"],steps:[
+ {t:"VCI interrumpida con continuación ácigos",sat:"Típica del isomerismo izquierdo",x:"El segmento hepático de la VCI falta: el retorno de la mitad inferior sube por la ácigos hasta la VCS, y las venas suprahepáticas drenan directo en la aurícula. Se asocia a corazones univentriculares, bloqueo AV y poliesplenia.",st:{azy:1,view:[0.1,1.35],col:{ad:"M",vd:"M",ai:"M",vi:"M",ao:"M",pa:"M"},hi:["azy","hep"]}},
+ {t:"Kawashima",sat:"Glenn que lleva casi todo el retorno sistémico",x:"La VCS (que recibe la ácigos) se anastomosa a la rama pulmonar: llega a los pulmones todo el retorno salvo el hepático. Riesgo de fístulas arteriovenosas pulmonares porque la sangre hepática no pasa por los pulmones.",st:{azy:1,glenn:1,col:{ad:"M",vd:"M",ai:"M",vi:"M",ao:"M",pa:"D"},hi:["vcs","azy"]}},
+ {t:"Completar el Fontan (venas hepáticas)",sat:"Desaparecen las fístulas AV pulmonares",x:"Se conectan las venas suprahepáticas a la arteria pulmonar con un conducto: el 'factor hepático' vuelve a los pulmones y las fístulas arteriovenosas suelen regresar.",st:{azy:1,glenn:1,fontan:1,col:{ad:"O",vd:"O",ai:"O",vi:"O",ao:"O",pa:"D"},hi:["fontan"]}}]}
+);
+Object.assign(POSTOP,{
+ ventana:{e:["Caída de las presiones pulmonares tras el cierre"],v:["Crisis de hipertensión pulmonar","Obstrucción de la rama derecha o de un ostium coronario por el parche","Defecto residual"],m:["Medidas antiHTP en las primeras 24-48 h","Eco: ramas y coronarias"]},
+ cortri:{e:["Descenso rápido de la presión pulmonar"],v:["Membrana residual","Lesión mitral","Arritmias auriculares"],m:["Eco antes del alta"]},
+ evp:{e:["Mejoría de la presión pulmonar si no hay enfermedad distal"],v:["Reestenosis (frecuente)","Crisis de hipertensión pulmonar","Hemoptisis"],m:["Eco y cateterismo seriados","Algunos centros agregan tratamiento antiproliferativo"]},
+ esupra:{e:["Caída del gradiente"],v:["Isquemia coronaria (ostia comprometidos)","Estenosis residual","Insuficiencia aórtica"],m:["ECG y troponina seriados","Precaución anestésica en Williams (riesgo de paro)"]},
+ subao:{e:["Caída del gradiente subaórtico"],v:["BAV completo","CIV iatrogénica por la miectomía","Lesión de la valva mitral","Recurrencia de la membrana"],m:["Cables de marcapasos","Seguimiento ecográfico de por vida"]},
+ avbal:{e:["Alta en 24-48 h"],v:["Insuficiencia aórtica aguda","Lesión de la arteria femoral (pulso, perfusión del miembro)","Arritmias"],m:["Control del pulso y la perfusión del miembro","Eco antes del alta"]},
+ apvrep:{e:["Mejoría de la mecánica ventilatoria"],v:["Ventilación prolongada por traqueobroncomalacia","Disfunción del VD","Obstrucción del conducto"],m:["Ventilación cuidadosa; a veces posición prona","Broncoscopía si no progresa el destete"]},
+ dsvdciv:{e:["Ritmo sinusal, buena función biventricular"],v:["Obstrucción subaórtica (túnel)","CIV residual","BAV completo"],m:["Eco: gradiente del túnel","Cables de marcapasos"]},
+ kawashima:{e:["Presión venosa en territorio superior de 12-15 mmHg"],v:["Fístulas arteriovenosas pulmonares (desaturación progresiva)","Derrames","Bloqueo AV y disfunción sinusal (isomerismo izquierdo)"],m:["Completar el Fontan hepático cuando aparecen fístulas","Marcapasos si hay bloqueo"]}
+});
+SCHGR.avbal="Cateterismo";
+QIMG.push(["ventana",0,"Ventana aortopulmonar"],["cortri",0,"Cor triatriatum"],["evp",0,"Estenosis de venas pulmonares"],["esupra",0,"Estenosis aórtica supravalvular"],["subao",0,"Membrana subaórtica"],["apvrep",0,"Fallot con válvula pulmonar ausente"],["kawashima",0,"VCI interrumpida con continuación ácigos"]);
+
 QIMG.push(["vcsi",0,"VCS izquierda persistente"],["ramas",0,"Estenosis de ramas pulmonares"],["dcvd",0,"VD de doble cámara"]);
 
 QIMG.push(["cia",1,"Cierre de CIA con dispositivo"],["cav",0,"Canal AV completo"],["ross",1,"Operación de Ross"],["alcapa",0,"ALCAPA"],["iaa",0,"Interrupción del arco aórtico"],["starnes",1,"Operación de Starnes"],["anillo",0,"Doble arco aórtico"],["warden",0,"CIA seno venoso con DVPAP"],["valvpl",1,"Valvuloplastia pulmonar con balón"]);
@@ -1771,7 +1839,7 @@ function renderSch(){
   $("#sprev").disabled=sch.i===0;
   $("#snext").disabled=sch.i===P.steps.length-1;
   if(!view3d) $("#pname").innerHTML="Tocá una estructura para ver su nombre.";
-  if(view3d){ if(T3) build3D(); else render3D(); }
+  if(view3d){ if(T3){build3D();applyStepView();} else render3D(); }
   const links=P.cc.map(id=>CC.find(c=>c.id===id)).filter(Boolean);
   $("#schlinks").innerHTML="Ver ficha: "+links.map(c=>`<a href="#${c.id}" data-go="${c.id}">${esc(c.n)}</a>`).join(" · ");
   document.querySelectorAll("#schlinks [data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();stopPlay();openCC(a.dataset.go);});
@@ -1897,6 +1965,9 @@ function init3D(){
   };
   requestAnimationFrame(frame);
 }
+function applyStepView(){const st=sch.p.steps[sch.i].st,k=sch.p.id+":"+sch.i;
+  if(T3&&st.view&&T3.lastView!==k){T3.rot.x=st.view[0];T3.rot.y=st.view[1];T3.rot.vx=T3.rot.vy=0;T3.rot.idle=0;}
+  if(T3)T3.lastView=k;}
 function pick3D(e){
   const r=T3.renderer.domElement.getBoundingClientRect();
   const m=new T.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
@@ -1942,6 +2013,7 @@ function build3D(){
 
   // vaso: tubo por puntos; opciones: graft, narrow {p,r,k}, flow, wire
   function vessel(id,name,pts,r,hex,op={}){
+    if((st.fade||[]).includes(id)&&!op.mat&&!op.wire){op=Object.assign({},op,{op:.26});}
     const curve=new T.CatmullRomCurve3(pts.map(V3),false,"centripetal");
     const len=curve.getLength(), segs=Math.max(24,Math.round(len*40)), RS=20;
     const geo=new T.TubeGeometry(curve,segs,r,RS,false);
@@ -2062,7 +2134,19 @@ function build3D(){
   else if(aoPts&&st.iaa===1){vessel("ao","Aorta ascendente y arco proximal",[...aoPts.slice(0,4),[0.4,2.38,-0.3]],aoR,C(col.ao));
     vessel("iaa","Arco distal a la interrupción (recibe sangre del ductus)",[[0.6,2.39,-0.4],[0.8,2.3,-0.55],[1.02,1.85,-0.78]],aoR,C(col.desc));label("interrupción",[0.5,2.85,-0.3],.15);
     ring("sv","Válvula aórtica",aoPts[0],V3(aoPts[1]).sub(V3(aoPts[0])).toArray(),aoR*1.02,.025,valveMat());}
-  else if(aoPts){vessel("ao",aoName,aoPts,aoR,C(col.ao),{narrow:st.as?{p:V3(aoPts[0]).lerp(V3(aoPts[1]),.12).toArray(),r:.22,k:.45}:null});
+  else if(aoPts){vessel("ao",aoName,aoPts,aoR,C(col.ao),{narrow:st.as?{p:V3(aoPts[0]).lerp(V3(aoPts[1]),.12).toArray(),r:.22,k:.45}:st.supra===1?{p:V3(aoPts[0]).lerp(V3(aoPts[1]),.42).toArray(),r:.26,k:.5}:null});
+    const aoAt=u=>V3(aoPts[0]).lerp(V3(aoPts[1]),u), aoDir=V3(aoPts[1]).sub(V3(aoPts[0])).normalize();
+    const mark=(id,name,u,R)=>ring(id,name,aoAt(u).toArray(),aoDir.toArray(),R,.03,new T.MeshStandardMaterial({color:0xffc04d,emissive:new T.Color(0x553300),emissiveIntensity:.4,roughness:.4}));
+    if(st.supra===1) mark("supra","Estenosis supravalvular (unión sinotubular)",.42,aoR*.75);
+    if(st.as&&!st.avBal&&hi.has("as")) mark("as","Válvula aórtica estenótica",.1,aoR*.8);
+    if(st.supra===1) label("supravalvular",[aoAt(.42).x+0.7,aoAt(.42).y,aoAt(.42).z+0.35],.14);
+    if(st.supra===2){const f=new T.Vector3(0,0,aoR*.95);vessel("supra","Aortoplastia con parche en Y invertida (Doty)",[aoAt(.62).add(f).toArray(),aoAt(.42).add(f).toArray(),aoAt(.15).add(f).add(new T.Vector3(-0.08,0,0)).toArray()],.045,0,{mat:patchMat(),flow:false,ro:9});
+      vessel("supra","Aortoplastia con parche en Y invertida (Doty)",[aoAt(.42).add(f).toArray(),aoAt(.15).add(f).add(new T.Vector3(0.09,0,0)).toArray()],.045,0,{mat:patchMat(),flow:false,ro:9});label("parche (Doty)",[aoAt(.4).x+0.7,aoAt(.4).y,aoAt(.4).z+0.35],.14);}
+    if(st.subAo){const c=V3(aoPts[0]).sub(aoDir.clone().multiplyScalar(.16));
+      if(st.subAo===1) ring("subao","Membrana subaórtica (rodete fibromuscular)",c.toArray(),aoDir.toArray(),aoR*.62,.075,new T.MeshStandardMaterial({color:0x8f4f45,roughness:.75,emissive:new T.Color(0),emissiveIntensity:0}));
+      label(st.subAo===1?"membrana subaórtica":"resección + miectomía",[c.x+0.75,c.y-0.15,c.z+0.4],.14);}
+    if(st.avBal){const c=V3(aoPts[0]).add(aoDir.clone().multiplyScalar(.06));const m=new T.Mesh(new T.CapsuleGeometry(aoR*.92,.3,8,20),new T.MeshPhysicalMaterial({color:0xf5f5f5,roughness:.2,clearcoat:.8,transparent:true,opacity:.92,emissive:new T.Color(0),emissiveIntensity:0}));m.position.copy(c);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),aoDir);m.renderOrder=9;reg(m,"Balón de valvuloplastia aórtica inflado","avbal");
+      vessel("avbal","Catéter retrógrado (arteria femoral → aorta)",[[0.95,-1.9,-0.9],[1.05,0.2,-0.95],[1.02,1.85,-0.78],ARCH[0],aoPts[3],aoPts[2],aoPts[1],c.toArray()],.012,0,{mat:metalMat(),flow:false,noCaps:true});label("balón",[c.x+0.6,c.y-0.1,c.z+0.35],.14);}
     if(st.iaa===2){ring("iaa","Anastomosis del arco reconstruido",[0.5,2.4,-0.36],[1,0.15,-0.4],aoR+.02,.02,new T.MeshStandardMaterial({color:0x2b2f3a,emissive:new T.Color(0),emissiveIntensity:0}));label("anastomosis",[0.5,2.85,-0.3],.14);}
     if(st.ross){const a=V3(aoPts[0]),b=a.clone().lerp(V3(aoPts[1]),.38);[a,b].forEach(p=>ring("autograft","Autoinjerto pulmonar en posición aórtica (Ross)",p.toArray(),V3(aoPts[1]).sub(V3(aoPts[0])).toArray(),aoR+.02,.03,patchMat()));label("autoinjerto",[b.x+0.55,b.y,b.z+0.3],.14);}
     if(st.as) label("estenosis aórtica",[0.75,0.45,0.5],.14);
@@ -2097,9 +2181,20 @@ function build3D(){
     else{if(st.pvBalloon){const pc=new T.CatmullRomCurve3(paPts.map(V3));const c=pc.getPointAt(.1),tg=pc.getTangentAt(.1);const m=new T.Mesh(new T.CapsuleGeometry(paR*.95,.32,8,20),new T.MeshPhysicalMaterial({color:0xf5f5f5,roughness:.2,clearcoat:.8,transparent:true,opacity:.92,emissive:new T.Color(0),emissiveIntensity:0}));m.position.copy(c);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),tg);m.renderOrder=9;reg(m,"Balón de valvuloplastia inflado en la válvula pulmonar","pvballoon");
         vessel("pvballoon","Catéter de valvuloplastia",[[-0.86,-1.95,-0.35],[-0.82,-0.2,-0.2],[-0.6,0.2,0.3],[-0.35,-0.3,0.55],P0,c.toArray()],.012,0,{mat:metalMat(),flow:false,noCaps:true});label("balón",[c.x-0.5,c.y+0.2,c.z+0.2],.14);}
       vessel("pa",paName,paPts,paR,C(col.pa),{graft:!!st.paGraft,narrow:st.pst?{p:V3(paPts[0]).lerp(V3(paPts[1]),.4).toArray(),r:.3,k:.4}:null});
-      ring("pv","Válvula pulmonar",paPts[0],V3(paPts[1]).sub(V3(paPts[0])).toArray(),paR*1.02,.025,valveMat());}
+      if(!st.apvNoValve) ring("pv","Válvula pulmonar",paPts[0],V3(paPts[1]).sub(V3(paPts[0])).toArray(),paR*1.02,.025,valveMat());
+      else label("sin válvula pulmonar",[V3(paPts[0]).x-0.6,V3(paPts[0]).y-0.1,V3(paPts[0]).z+0.3],.14);}
     label(paName==="Neopulmonar"?"Neo-AP":"AP",[V3(paPts[1]).x+0.45,V3(paPts[1]).y+0.2,V3(paPts[1]).z+0.15]);
   }
+  if(st.apw===1){vessel("apw","Ventana aortopulmonar: comunicación entre aorta ascendente y tronco pulmonar",[[0.0,0.98,0.12],[0.02,0.92,0.62]],.13,C(col.cia||"M"),{noCaps:true});label("ventana AP",[-0.6,1.05,0.75],.15);}
+  if(st.apw===2){cyl("apw","Parche de cierre de la ventana aortopulmonar",[0.01,0.95,0.36],[0.01,0.95,0.40],.16,patchMat(),9);label("parche",[-0.5,1.05,0.75],.14);}
+  if(st.cortri){const mm=new T.MeshStandardMaterial({color:0x8f4f45,roughness:.7,transparent:true,opacity:st.cortri===1?.85:.35,side:T.DoubleSide,emissive:new T.Color(0),emissiveIntensity:0});
+    const m=new T.Mesh(new T.RingGeometry(st.cortri===1?.07:.36,.44,40),mm);m.position.set(0.72,0.95,-0.5);m.lookAt(new T.Vector3(0.72,1.25,0.5));m.renderOrder=7;reg(m,st.cortri===1?"Membrana del cor triatriatum (orificio restrictivo)":"Borde de la membrana resecada","membr");
+    label(st.cortri===1?"membrana":"membrana resecada",[1.4,1.5,-0.3],.14);}
+  if(st.bronchi){const tr=new T.MeshPhysicalMaterial({color:0xd5dde8,roughness:.6,transparent:true,opacity:.85,emissive:new T.Color(0),emissiveIntensity:0});
+    vessel("bronq","Tráquea",[[0.45,3.3,-0.62],[0.45,2.2,-0.62],[0.45,1.95,-0.62]],.12,0,{mat:tr,flow:false});
+    vessel("bronq","Bronquio principal derecho comprimido",[[0.45,1.95,-0.62],[0.0,1.6,-0.65],[-0.5,1.45,-0.62]],.08,0,{mat:tr,flow:false,narrow:{p:[0.0,1.6,-0.65],r:.2,k:.45}});
+    vessel("bronq","Bronquio principal izquierdo comprimido",[[0.45,1.95,-0.62],[0.9,1.65,-0.65],[1.35,1.5,-0.6]],.08,0,{mat:tr,flow:false,narrow:{p:[0.9,1.65,-0.65],r:.2,k:.45}});
+    label("bronquios comprimidos",[0.45,3.45,-0.6],.14);}
   if(st.paAtr){cyl("pa","Atresia pulmonar: cordón fibroso sin flujo",P0,[0.3,1.45,0.52],.03,new T.MeshStandardMaterial({color:0x8f4f45,roughness:.8,emissive:new T.Color(0),emissiveIntensity:0}));label("atresia AP",[0.05,1.0,0.95],.14);}
   if(tr&&!st.trSep){/* ramas desde el tronco */}
   const lpa=[B,[1.1,1.82,-0.12],[1.75,1.7,-0.45]];
@@ -2144,11 +2239,16 @@ function build3D(){
   }
   if(st.rvBand===1){cyl("rvband","Banda muscular anómala que divide el VD",[-0.8,-0.3,0.52],[0.2,-0.62,0.56],.085,new T.MeshStandardMaterial({color:0x8f4f45,roughness:.75,emissive:new T.Color(0),emissiveIntensity:0}),5);label("banda muscular",[-0.25,-0.05,1.05],.13);}
   if(st.rvBand===2) label("bandas resecadas",[-0.25,-0.05,1.05],.13);
-  if(st.fontan){vessel("vci","Vena cava inferior",[[-0.86,-1.95,-0.35],[-0.86,-0.75,-0.32]],.15,C(col.vci));
+  if(st.azy){
+    vessel("azy","Continuación ácigos de la VCI interrumpida → VCS",[[-0.5,-1.95,-1.0],[-0.58,-0.6,-1.1],[-0.68,0.8,-1.05],[-0.78,1.95,-0.78],[-0.9,2.35,-0.3],[-0.94,2.45,-0.08]],.1,C(col.vci));label("ácigos",[-0.2,-1.3,-1.25],.14);
+    if(st.fontan){vessel("fontan","Conducto de venas suprahepáticas → rama pulmonar (completa el Fontan)",[[-0.86,-1.95,-0.35],[-0.86,-0.75,-0.32],[-1.12,0.2,-0.45],[-1.15,1.0,-0.5],[-1.1,1.62,-0.48]],.13,C(col.vci),{graft:true});label("conducto hepático",[-1.85,0.4,-0.3],.14);}
+    else vessel("hep","Venas suprahepáticas: drenan directo en la AD",[[-0.86,-1.95,-0.35],[-0.84,-0.6,-0.3],[-0.82,-0.15,-0.2],[-0.78,0.35,-0.05]],.12,C(col.vci));}
+  else if(st.fontan){vessel("vci","Vena cava inferior",[[-0.86,-1.95,-0.35],[-0.86,-0.75,-0.32]],.15,C(col.vci));
     vessel("fontan","Conducto de Fontan extracardíaco (VCI → rama pulmonar)",[[-0.86,-0.75,-0.32],[-1.12,0.2,-0.45],[-1.15,1.0,-0.5],[-1.1,1.62,-0.48]],.15,C(col.vci),{graft:true});label("Fontan",[-1.75,0.4,-0.3],.15);
     if(st.fenestr) vessel("fen","Fenestración (conducto → aurícula)",[[-1.12,0.7,-0.45],[-0.85,0.72,-0.1]],.045,SATHEX.M);}
   else vessel("vci","Vena cava inferior",[[-0.86,-1.95,-0.35],[-0.84,-0.6,-0.3],[-0.82,-0.15,-0.2],[-0.78,0.35,-0.05]],.15,C(col.vci));
-  label("VCI",[-1.4,-1.7,-0.2],.15);
+  label(st.azy?"suprahepáticas":"VCI",[-1.4,-1.7,-0.2],.15);
+  if(st.glenn&&st.azy) label("Kawashima",[-1.6,2.6,-0.5],.15);
 
   // venas pulmonares / DVPAT
   if(st.tapvr){
@@ -2159,7 +2259,9 @@ function build3D(){
     else{vessel("vv","Vena vertical → vena innominada → VCS",[[1.2,0.92,-1.18],[1.35,1.7,-0.95],[1.35,2.55,-0.55],[0.9,2.7,0.25],[0,2.62,0.4],[-0.9,2.55,0.0]],.1,C(col.pv));label("vena vertical",[1.85,2.4,-0.6],.14);}
     if(st.tapvr===2) vessel("anast","Anastomosis amplia colector – aurícula izquierda",[[0.7,0.93,-1.17],[0.7,0.95,-0.8]],.24,C(col.pv),{flow:false,noCaps:true});
   } else {
-    [[[-1.6,1.05,-0.7],[-0.5,0.98,-0.95],[0.3,0.98,-0.78]],[[-1.6,0.75,-0.7],[-0.5,0.78,-0.92],[0.35,0.8,-0.75]],[[1.8,1.08,-0.7],[1.25,1.02,-0.75]],[[1.8,0.78,-0.7],[1.25,0.8,-0.72]]].forEach(p=>vessel("pv","Vena pulmonar",p,.06,C(col.pv),{speed:.7}));
+    [[[-1.6,1.05,-0.7],[-0.5,0.98,-0.95],[0.3,0.98,-0.78]],[[-1.6,0.75,-0.7],[-0.5,0.78,-0.92],[0.35,0.8,-0.75]],[[1.8,1.08,-0.7],[1.25,1.02,-0.75]],[[1.8,0.78,-0.7],[1.25,0.8,-0.72]]].forEach(p=>vessel("pv","Vena pulmonar",p,.06,C(col.pv),{speed:.7,narrow:st.pvSten===1?{p:V3(p[p.length-1]).lerp(V3(p[p.length-2]),.18).toArray(),r:.2,k:.38}:null}));
+    if(st.pvSten===1) label("estenosis venosa",[0.75,1.55,-1.0],.14);
+    if(st.pvSten===2){[[0.2,0.9,-0.86],[1.32,0.92,-0.8]].forEach(c=>{const m=new T.Mesh(new T.SphereGeometry(.3,28,18,0,Math.PI*2,0,Math.PI/2),patchMat());m.position.copy(V3(c));m.rotation.x=-Math.PI/2;m.scale.set(1,1,.55);m.renderOrder=8;reg(m,"Parche de pericardio in situ (reparación sin sutura)","pvst");});label("pericardio",[0.75,1.55,-1.05],.14);}
   }
   // MAPCAs
   if(st.mapca===1){vessel("mapca","Colateral aortopulmonar mayor (MAPCA) al pulmón derecho",[[1.0,0.7,-0.95],[0.2,0.75,-1.25],[-1.2,1.0,-0.95],[-1.75,1.15,-0.55]],.06,C(col.ao));
@@ -2203,7 +2305,7 @@ function build3D(){
 
 function render3D(){
   if(!T) $("#sch3dmsg").textContent="Cargando el corazón 3D…";
-  loadThree().then(()=>{init3D();T3.resize();build3D();$("#sch3dmsg").textContent="";}).catch(()=>{$("#sch3dmsg").textContent="";setView3d(false,"No se pudo cargar el corazón 3D en este dispositivo. Se muestra la vista 2D.");});
+  loadThree().then(()=>{init3D();T3.resize();build3D();applyStepView();$("#sch3dmsg").textContent="";}).catch(()=>{$("#sch3dmsg").textContent="";setView3d(false,"No se pudo cargar el corazón 3D en este dispositivo. Se muestra la vista 2D.");});
 }
 function setView3d(on,msg){
   view3d=on;store.set("sch_3d",on);
@@ -2616,7 +2718,7 @@ if(CC.some(c=>c.id===startId)||startId==="procedimientos"||startId==="apuntes"||
 else { openCC("tof",true); if(window.matchMedia("(max-width:760px)").matches) $("#v-cc").classList.remove("showdetail"); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v23" defer></script>
+<script src="data/moss.js?v=v24" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
