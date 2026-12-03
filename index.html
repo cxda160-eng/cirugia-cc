@@ -403,6 +403,18 @@ mark{background:#ffe27a;color:inherit;border-radius:2px;padding:0 1px}
 .schfig.fs .pname{flex:none;padding:0 4px;min-height:20px}
 body.fsopen{overflow:hidden}
 @media (max-width:760px){.schfig.fs .viewsw .btn.sm{padding:5px 8px}.schfig.fs .fst{display:none}}
+
+/* ---- fuentes ---- */
+.srct{width:100%;border-collapse:collapse;font-size:14px}
+.srct th,.srct td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.srct th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.srct td:first-child{width:52%}
+.srccaps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.srcf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.srcsw{margin:0;padding-left:18px}
+.src-autor{border-left:4px solid var(--accent)}
+.src-aviso{background:var(--accent-soft)}
+@media (max-width:760px){.srct td:first-child{width:auto}.srct,.srct tbody,.srct tr,.srct td{display:block}.srct thead{display:none}.srct td{border:0;padding:2px 0}.srct tr{border-bottom:1px solid var(--line);padding:8px 0}.srct td:first-child{font-weight:600}}
 </style>
 </head>
 <body>
@@ -415,6 +427,7 @@ body.fsopen{overflow:hidden}
     <button role="tab" id="tab-uci" aria-selected="false" data-v="uci">UCI</button>
     <button role="tab" id="tab-pr" aria-selected="false" data-v="pr">Glosario</button>
     <button role="tab" id="tab-qz" aria-selected="false" data-v="qz">Estudiar</button>
+    <button role="tab" id="tab-src" aria-selected="false" data-v="src">Fuentes</button>
   </nav>
 </header>
 <main>
@@ -464,6 +477,7 @@ body.fsopen{overflow:hidden}
     <div id="g-ap" hidden></div>
   </div></div></div>
   <div class="view" id="v-qz"><div class="wrap"><div class="wrap-inner" id="qz"></div></div></div>
+  <div class="view" id="v-src"><div class="wrap"><div class="wrap-inner" id="src"></div></div></div>
 </main>
 <div id="srch" class="srch" hidden><div class="srch-box" role="dialog" aria-modal="true" aria-label="Buscar en toda la app">
   <div class="srch-h"><input id="sq" type="search" placeholder="Buscar en fichas, Moss, esquemas, UCI…" autocomplete="off" aria-label="Buscar en toda la app"><button class="btn sm" id="sclose">Cerrar</button></div>
@@ -1075,6 +1089,7 @@ document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
   if(b.dataset.v==="cc"){ if(current) history.replaceState(null,"","#"+current); }
   else if(b.dataset.v==="sc") history.replaceState(null,"","#esq-"+sch.p.id);
   else if(b.dataset.v==="uci"){history.replaceState(null,"","#uci");renderUCI();}
+  else if(b.dataset.v==="src"){history.replaceState(null,"","#fuentes");renderFuentes();}
   else history.replaceState(null,"","#"+(b.dataset.v==="pr"?"procedimientos":"estudiar"));
 });
 
@@ -2694,9 +2709,49 @@ function finishSim(){
   document.querySelector("#v-qz .wrap").scrollTop=0;
 }
 
+
+/* ---------- fuentes y autoría ---------- */
+const APP_VER="v26 · diciembre de 2026";
+const MOSS_REF="Shaddy RE, Penny DJ, Feltes TF, et al., eds. Moss & Adams' Heart Disease in Infants, Children, and Adolescents: Including the Fetus and Young Adult. 10.ª ed. Philadelphia: Wolters Kluwer; 2021 (©2022). ISBN 978-1-9751-1660-6.";
+function renderFuentes(){
+  const caps={};
+  Object.entries(MOSS).forEach(([id,m])=>{const k=/Cap\. (\d+) · (.*?)(?: \((.*)\))?$/.exec(m.cap);if(!k)return;const n=+k[1];
+    caps[n]=caps[n]||{n,t:k[2],a:k[3]||"",f:[],sec:0};const c=CC.find(x=>x.id===id);if(c)caps[n].f.push(c);caps[n].sec+=m.sec.length;});
+  const qn={};QUIZ.forEach(Q=>{const c=capOf(Q);if(c)qn[c]=(qn[c]||0)+1;});
+  const list=Object.values(caps).sort((a,b)=>a.n-b.n);
+  const nQ=Object.values(qn).reduce((a,b)=>a+b,0), nH=QUIZ.filter(Q=>/Hospital de Niños|HNRG/.test(Q.q+Q.e)).length;
+  const pend=CC.filter(c=>!MOSS[c.id]);
+  $("#src").innerHTML=`<div><h2 style="font-size:26px">Fuentes y autoría</h2><p style="color:var(--muted);margin:4px 0 0">De dónde sale cada contenido de la aplicación y quién la elaboró.</p></div>
+  <div class="card src-autor"><h3>Autoría</h3>
+    <p><b>Elaborada por el Dr. Carlos Díaz</b>, médico pediatra y neonatólogo, en formación en Cardiología Infantil (Buenos Aires, Argentina).</p>
+    <p>Proyecto personal de estudio, sin fines comerciales. No es una publicación oficial ni cuenta con aval de ninguna institución.</p>
+    <p class="hint" style="margin:0">Los contenidos son resúmenes y paráfrasis en español redactados con asistencia de inteligencia artificial (Claude, de Anthropic) a partir de las fuentes que se citan abajo, y organizados por el autor. Pueden contener errores u omisiones: ante cualquier duda, consultá la fuente original.</p>
+    <p class="hint" style="margin:0">Versión ${APP_VER}.</p></div>
+  <div class="card"><h3>Qué viene de cada fuente</h3>
+    <table class="srct"><thead><tr><th>Contenido de la app</th><th>Fuente</th></tr></thead><tbody>
+    <tr><td>Bloques «Ampliado · Moss &amp; Adams» de las fichas y preguntas que terminan en «(Moss &amp; Adams, cap. N)»</td><td>Moss &amp; Adams, 10.ª ed. (fuente 1). ${list.length} capítulos, ${nQ} preguntas.</td></tr>
+    <tr><td>Apuntes «Hospital de Niños (2017)», línea de tiempo histórica y sus preguntas</td><td>Conejeros W, et al. Rev Hosp Niños (B Aires) 2017 (fuente 2).</td></tr>
+    <tr><td>Resumen, indicaciones y opciones quirúrgicas de cada ficha, glosario, hojas de UCI, esquemas 2D y 3D</td><td>Elaboración propia, basada en conocimiento general de la especialidad. Las cifras específicas se citan en los bloques de Moss &amp; Adams.</td></tr>
+    <tr><td>Algoritmos de decisión y casos clínicos</td><td>Elaboración propia con fines didácticos. Los de atresia pulmonar con septo íntegro y DVPAT siguen los capítulos 40 y 35 de Moss &amp; Adams.</td></tr>
+    </tbody></table></div>
+  <div class="card"><h3>Fuente 1 · Libro de referencia</h3>
+    <p class="cite">${esc(MOSS_REF)}</p>
+    <p class="hint" style="margin:0">Capítulos utilizados (autores de cada capítulo entre paréntesis):</p>
+    <ol class="srccaps">${list.map(c=>`<li><b>Cap. ${c.n}.</b> ${esc(c.t)}. ${c.a?`<span class="hint">${esc(c.a)}.</span>`:""}<div class="srcf">${c.f.map(f=>`<a class="chip" href="#${f.id}" data-go="${f.id}">${esc(f.ab)}</a>`).join("")}<span class="hint">${c.sec} secciones · ${qn[c.n]||0} preguntas</span></div></li>`).join("")}</ol>
+    ${pend.length?`<p class="hint" style="margin:0">Fichas todavía sin capítulo de Moss &amp; Adams incorporado: ${pend.map(c=>esc(c.ab)).join(", ")}. Su contenido es elaboración propia.</p>`:""}</div>
+  <div class="card"><h3>Fuente 2 · Artículo</h3>
+    <p class="cite">${esc(HNRG_CITA)}</p>
+    <p class="hint" style="margin:0">Se usa en la sección Glosario → «Apuntes: Hospital de Niños (2017)» y en los bloques del Hospital de Niños de algunas fichas${nH?` (${nH} preguntas)`:""}.</p></div>
+  <div class="card"><h3>Software</h3>
+    <ul class="srcsw"><li>Modelos 3D: <b>three.js</b> (licencia MIT).</li><li>Tipografía: <b>IBM Plex Sans y Plex Mono</b> (SIL Open Font License).</li><li>Funciona sin conexión como aplicación web instalable (PWA). Tu progreso y tus notas se guardan solo en tu dispositivo.</li></ul></div>
+  <div class="card src-aviso"><h3>Aviso</h3>
+    <p style="margin:0">Herramienta educativa. No reemplaza el juicio clínico, las guías institucionales ni la lectura de las fuentes originales. No contiene datos de pacientes.</p></div>`;
+  document.querySelectorAll("#src [data-go]").forEach(b=>b.onclick=e=>{e.preventDefault();openCC(b.dataset.go);});
+}
 /* ---------- rutas extra ---------- */
-function isExtraRoute(h){return /^(alg|caso)-/.test(h);}
+function isExtraRoute(h){return /^(alg|caso)-/.test(h)||h==="fuentes";}
 function routeExtra(h){
+  if(h==="fuentes"){showView("src");renderFuentes();return true;}
   if(h==="estudiar"&&qz.mode!=="sim"&&!document.querySelector("#qz #m-quiz")){showView("qz");qzHome();return true;}
   if(h.startsWith("alg-")&&ALG.some(a=>"alg-"+a.id===h)){openAlg(h.slice(4));return true;}
   if(h.startsWith("caso-")&&CASES.some(c=>"caso-"+c.id===h)){openCase(h.slice(5));return true;}
@@ -2709,6 +2764,7 @@ function mossLoaded(){
   SIDX=null; renderList();
   if(current&&$("#v-cc").classList.contains("active")){const sc=$("#detail").scrollTop,sd=$("#v-cc").classList.contains("showdetail");openCC(current,true);$("#detail").scrollTop=sc;if(!sd)$("#v-cc").classList.remove("showdetail");}
   if($("#qz #m-quiz")) qzHome();
+  if($("#v-src").classList.contains("active")) renderFuentes();
 }
 function route(){
   const h=location.hash.slice(1);
@@ -2728,7 +2784,7 @@ if(CC.some(c=>c.id===startId)||startId==="procedimientos"||startId==="apuntes"||
 else { openCC("tof",true); if(window.matchMedia("(max-width:760px)").matches) $("#v-cc").classList.remove("showdetail"); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v25" defer></script>
+<script src="data/moss.js?v=v26" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
