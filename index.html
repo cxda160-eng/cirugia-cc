@@ -1230,6 +1230,7 @@ function qzHome(){
   <div class="qcard"><h3>Preguntas (${QUIZ.length})</h3>
     <div class="qrow"><select id="qtopic" class="schsel" aria-label="Tema"><option value="">Todos los temas</option>${TOPICS.map(t=>`<option value="${t}">${t} (${QUIZ.filter(Q=>Q.tg===t).length})</option>`).join("")}</select>
     <select id="qcap" class="schsel" aria-label="Capítulo de Moss & Adams"><option value="">Todos los capítulos</option>${capList().map(([c,t,n])=>`<option value="${c}">Cap. ${c} · ${esc(t)} (${n})</option>`).join("")}</select>
+    <select id="qlv" class="schsel" aria-label="Nivel"><option value="3">Nivel experto (${QUIZ.filter(Q=>Q.lv===3).length})</option><option value="">Todos los niveles</option><option value="1">Básico e intermedio</option></select>
     <select id="qn" class="schsel" aria-label="Cantidad"><option value="10">10 preguntas</option><option value="20" selected>20 preguntas</option><option value="0">Todas</option></select></div>
     <div class="modes"><button class="btn primary" id="m-quiz">Comenzar</button><button class="btn${errs.length?" primary":""}" id="m-err" ${errs.length?"":"disabled"}>Repasar mis errores (${errs.length})</button></div>
     <p class="hint" style="margin:0">Las preguntas que fallás quedan en "mis errores" hasta que las respondas bien dos veces.</p></div>
@@ -1238,7 +1239,7 @@ function qzHome(){
     <div class="modes"><button class="btn primary" id="m-srs">${due.length?`Repasar las de hoy (${due.length})`:"Estás al día · practicar 10 nuevas"}</button></div></div>
   <div class="qcard"><h3>Simulacro de examen</h3>
     <p class="hint" style="margin:0">30 preguntas al azar de todos los temas, 45 minutos, sin corrección hasta entregar; al final, desglose por tema y revisión de las incorrectas.${sims.length?` Último: ${sims[0].ok}/${sims[0].n}${sims.length>1?` · mejor: ${Math.max(...sims.map(x=>Math.round(100*x.ok/x.n)))} %`:""}.`:""}</p>
-    <div class="modes"><button class="btn primary" id="m-sim">Empezar simulacro</button></div></div>
+    <div class="modes"><button class="btn primary" id="m-sim">Empezar simulacro</button><button class="btn" id="m-simx">Simulacro experto (casos clínicos)</button></div></div>
   <div class="qcard"><h3>Casos clínicos (${CASES.length})</h3>
     <p class="hint" style="margin:0">Situaciones encadenadas: cada decisión revela la siguiente etapa del caso.</p>
     <div class="chips">${CASES.map(c=>`<button class="chip" data-case="${c.id}">${cres[c.id]!==undefined?(cres[c.id]===c.steps.length?"✓ ":cres[c.id]+"/"+c.steps.length+" "):""}${esc(c.n)}</button>`).join("")}</div></div>
@@ -1256,10 +1257,11 @@ function qzHome(){
     <div class="modes"><button class="btn" id="m-exp">Exportar</button><button class="btn" id="m-imp">Importar</button></div><div id="bk"></div></div>`;
   const startQ=list=>{qz={mode:"quiz",list,order:shuffle(list.map((_,i)=>i)),i:0,score:0};renderQuiz();};
   $("#m-srs").onclick=()=>{const l=due.length?due:srsNew(10);if(l.length)startQ(shuffle(l));};
-  $("#m-sim").onclick=startSim;
+  $("#m-sim").onclick=()=>startSim(false);$("#m-simx").onclick=()=>startSim(true);
   document.querySelectorAll("#qz [data-case]").forEach(b=>b.onclick=()=>openCase(b.dataset.case));
   document.querySelectorAll("#qz [data-alg]").forEach(b=>b.onclick=()=>openAlg(b.dataset.alg));
-  $("#m-quiz").onclick=()=>{const t=$("#qtopic").value,cp=+$("#qcap").value,n=+$("#qn").value;let l=QUIZ.filter(Q=>(!t||Q.tg===t)&&(!cp||capOf(Q)===cp));if(!l.length){$("#m-quiz").textContent="Sin preguntas con ese filtro";return;}l=shuffle(l);if(n)l=l.slice(0,n);startQ(l);};
+  $("#qlv").value=store.get("cc_lv","3");$("#qlv").onchange=()=>store.set("cc_lv",$("#qlv").value);
+  $("#m-quiz").onclick=()=>{const t=$("#qtopic").value,cp=+$("#qcap").value,n=+$("#qn").value,lv=$("#qlv").value;let l=QUIZ.filter(Q=>(!t||Q.tg===t)&&(!cp||capOf(Q)===cp)&&(!lv||(lv==="3"?Q.lv===3:Q.lv!==3)));if(!l.length){$("#m-quiz").textContent="Sin preguntas con ese filtro";return;}l=shuffle(l);if(n)l=l.slice(0,n);startQ(l);};
   $("#m-err").onclick=()=>{const l=errList();if(l.length)startQ(l);};
   $("#m-img").onclick=()=>{qz={mode:"img",order:shuffle(QIMG.map((_,i)=>i)),i:0,score:0};renderImg();};
   $("#m-flash").onclick=()=>{qz={mode:"flash",order:shuffle(PROCS.map((_,i)=>i)),i:0,flip:false};renderFlash();};
@@ -1292,7 +1294,7 @@ function renderQuiz(){
     $("#home").onclick=qzHome; return;
   }
   const Q=L[qz.order[qz.i]];
-  $("#qz").innerHTML=`<div class="qbox"><div class="qmeta"><span>Pregunta ${qz.i+1} de ${N} · ${esc(Q.tg||"")}</span><span>Aciertos: ${qz.score}</span></div>
+  $("#qz").innerHTML=`<div class="qbox"><div class="qmeta"><span>Pregunta ${qz.i+1} de ${N} · ${esc(Q.tg||"")}${Q.lv===3?" · <b>Experto</b>":""}</span><span>Aciertos: ${qz.score}</span></div>
   <div class="qtext">${esc(Q.q)}</div>
   <div class="answers">${Q.a.map((a,i)=>`<button class="ans" data-i="${i}">${String.fromCharCode(65+i)}. ${esc(a)}</button>`).join("")}</div>
   <div id="ex"></div><div class="modes"><button class="btn" id="qhome">Salir</button></div></div>`;
@@ -2671,16 +2673,16 @@ function capList(){
 
 /* ---------- simulacro de examen ---------- */
 let simT=null;
-function startSim(){
-  const l=shuffle(QUIZ).slice(0,30);
-  qz={mode:"sim",list:l,i:0,ans:new Array(l.length).fill(null),t0:Date.now(),end:Date.now()+45*60e3,quit:false};
+function startSim(x){
+  const l=shuffle(x?QUIZ.filter(Q=>Q.lv===3):QUIZ).slice(0,30);
+  qz={mode:"sim",x:!!x,list:l,i:0,ans:new Array(l.length).fill(null),t0:Date.now(),end:Date.now()+45*60e3,quit:false};
   clearInterval(simT);simT=setInterval(simTick,1000);renderSim();history.replaceState(null,"","#estudiar");
 }
 const mmss=ms=>{ms=Math.max(0,ms);const s=Math.round(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
 function simTick(){if(qz.mode!=="sim"){clearInterval(simT);return;}const r=qz.end-Date.now();const el=$("#simt");if(el){el.textContent=mmss(r);el.classList.toggle("low",r<5*60e3);}if(r<=0)finishSim();}
 function renderSim(){
   const L=qz.list,N=L.length,Q=L[qz.i],nA=qz.ans.filter(x=>x!==null).length;
-  $("#qz").innerHTML=`<div class="qbox"><div class="qmeta"><span>Simulacro · pregunta ${qz.i+1} de ${N} · ${nA} respondidas</span><span>⏱ <span class="timer" id="simt">${mmss(qz.end-Date.now())}</span></span></div>
+  $("#qz").innerHTML=`<div class="qbox"><div class="qmeta"><span>Simulacro · pregunta ${qz.i+1} de ${N} · ${nA} respondidas${Q.lv===3?" · <b>Experto</b>":""}</span><span>⏱ <span class="timer" id="simt">${mmss(qz.end-Date.now())}</span></span></div>
   <div class="qtext">${esc(Q.q)}</div>
   <div class="answers">${Q.a.map((a,i)=>`<button class="ans${qz.ans[qz.i]===i?" sel":""}" data-i="${i}" aria-pressed="${qz.ans[qz.i]===i}">${String.fromCharCode(65+i)}. ${esc(a)}</button>`).join("")}</div>
   <div class="modes"><button class="btn" id="sprv"${qz.i?"":" disabled"}>← Anterior</button><button class="btn primary" id="snx">${qz.i+1<N?"Siguiente →":"Revisar"}</button></div>
@@ -2707,13 +2709,13 @@ function finishSim(){
   <div>${Object.entries(tp).map(([t,[a,b]])=>`<div class="prow"><span class="pt">${esc(t)}</span><span class="pbar"><i class="${a/b<.6?"low":a/b<.8?"mid":"hi"}" style="width:${Math.round(100*a/b)}%"></i></span><span class="pv">${a} de ${b}</span><span class="pn"></span></div>`).join("")}</div>
   ${wrong.length?`<h3 style="font-size:17px;margin:4px 0 0">Para revisar (${wrong.length})</h3><div class="hnf">${wrong.map(([Q,a])=>`<details class="po"><summary>${esc(Q.q)}</summary><p style="margin:6px 0 2px">${a===null?"<i>Sin responder.</i>":"Tu respuesta: "+esc(Q.a[a])}</p><p style="margin:0 0 4px"><b>Correcta: ${esc(Q.a[Q.r])}</b></p><p class="hint" style="margin:0">${esc(Q.e)}</p></details>`).join("")}</div>`:""}
   <div class="modes"><button class="btn primary" id="sagain">Otro simulacro</button><button class="btn" id="shome">Volver</button></div></div>`;
-  $("#sagain").onclick=startSim;$("#shome").onclick=qzHome;
+  const sx=qz.x;$("#sagain").onclick=()=>startSim(sx);$("#shome").onclick=qzHome;
   document.querySelector("#v-qz .wrap").scrollTop=0;
 }
 
 
 /* ---------- fuentes y autoría ---------- */
-const APP_VER="v27 · diciembre de 2026";
+const APP_VER="v28 · diciembre de 2026";
 const MOSS_REF="Shaddy RE, Penny DJ, Feltes TF, et al., eds. Moss & Adams' Heart Disease in Infants, Children, and Adolescents: Including the Fetus and Young Adult. 10.ª ed. Philadelphia: Wolters Kluwer; 2021 (©2022). ISBN 978-1-9751-1660-6.";
 function renderFuentes(){
   const caps={};
@@ -2786,7 +2788,7 @@ if(CC.some(c=>c.id===startId)||startId==="procedimientos"||startId==="apuntes"||
 else { openCC("tof",true); if(window.matchMedia("(max-width:760px)").matches) $("#v-cc").classList.remove("showdetail"); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v27" defer></script>
+<script src="data/moss.js?v=v28" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
