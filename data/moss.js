@@ -1964,4 +1964,228 @@ QUIZ.push(
  {tg:"Cianóticas",q:"Destinos a 15 años en el registro CHSS de APSI (408 neonatos):",a:["Biventricular 80 %","Biventricular 33 %, Fontan 20 %, 1½ ventrículo 5 %, trasplante 2 %; 38 % falleció antes de la reparación definitiva","Todos con Fontan","Mortalidad < 5 %"],r:1,e:"Quienes completan su vía tienen 91-98 % de sobrevida a 20 años. (Moss & Adams, cap. 40)"},
  {tg:"Cianóticas",q:"Variante de APSI con peor pronóstico, en la que se considera el trasplante o la conversión a atresia tricuspídea (Starnes):",a:["VD tripartito con atresia membranosa","Ebstein extremo o tricúspide displásica con atresia anatómica e IT grave","Conexiones sin estenosis","Tricúspide Z −1"],r:1,e:"Son VD grandes y finos de baja presión, con mala evolución. (Moss & Adams, cap. 40)"}
 );
+MOSS.dvpat={cap:"Cap. 35 · Anomalies of the Pulmonary Veins (Brown DW, Geva T)",sec:[
+ {t:"Conceptos y embriología",p:[
+  "Conexión y drenaje no son sinónimos. En el DVPAT las venas se conectan a una vena sistémica. En el drenaje anómalo con conexión normal (malposición del septum primum, aurícula común) las venas se insertan normalmente, pero la sangre llega a la AD.",
+  "Las venas pulmonares nacen del plexo esplácnico, que al principio drena por los sistemas cardinal y umbilicovitelino. Luego la vena pulmonar común (que se origina en el mesocardio dorsal) las conecta con la AI y es absorbida por ella.",
+  "Si la vena pulmonar común se atresia temprano, mientras persisten las conexiones primitivas, una de ellas crece: DVPAT, o DVPAP si se atresia solo un lado.",
+  "Clasificación embriológica: I) absorción normal con drenaje anómalo (seno venoso, malposición del septum primum); II) atresia precoz de la vena común (DVPAP, DVPAT); III) atresia tardía (atresia de la vena pulmonar común); IV) estenosis de la vena común (cor triatriatum); V) absorción anormal (estenosis de venas individuales, número anormal de venas)."]},
+ {t:"Epidemiología y genética",p:[
+  "Incidencia ≈ 9 por 100.000 en la población general; 2 % de las cardiopatías autopsiadas en el primer año.",
+  "Predominio masculino marcado (3,6:1) en la conexión a la vena porta; sin diferencia de sexo en los otros tipos.",
+  "Asociado a exposición a plomo, pinturas o removedores y pesticidas (estudio Baltimore-Washington).",
+  "Asociaciones sindrómicas: ojo de gato, Holt-Oram y asplenia. Casos familiares (locus 4p13-q12) y variantes en ACVRL1 y SGCD."]},
+ {t:"Anatomía: tipos de conexión (Craig)",p:[
+  "Supracardíaco, a la vena innominada izquierda (el más frecuente, 26-36 %): colector detrás de la AI y vena vertical que suele pasar por delante de la rama pulmonar izquierda y del bronquio, y por delante del arco, hasta la innominada.",
+  "La vena vertical no es una VCS izquierda persistente: es un canal embrionario esplácnico-cardinal más posterior. La VCS izquierda conecta con el seno coronario (o con la AI si el seno no tiene techo).",
+  "A la VCS derecha (11-15 %) o, rara vez, a la ácigos: el colector asciende por delante del hilio derecho.",
+  "Cardíaco, al seno coronario (1-16 %): todo el trayecto es intrapericárdico y el seno coronario está muy dilatado. A la AD (2-15 %), en general por malposición del septum primum en heterotaxia con poliesplenia.",
+  "Infradiafragmático (13-24 %): el colector desciende delante del esófago, cruza el hiato y se une a la porta (confluencia esplénica-mesentérica), al ductus venoso, a una suprahepática o a la VCI. Casi siempre obstruido.",
+  "Mixto (5-10 %): lo más común es seno coronario + innominada.",
+  "La CIA o el FOP son parte obligada del complejo. Hay dilatación e hipertrofia del VD y la AD, dilatación pulmonar, VI de tamaño normal y AI pequeña (le falta la incorporación de la vena común)."]},
+ {t:"Sitios de obstrucción",p:[
+  "Nivel auricular: la sobrevida depende del tamaño de la CIA. El FOP es algo restrictivo en 70-80 % porque en la vida fetal el flujo pulmonar es bajo.",
+  "Estrechez intrínseca de la vena anómala, sobre todo en su unión con la vena sistémica.",
+  "Compresión extrínseca: la vena vertical entre la rama pulmonar izquierda y el bronquio izquierdo ('sandwich'); en la conexión a la VCS, entre la rama derecha y la tráquea.",
+  "Infradiafragmático: el ductus venoso se cierra normalmente, y la conexión a la porta interpone los sinusoides hepáticos. Influye además la longitud del trayecto.",
+  "El colector se dilata antes de la estenosis: es una pista para buscarla.",
+  "Asociaciones: TGA, Fallot, ventrículo único, truncus, atresia tricuspídea, SHVI y coartación. El drenaje a la AD es típico de la heterotaxia con poliesplenia; la asplenia se asocia a DVPAT a vena sistémica."]},
+ {t:"Fisiología",p:[
+  "Todo el retorno llega a la AD y la mezcla es completa: la saturación es casi igual en todas las cámaras y en la aorta.",
+  "Sin obstrucción: al caer la resistencia pulmonar, Qp/Qs de 3-5:1. La saturación auricular puede ser ≥ 90 % y la cianosis, casi inaparente. Sobrecarga de volumen del VD.",
+  "Por el flujo preferencial, en la conexión supracardíaca la sangre de la VCS va a la tricúspide y la de la VCI a la AI: la saturación pulmonar puede superar a la sistémica.",
+  "Con obstrucción: la presión venosa pulmonar elevada produce edema y vasoconstricción arteriolar refleja, HTP suprasistémica y bajo flujo pulmonar. El VD sobrecargado desplaza el septo y el VI se llena poco: bajo gasto.",
+  "Histología: arterias con hipertrofia medial; con obstrucción, también arterialización de las venas, linfáticos dilatados y hemorragia alveolar."]},
+ {t:"Clínica: no obstruido",p:[
+  "Asintomático al nacer. Taquipnea y dificultad para alimentarse en las primeras semanas, falta de progreso de peso e infecciones respiratorias. 75-85 % muere antes del año si no se opera, la mayoría en los primeros 3 meses.",
+  "Impulso del VD marcado y múltiples ruidos: R1 intenso con clic, R2 con desdoblamiento amplio y fijo, P2 aumentado, R3 casi constante. Soplo eyectivo pulmonar 2/6, rodada tricuspídea; zumbido venoso que no cambia con la posición en la conexión a la innominada.",
+  "ECG: P alta y picuda (agrandamiento de AD constante), eje derecho e hipertrofia del VD invariable.",
+  "Rx: hiperflujo, cavidades derechas grandes y cavidades izquierdas normales. El 'muñeco de nieve' (vena vertical, innominada y VCS) aparece en el niño mayor, no en los primeros meses."]},
+ {t:"Clínica: obstruido",p:[
+  "Obstrucción casi siempre en el infradiafragmático y en ≈ 50 % de los supracardíacos.",
+  "Los síntomas no suelen empezar en las primeras 12 horas (ayuda a diferenciarlo del distrés respiratorio). Luego progresan rápido a disnea, cianosis e insuficiencia cardiorrespiratoria; sin cirugía la muerte ocurre en semanas (el mayor sobreviviente tenía 4,5 meses).",
+  "En el infradiafragmático, llorar, pujar o tragar empeoran la cianosis (aumento de la presión abdominal, compresión por el esófago).",
+  "Pocos hallazgos cardíacos: corazón no agrandado, sin impulso, P2 fuerte, a menudo sin soplo. Rales, hepatomegalia y edema.",
+  "ECG: hipertrofia del VD, sin el agrandamiento de AD del no obstruido.",
+  "Rx: corazón normal con patrón reticular difuso desde los hilios y líneas B de Kerley. No es específico: diferencial con otras obstrucciones venosas y con hipertensión pulmonar persistente."]},
+ {t:"Ecocardiograma",p:[
+  "Objetivos: confirmar el diagnóstico; medir cada vena; comprobar que las cuatro llegan al colector (y que ninguna drena aparte); tamaño y orientación del colector y relación con la AI; trayecto del canal y relación con ramas y bronquios; obstrucción y mecanismo; CIA; lesiones asociadas.",
+  "Sospecha: sobrecarga del VD sin ver venas entrando a la AI pequeña; espacio libre de ecos detrás de la AI (colector).",
+  "El tamaño de las venas al diagnóstico es un predictor independiente de sobrevida (Jenkins): venas pequeñas o estenóticas = peor pronóstico.",
+  "Colector horizontal con las venas al mismo nivel = anastomosis sencilla; colector vertical con entradas a distintas alturas = más difícil.",
+  "Doppler: el flujo normal es de baja velocidad, fásico, con reversión breve en la contracción auricular. La obstrucción da flujo acelerado, turbulento, continuo y no fásico.",
+  "Seno coronario: dilatado, con imagen en 'cola de ballena' del colector; diferenciar de la VCS izquierda. Infradiafragmático: desde subcostal, la vena descendente queda entre la aorta (a la izquierda y posterior) y la VCI, con flujo que se aleja del corazón.",
+  "Fetal: VD y AP grandes frente al VI y la aorta, colector detrás de la AI y vena vertical. Ver venas que entran a la AI descarta el diagnóstico. En toda heterotaxia, buscar las venas.",
+  "RM o angio-TC si el eco no alcanza (en el obstruido, angio-RM rápida de minutos o TC). El cateterismo diagnóstico casi no se usa y en el obstruido se evita (empeora y demora la cirugía)."]},
+ {t:"Cateterismo (cuando se hace)",p:[
+  "Saturación auricular derecha de 80-95 %, casi igual en todas las cámaras.",
+  "Presiones auriculares iguales no garantizan una CIA amplia; un gradiente AD-AI ≥ 2 mmHg sugiere restricción, pero solo la medición con balón es fiable.",
+  "Obstruido: presión de enclavamiento pulmonar alta con AI normal. En el infradiafragmático, la sangre de la vena umbilical sale saturada.",
+  "Si el catéter entra en el canal obstruido puede ocluirlo; inyectar a mano."]},
+ {t:"Tratamiento",p:[
+  "La corrección quirúrgica debe hacerse cuanto antes, tras optimizar al paciente (ventilación, inotrópicos, diuréticos, corrección de la acidosis), idealmente solo con el eco.",
+  "La septostomía (balón o cuchilla) ya no se considera adecuada: demora la cirugía y no sirve si el canal está obstruido. La dilatación del canal no fue efectiva.",
+  "Supracardíaco e infradiafragmático: anastomosis amplia latero-lateral del colector a la pared posterior de la AI, cierre de la CIA (con parche, para dar volumen a la AI) y ligadura de la conexión anómala.",
+  "Evitar la anastomosis término-lateral (se acoda) y la que usa solo el muñón de la orejuela (la boca queda chica).",
+  "Seno coronario (Van Praagh): por la AD se reseca la pared común entre el seno y la AI y se cierra el ostium del seno con sutura o parche.",
+  "Técnica sin sutura de primera intención: en un metaanálisis de 1.293 pacientes, menos obstrucción venosa posoperatoria y menos reoperaciones, con mortalidad similar."]},
+ {t:"Resultados y obstrucción posoperatoria",p:[
+  "Mortalidad quirúrgica en menores de 1 año: ≈ 50 % hasta los 70, 30 % a fines de esa década y 0 % en 31 lactantes de 1991-1995. El único factor independiente en esa serie fue un colector pequeño.",
+  "Registro europeo (422 pacientes): sobrevida a 3 años 85 %. Riesgo: cirugía a menor edad, venas hipoplásicas o estenóticas, cardiopatía compleja asociada, HTP posoperatoria y obstrucción venosa posoperatoria.",
+  "Obstrucción venosa posoperatoria en ≈ 10-15 %, con mortalidad a 3 años de 41 %. Mayor riesgo con venas hipoplásicas al nacer y sin colector común. Suele aparecer 1,5-3 meses después de la cirugía.",
+  "Puede estar en la anastomosis (se trata con plastia con parche) o ser una fibrosis difusa de las venas lobares, de peor pronóstico.",
+  "Otras: obstrucción de la VCS y disfunción sinusal, CIA residual. Arritmias tardías poco frecuentes, sobre todo auriculares (bradicardia, flutter, TSV).",
+  "Sin cirugía: 50 % muere a los 3 meses y 80 % al año."]},
+ {t:"Atresia de la vena pulmonar común",p:[
+  "Venas bien formadas que confluyen en un fondo de saco ciego detrás de la AI, sin salida a la AI ni a venas sistémicas (atresia tardía, cuando las conexiones primitivas ya desaparecieron). Muy rara.",
+  "Obstrucción venosa extrema: la única salida son las venas broncopulmonares. Cianosis y disnea desde el nacimiento, muerte en el primer mes.",
+  "Eco: cavidades derechas grandes, AI chica, colector sin conexión y cortocircuito D → I por el FOP y el ductus. Cateterismo: el contraste queda en el lecho pulmonar y no opacifica la AI.",
+  "Tratamiento: anastomosis del colector a la AI; hay pocos casos exitosos, algunos con ECMO posoperatorio."]}
+]};
+QUIZ.push(
+ {tg:"Mezcla y transposición",q:"Sitio de conexión más frecuente del DVPAT:",a:["Vena innominada izquierda (supracardíaco)","Seno coronario","Vena porta","VCI"],r:0,e:"Más de un tercio en las series de autopsia; luego la VCS derecha, el seno coronario y el sistema porta. (Moss & Adams, cap. 35)"},
+ {tg:"Mezcla y transposición",q:"¿Por qué la vena vertical del DVPAT supracardíaco no debe llamarse VCS izquierda persistente?",a:["Porque lleva sangre desaturada","Porque es un canal embrionario esplácnico-cardinal, más posterior, y no conecta con el seno coronario","Porque siempre está obstruida","Porque drena en la VCI"],r:1,e:"Confundirlas puede llevar a ocluir por error el drenaje venoso pulmonar en una intervención. (Moss & Adams, cap. 35)"},
+ {tg:"Mezcla y transposición",q:"Mecanismo de obstrucción extrínseca típico del DVPAT a la innominada:",a:["La aorta comprime la vena vertical","La vena vertical pasa entre la rama pulmonar izquierda y el bronquio principal izquierdo","El esófago comprime la vena","La VCS comprime la innominada"],r:1,e:"En la conexión a la VCS, la vena puede quedar comprimida entre la rama derecha y la tráquea. (Moss & Adams, cap. 35)"},
+ {tg:"Mezcla y transposición",q:"¿Por qué el DVPAT infradiafragmático a la porta casi siempre está obstruido?",a:["Por la longitud corta del trayecto","Porque se interponen los sinusoides hepáticos y el ductus venoso tiende a cerrarse","Porque siempre hay CIA amplia","Por compresión aórtica"],r:1,e:"También el hiato esofágico y el trayecto largo aumentan la resistencia. (Moss & Adams, cap. 35)"},
+ {tg:"Mezcla y transposición",q:"En el DVPAT no obstruido, la saturación auricular derecha puede ser ≥ 90 % porque:",a:["No hay mezcla","El Qp/Qs es de 3-5:1: llegan 3-5 partes de sangre saturada por cada parte desaturada","La CIA es restrictiva","Hay cortocircuito I → D por ductus"],r:1,e:"Por eso la cianosis puede ser casi inaparente. (Moss & Adams, cap. 35)"},
+ {tg:"Mezcla y transposición",q:"Neonato con DVPAT obstruido: ¿qué Rx es típica?",a:["Cardiomegalia y 'muñeco de nieve'","Corazón normal con patrón reticular difuso desde los hilios y líneas B","Oligohemia","Corazón en bota"],r:1,e:"El 'muñeco de nieve' es del supracardíaco no obstruido y aparece en el niño mayor. (Moss & Adams, cap. 35)"},
+ {tg:"Mezcla y transposición",q:"Predictor ecográfico independiente de sobrevida en el DVPAT:",a:["Tamaño de la AD","Tamaño de las venas pulmonares individuales al diagnóstico","Gradiente tricuspídeo","Diámetro aórtico"],r:1,e:"Las venas hipoplásicas o estenóticas también predicen obstrucción posoperatoria. (Moss & Adams, cap. 35)"},
+ {tg:"Mezcla y transposición",q:"Patrón Doppler de una vena pulmonar obstruida:",a:["Baja velocidad, fásico, con reversión en la sístole auricular","Alta velocidad, turbulento, continuo y no fásico","Flujo ausente siempre","Flujo reverso holosistólico"],r:1,e:"El colector suele dilatarse antes de la estenosis. (Moss & Adams, cap. 35)"},
+ {tg:"Mezcla y transposición",q:"Conducta en el DVPAT obstruido según Moss & Adams:",a:["Septostomía con balón y cirugía electiva","Optimizar y operar cuanto antes, con diagnóstico solo por eco si es posible","Cateterismo diagnóstico de rutina","Dilatación con balón del canal"],r:1,e:"La septostomía demora la cirugía y no sirve si el canal está obstruido; el cateterismo puede empeorar al paciente. (Moss & Adams, cap. 35)"},
+ {tg:"Mezcla y transposición",q:"Reparación del DVPAT al seno coronario (Van Praagh):",a:["Anastomosis del colector a la orejuela","Resección de la pared común seno coronario-AI y cierre del ostium del seno","Ligadura del seno coronario","Warden"],r:1,e:"Así el retorno pulmonar entra en la AI a través del seno 'destechado'. (Moss & Adams, cap. 35)"},
+ {tg:"Mezcla y transposición",q:"Frecuencia y mortalidad de la obstrucción venosa pulmonar posoperatoria en el registro europeo de DVPAT:",a:["2 % y 5 %","≈ 15 %, con mortalidad a 3 años de 41 %","50 % y 90 %","No se describe"],r:1,e:"Riesgo: venas hipoplásicas al nacer y ausencia de colector común. La técnica sin sutura primaria la reduce. (Moss & Adams, cap. 35)"},
+ {tg:"Mezcla y transposición",q:"En el cateterismo de un DVPAT, ¿qué dato es fiable para afirmar que la CIA no es restrictiva?",a:["Presiones auriculares iguales","Medir el defecto con balón","Saturación igual en ambas aurículas","Gradiente AD-AI de 0"],r:1,e:"Presiones iguales no la descartan porque ambos ventrículos tienen distensibilidad parecida. (Moss & Adams, cap. 35)"}
+);
+MOSS.dvpap={cap:"Cap. 35 · Anomalies of the Pulmonary Veins (Brown DW, Geva T)",sec:[
+ {t:"Definición y frecuencia",p:[
+  "Una o más venas (no todas) se conectan a una vena sistémica. Se halla en 0,6-0,7 % de las autopsias, más que en las series clínicas: muchos casos pasan inadvertidos en vida.",
+  "Hoy se distinguen del DVPAP verdadero el defecto del seno venoso y la malposición del septum primum, en los que las venas están bien conectadas pero drenan a la VCS o la AD.",
+  "Excluidos esos, el DVPAP más frecuente es el de las venas izquierdas a la vena innominada, y le sigue el de las venas derechas a la VCI (cimitarra).",
+  "Asociaciones: Turner (13-25 % en series con RM, la mayoría sin diagnóstico previo) y Noonan (≈ 2,4 %): buscarlo siempre en estos síndromes. Rara vez se asocia al Fallot (0,6 %)."]},
+ {t:"Defecto del seno venoso",p:[
+  "No es una CIA: no involucra la fosa oval ni los septos primum o secundum.",
+  "El defecto real es la falta de la pared común entre la VCS y la vena pulmonar superior derecha (tipo VCS) o entre la AD y las venas derechas (tipo auricular o inferior): las venas quedan 'destechadas' hacia la VCS o la AD.",
+  "La comunicación interauricular es el orificio auricular izquierdo nativo de la vena pulmonar destechada, igual que en el seno coronario sin techo.",
+  "Por eso el cirujano no la cierra: re-techa la vena con un parche y le devuelve su función de desembocadura a la AI.",
+  "El tipo inferior es difícil de diferenciar de una CIA ostium secundum posterior: solo el 36 % se diagnosticó bien antes de la cirugía, y el error se asoció a peores resultados técnicos.",
+  "ECG: eje de P ≤ 15° (P negativa en DIII) en el seno venoso. Pequeño cortocircuito D → I desde la VCS."]},
+ {t:"Malposición del septum primum",p:[
+  "Sin septum secundum (típico de la heterotaxia con poliesplenia), el septum primum se inserta desplazado hacia la AI morfológica, y venas bien conectadas drenan en la AD.",
+  "Las venas siguen insertas entre las dos VCS, encima del seno coronario: el sitio normal de la vena pulmonar común.",
+  "La pequeña comunicación que queda no es una CIA ni un FOP. En la asplenia, en cambio, el septum primum casi no se desarrolla y es típico el DVPAT a una vena sistémica."]},
+ {t:"Variantes anatómicas",p:[
+  "Venas derechas a la VCS: la vena del lóbulo superior entra por debajo de la ácigos con uno o varios orificios; la VCS se dilata entre la ácigos y la AD.",
+  "Venas izquierdas a la innominada por una vena vertical, con CIA o FOP frecuentes. Diferenciar de la VCS izquierda, que está justo detrás de la orejuela izquierda y va al seno coronario.",
+  "Venas derechas a la VCI (síndrome de la cimitarra): imagen en 'abeto', septo habitualmente íntegro. Asocia hipoplasia del pulmón derecho, dextroposición, hipoplasia de la rama derecha, colaterales aortopulmonares, secuestro y pulmón en herradura.",
+  "Raras: venas izquierdas a la VCI (cimitarra izquierda), al seno coronario, a la subclavia o a la ácigos."]},
+ {t:"Fisiología",p:[
+  "Igual que la CIA: recirculación de sangre oxigenada por los pulmones y sobrecarga de volumen del VD.",
+  "Una sola vena anómala lleva ≈ 20-25 % del flujo pulmonar y rara vez tiene repercusión. Si todas menos una son anómalas, ≈ 80 %: se comporta como un DVPAT.",
+  "Si todo un pulmón es anómalo y es la única lesión, por la mayor distensibilidad de la AD ese pulmón recibe ≈ 66 % del flujo, y la presión de la AD queda por debajo de la de la AI.",
+  "En la cimitarra el flujo por la vena anómala es menor (24-32 %), por el pulmón anormal y la irrigación arterial sistémica.",
+  "En el lóbulo superior, el cortocircuito cambia con la posición: aumenta acostado y con el ejercicio.",
+  "Con una CIA grande se suma el cortocircuito preferencial del pulmón derecho (84 % frente a 54 % del izquierdo)."]},
+ {t:"Clínica y estudios",p:[
+  "Síntomas raros en la infancia; la cianosis aparece en la 3.ª y 4.ª década si se instala HTP. Con CIA, examen idéntico al de la CIA; con septo íntegro, el desdoblamiento de R2 no es fijo.",
+  "Cimitarra infantil: síntomas graves e HTP en los primeros meses. Cimitarra del adulto: suele ser asintomática, con cortocircuito < 50 % y buena evolución.",
+  "Rx: imagen en cimitarra en la base derecha; VCS baja dilatada (doble contorno) en la conexión a VCS; ácigos agrandada; en la innominada, un 'muñeco de nieve' menos marcado.",
+  "Eco: examinar las cuatro venas en todo primer estudio. Sobrecarga del VD sin CIA = buscar DVPAP. La vena sistémica distal a la conexión se ve dilatada.",
+  "RM: ideal (anatomía 3D, Qp/Qs, volumen del VD), superior al eco y al cateterismo. TC si no hay RM (radiación y contraste).",
+  "Cateterismo rara vez necesario: sospecha de HTP y embolización de colaterales en la cimitarra. La oximetría sirve poco cuando la conexión es a la VCI (hay sangre renal saturada)."]},
+ {t:"Tratamiento quirúrgico",p:[
+  "Indicación: sobrecirculación pulmonar o insuficiencia respiratoria.",
+  "Seno venoso superior: parche que dirige la vena por su orificio nativo; doble parche (más ampliación de la VCS); o Warden (sección de la VCS por encima de las venas, anastomosis a la orejuela derecha y parche que lleva el muñón a la AI).",
+  "Seno venoso inferior: ampliación de la comunicación y parche que dirige las venas a la AI.",
+  "Cimitarra: reimplante de la vena en la AI; o en la pared de la AD con una CIA creada; o túnel por la VCI y la AD hacia la AI. Todas tienen riesgo de estenosis de la vena. Por cateterismo se pueden ocluir las colaterales (y en algunos casos la cimitarra, si drena por otra vía).",
+  "Venas izquierdas a la innominada: anastomosis de la vena común izquierda a la base de la orejuela izquierda amputada (Kirklin).",
+  "Malposición del septum primum: biventricular (nuevo septo), tabicación según las conexiones AV, o vía univentricular si no hay obstrucción al retorno venoso."]},
+ {t:"Resultados",p:[
+  "Con hiperflujo, mejoría dramática y sobrevida casi normal, salvo si ya hay enfermedad vascular pulmonar.",
+  "Seno venoso: muy buena evolución; posibles obstrucción de la VCS y disfunción sinusal.",
+  "Venas izquierdas a la orejuela: sobrevida 94 % a 15 años y 90 % libres de reoperación a 10 años.",
+  "Cimitarra (ECHSA): mortalidad temprana 5,9 %; libres de estenosis de la cimitarra 85 % a 13 años, sin diferencia entre técnicas.",
+  "Seguimiento: obstrucción venosa (gammagrafía V/Q, eco, RM, TC) y arritmias. La estenosis de la VCS o la VCI puede tratarse con balón o stent."]}
+]};
+QUIZ.push(
+ {tg:"Cortocircuitos",q:"En el defecto del seno venoso tipo VCS, la comunicación interauricular es:",a:["Una CIA ostium secundum alta","El orificio auricular izquierdo nativo de la vena pulmonar superior derecha destechada","Un FOP","Un defecto del septum primum"],r:1,e:"El defecto real es la falta de la pared entre la VCS y la vena pulmonar; por eso se re-techa la vena y no se cierra el orificio. (Moss & Adams, cap. 35)"},
+ {tg:"Cortocircuitos",q:"Excluidos el seno venoso y la malposición del septum primum, el DVPAP más frecuente es:",a:["Venas derechas a la VCS","Venas izquierdas a la vena innominada","Venas derechas a la VCI","Venas al seno coronario"],r:1,e:"Le siguen las venas derechas a la VCI (cimitarra). (Moss & Adams, cap. 35)"},
+ {tg:"Cortocircuitos",q:"Síndrome genético en el que se encuentra DVPAP no diagnosticado hasta en 13-25 % con RM:",a:["Down","Turner","Williams","Marfan"],r:1,e:"También en Noonan (≈ 2,4 %): buscarlo sistemáticamente. (Moss & Adams, cap. 35)"},
+ {tg:"Cortocircuitos",q:"Componentes del síndrome de la cimitarra:",a:["Venas izquierdas a la innominada y CIA","Venas derechas a la VCI, hipoplasia pulmonar derecha, dextroposición, colaterales aortopulmonares y secuestro","Venas al seno coronario y VCS izquierda","Venas derechas a la VCS con seno venoso"],r:1,e:"La forma infantil cursa con HTP grave; la del adulto suele ser benigna. (Moss & Adams, cap. 35)"},
+ {tg:"Cortocircuitos",q:"Porcentaje aproximado del flujo pulmonar que pasa por una única vena anómala:",a:["5 %","20-25 %","50 %","80 %"],r:1,e:"Rara vez tiene repercusión; si son anómalas todas menos una, ≈ 80 % (se comporta como DVPAT). (Moss & Adams, cap. 35)"},
+ {tg:"Cortocircuitos",q:"Signo ECG descripto en el defecto del seno venoso:",a:["Eje de P ≤ 15° (P negativa en DIII)","Onda delta","Eje izquierdo del QRS","QT largo"],r:0,e:"Con septo íntegro el ECG suele ser normal. (Moss & Adams, cap. 35)"},
+ {tg:"Cortocircuitos",q:"Hallazgo eco que debe hacer buscar un DVPAP:",a:["Dilatación del VI","Sobrecarga de volumen del VD sin CIA","Insuficiencia mitral","Hipertrofia septal"],r:1,e:"En todo primer eco deben demostrarse las cuatro venas entrando en la AI. (Moss & Adams, cap. 35)"},
+ {tg:"Cortocircuitos",q:"Operación de Warden:",a:["Reimplante de la vena izquierda en la orejuela","Sección de la VCS por encima de las venas, anastomosis a la orejuela derecha y parche que lleva el muñón hacia la AI","Túnel por la VCI","Ligadura de la vena vertical"],r:1,e:"Es una de las cuatro técnicas descriptas para el seno venoso superior. (Moss & Adams, cap. 35)"},
+ {tg:"Cortocircuitos",q:"Malposición del septum primum: ¿en qué contexto es típica?",a:["Asplenia","Heterotaxia con poliesplenia (sin septum secundum)","Síndrome de Down","Marfan"],r:1,e:"Venas bien conectadas drenan en la AD; en la asplenia es típico, en cambio, el DVPAT a una vena sistémica. (Moss & Adams, cap. 35)"}
+);
+MOSS.cortri={cap:"Cap. 35 · Anomalies of the Pulmonary Veins (Brown DW, Geva T)",sec:[
+ {t:"Definición y embriología",p:[
+  "Las venas pulmonares entran en una cámara venosa que se comunica con la AI verdadera por un orificio estrecho. Es la estenosis de la vena pulmonar común, que no termina de incorporarse a la AI (la teoría más aceptada).",
+  "En general la estenosis es tardía, cuando ya no quedan conexiones primitivas. Si es precoz, puede persistir una vena de descompresión (p. ej., levoatriocardinal) o asociarse a DVPAT.",
+  "El cor triatriatum dexter es otra entidad: persistencia de la válvula derecha del seno venoso."]},
+ {t:"Anatomía clásica",p:[
+  "Membrana en forma de manga de viento, dirigida hacia la mitral, que separa la cámara proximal (venas) de la AI distal (orejuela y mitral). Orificio de < 3 mm a ≈ 1 cm; puede haber varios.",
+  "La membrana contiene fibras musculares y puede calcificarse. La fosa oval y la orejuela quedan del lado distal.",
+  "A menudo no hay comunicación con la AD; a veces hay FOP o CIA desde la cámara distal. Hipertrofia y dilatación del VD casi constantes; de la AD en ≈ 25 %."]},
+ {t:"Clasificación anatómica",p:[
+  "I) La cámara recibe todas las venas y se comunica con la AI: A, clásico; B, además conecta con la AD directamente o por un DVPAT.",
+  "II) La cámara recibe todas las venas y no se comunica con la AI: drena a la AD (directamente o por DVPAT) y la sangre vuelve a la AI por el FOP.",
+  "III) Subtotal: la cámara recibe solo parte de las venas, y conecta con la AI o con la AD. Difícil de diferenciar de la estenosis de venas individuales.",
+  "Variantes por forma (Marín-García): diafragma clásico, en reloj de arena o tubular. Las dos últimas, con cardiopatías complejas."]},
+ {t:"Fisiología y clínica",p:[
+  "Si la cámara drena hacia la AD, la fisiología es la del DVPAT. Si no hay otra salida, aparece obstrucción venosa pulmonar: edema, HTP y falla derecha.",
+  "En el subtotal la obstrucción afecta un solo pulmón, cuyo flujo baja por vasoconstricción refleja; el otro absorbe el flujo y la presión pulmonar puede ser normal.",
+  "La mayoría tiene síntomas en los primeros años (disnea, neumonías a repetición), pero hay casos asintomáticos hasta la 2.ª o 3.ª década.",
+  "Signos de HTP (P2 fuerte, impulso del VD, clic). Soplo sistólico suave; a veces diastólico mitral o continuo. Rales. Falla derecha en las formas graves.",
+  "ECG: hipertrofia del VD; P picudas o anchas y melladas (por la cámara dilatada).",
+  "Rx: patrón de obstrucción venosa (reticular, líneas de Kerley), venas superiores congestivas ('asta de ciervo'), AP grande y signos de 'AI' grande (en realidad, la cámara venosa)."]},
+ {t:"Diagnóstico y diferenciales",p:[
+  "Eco: membrana lineal ecogénica en la AI, curva, en manga de viento, que se mueve hacia la mitral en diástole. Doppler con flujo diastólico turbulento que puede imitar una estenosis mitral.",
+  "Anillo supramitral: pegado a la base de las valvas mitrales e inmóvil, con la orejuela y la fosa oval proximales a él. En el cor triatriatum, la orejuela y el FOP quedan distales a la membrana.",
+  "Cateterismo: HTP con enclavamiento alto y AI normal; en la angiografía, retardo entre la opacificación de la cámara y la de la AI, y la cámara no cambia de tamaño con el ciclo.",
+  "En el adulto: diferencial con HTP primaria, estenosis mitral (no hay chasquido de apertura ni retumbo presistólico, rara fibrilación auricular, sin P ancha), anillo supramitral, mixoma y trombo."]},
+ {t:"Tratamiento y pronóstico",p:[
+  "Resección quirúrgica de la membrana si hay presión pulmonar elevada.",
+  "Sin cirugía, el pronóstico depende del orificio: sobrevida media de 3 meses si es < 3 mm y de 16 años si es > 3 mm. Con edema pulmonar y falla derecha, meses.",
+  "Tras la cirugía el pronóstico es excelente, y los cambios arteriales pulmonares son reversibles."]}
+]};
+QUIZ.push(
+ {tg:"Obstrucciones izquierdas",q:"Embriología del cor triatriatum sinistrum más aceptada:",a:["Crecimiento anormal del septum primum","Falta de incorporación (estenosis) de la vena pulmonar común en la AI","Persistencia de la válvula derecha del seno venoso","Atresia mitral"],r:1,e:"La persistencia de la válvula del seno venoso corresponde al cor triatriatum dexter. (Moss & Adams, cap. 35)"},
+ {tg:"Obstrucciones izquierdas",q:"Dato que diferencia el cor triatriatum del anillo supramitral:",a:["En el cor triatriatum la orejuela y la fosa oval quedan distales a la membrana; en el anillo, proximales","El anillo es móvil y el cor triatriatum inmóvil","El cor triatriatum siempre tiene insuficiencia mitral","No hay diferencias por eco"],r:0,e:"El anillo supramitral está pegado a la base de las valvas e inmóvil; la membrana del cor triatriatum se mueve hacia la mitral en diástole. (Moss & Adams, cap. 35)"},
+ {tg:"Obstrucciones izquierdas",q:"Sobrevida media del cor triatriatum no operado con orificio < 3 mm:",a:["≈ 3 meses","≈ 5 años","≈ 16 años","Normal"],r:0,e:"Con orificio > 3 mm, la media fue de 16 años (Niwayama). (Moss & Adams, cap. 35)"},
+ {tg:"Obstrucciones izquierdas",q:"Cateterismo típico en el cor triatriatum:",a:["Enclavamiento normal y AI alta","Enclavamiento pulmonar alto con presión de la AI verdadera normal","Cortocircuito I → D grande","Presión pulmonar normal"],r:1,e:"La angiografía muestra retardo de la opacificación de la AI verdadera. (Moss & Adams, cap. 35)"},
+ {tg:"Obstrucciones izquierdas",q:"Cor triatriatum en un adulto: rasgo que lo aleja de la estenosis mitral:",a:["Chasquido de apertura","Ausencia de chasquido de apertura y de retumbo presistólico, rara fibrilación auricular","Fibrilación auricular siempre","Ondas P anchas y melladas en todos"],r:1,e:"Puede haber un soplo diastólico, pero sin las características típicas de la estenosis mitral. (Moss & Adams, cap. 35)"},
+ {tg:"Obstrucciones izquierdas",q:"Pronóstico tras la resección del cor triatriatum:",a:["Malo por HTP irreversible","Excelente; la HTP suele revertir","Recurrencia en 50 %","Requiere trasplante"],r:1,e:"(Moss & Adams, cap. 35)"}
+);
+MOSS.evp={cap:"Cap. 35 · Anomalies of the Pulmonary Veins (Brown DW, Geva T)",sec:[
+ {t:"Definición y formas",p:[
+  "Dos variedades: estenosis localizada en la unión de una o más venas con la AI, y estenosis difusa o hipoplasia a lo largo de su trayecto extra e intrapulmonar.",
+  "Base embriológica probable: incorporación anormal de la vena pulmonar común en la AI. También se proponen trauma, inflamación o proliferación.",
+  "Puede ser aislada o asociarse a cardiopatías (canal AV, Ebstein, atresia pulmonar, SHVI) y aparecer tras la reparación de un DVPAT o de un cor triatriatum.",
+  "Serie británica-irlandesa-sueca (58 casos): prematurez en 38 %, cardiopatía asociada en 79 %, anomalía extracardíaca en 28 %. Unilateral en 62 %, y de ellas 86 % izquierda."]},
+ {t:"Anatomía y patogenia",p:[
+  "Mecanismos: hipertrofia medial o proliferación intimal localizada en la unión con la AI, atresia de la vena en la unión e hipoplasia desde el hilio.",
+  "Casi siempre hay además proliferación intimal en las venas intraparenquimatosas, incluso del pulmón 'sano'. Eso explica los malos resultados quirúrgicos.",
+  "Las células que proliferan son miofibroblastos (marcadores de músculo liso) que expresan receptores tirosina-cinasa: mecanismo autocrino o paracrino y blanco terapéutico.",
+  "Hipertrofia medial arteriolar en ambos pulmones."]},
+ {t:"Clínica y diagnóstico",p:[
+  "Taquipnea persistente, neumonías a repetición, falla de crecimiento, hemoptisis, cianosis y evolución a falla derecha. Signos de HTP; soplo sistólico corto.",
+  "Eco: imágenes desde supraesternal, paraesternal alta y subcostal. Flujo normal casi continuo y fásico, con reversión breve tras la contracción auricular; en la estenosis, continuo, de alta velocidad, turbulento y sin fasicidad. El pulmón limita la vista de los segmentos proximales.",
+  "Rx: corazón poco agrandado, AP prominente, patrón reticular; el corazón se desplaza hacia el lado más afectado y la vascularización es asimétrica.",
+  "Gammagrafía de perfusión con tecnecio: perfusión ausente o disminuida en los segmentos afectados.",
+  "RM y TC son ideales; la TC además evalúa el parénquima. Cateterismo: HTP, enclavamiento alto del lado afectado y tránsito del contraste prolongado."]},
+ {t:"Tratamiento",p:[
+  "Resultados quirúrgicos decepcionantes por la afectación intraparenquimatosa. Algunos casos unilaterales mejoraron con reanastomosis o neumonectomía.",
+  "Cateterismo (balón, balón de corte, stent, incluso farmacoactivo): alivio a corto plazo con recurrencia casi universal.",
+  "La técnica sin sutura (destechar las venas en su unión con la AI) sería algo mejor que las técnicas previas.",
+  "Tratamiento dirigido antiproliferativo: el imatinib (inhibidor de tirosina-cinasa) enlenteció la progresión de la enfermedad multivaso.",
+  "Hoy el abordaje es multimodal (cirugía, cateterismo y tratamiento farmacológico dirigido), pero el pronóstico a largo plazo sigue siendo malo. El trasplante pulmonar puede ser curativo."]}
+]};
+QUIZ.push(
+ {tg:"Obstrucciones izquierdas",q:"Tipo celular que prolifera en la estenosis de venas pulmonares:",a:["Linfocitos","Miofibroblastos con receptores tirosina-cinasa","Células espumosas","Fibroblastos inflamatorios con granulomas"],r:1,e:"Base del uso de inhibidores como el imatinib. (Moss & Adams, cap. 35)"},
+ {tg:"Obstrucciones izquierdas",q:"¿Por qué la cirugía de la estenosis de venas pulmonares tiene malos resultados?",a:["Por la anestesia","Porque la proliferación intimal se extiende a las venas intraparenquimatosas","Porque siempre hay DVPAT","Porque la AI es pequeña"],r:1,e:"Incluso las venas del pulmón no obstruido pueden estar afectadas. (Moss & Adams, cap. 35)"},
+ {tg:"Obstrucciones izquierdas",q:"Resultado típico de la angioplastia o el stent en la estenosis de venas pulmonares:",a:["Curación definitiva","Alivio a corto plazo con recurrencia casi universal","Sin efecto inmediato","Mejoría solo en adultos"],r:1,e:"Por eso el abordaje es multimodal. (Moss & Adams, cap. 35)"},
+ {tg:"Obstrucciones izquierdas",q:"Factor frecuente en la serie de 58 casos de estenosis de venas pulmonares:",a:["Prematurez (38 %)","Síndrome de Marfan","Exposición a litio","Sexo femenino"],r:0,e:"Además, cardiopatía asociada en 79 %; la forma unilateral es mayormente izquierda. (Moss & Adams, cap. 35)"},
+ {tg:"Obstrucciones izquierdas",q:"Estudio que muestra la falta de perfusión de los segmentos afectados en la estenosis de venas pulmonares:",a:["Gammagrafía de perfusión con tecnecio-99m","Ecocardiograma fetal","Holter","Prueba de ejercicio"],r:0,e:"La Rx muestra vascularización asimétrica y desplazamiento del corazón hacia el lado afectado. (Moss & Adams, cap. 35)"},
+ {tg:"Obstrucciones izquierdas",q:"Opción potencialmente curativa en la estenosis de venas pulmonares difusa:",a:["Digoxina","Trasplante pulmonar","Septostomía","Banding pulmonar"],r:1,e:"(Moss & Adams, cap. 35)"}
+);
 if(typeof mossLoaded==="function")mossLoaded();

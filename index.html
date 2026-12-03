@@ -609,14 +609,14 @@ const CC=[
  pe:["Cianosis que no mejora con O2 en un neonato sin dificultad respiratoria: pensar TGA (hiperoxia negativa).","Radiografía: huevo sobre un hilo (pedículo estrecho).","Saturación diferencial invertida (posductal > preductal) si hay ductus con HTP o coartación; desaparece en horas.","Con septum íntegro casi no hay soplo.","No es \"mezcla\": son flujos netos AI→AD y aorta→pulmonar; tras la septostomía la CIA sí mezcla en ambos sentidos.","Stent pulmonar tras Lecompte: riesgo de ventana aortopulmonar iatrogénica."]},
 
 {id:"dvpat",n:"Drenaje venoso pulmonar anómalo total",ab:"DVPAT",g:3,
- res:"Todas las venas pulmonares drenan al sistema venoso sistémico. Tipos: supracardíaco (vena vertical a innominada, el más frecuente), cardíaco (seno coronario o AD), infracardíaco (por debajo del diafragma, casi siempre obstruido) y mixto. Requiere CIA para sobrevivir.",
- ind:"El DVPAT obstruido es una emergencia quirúrgica: no responde a PGE1 (puede empeorar). El no obstruido se repara electivamente en las primeras semanas.",
+ res:"Ninguna vena pulmonar llega a la AI: se conectan a una vena sistémica (≈ 9 por 100.000). Tipos: supracardíaco (vena vertical a la innominada izquierda, el más frecuente, o a la VCS); cardíaco (seno coronario; o la AD por malposición del septum primum en heterotaxia); infradiafragmático (a la porta o al ductus venoso, casi siempre obstruido); y mixto. La CIA o el FOP son obligatorios y la mezcla es completa: todas las cámaras tienen la misma saturación. Sin obstrucción, Qp/Qs de 3-5:1 y cianosis leve. Con obstrucción, edema pulmonar, HTP suprasistémica y bajo gasto.",
+ ind:"Toda forma se corrige cuanto antes, tras optimizar al paciente (ventilación, inotrópicos, corrección de la acidosis), idealmente solo con el eco. El obstruido es una emergencia quirúrgica: la PGE1 no lo resuelve, la septostomía demora la cirugía y el cateterismo puede empeorarlo.",
  opts:[
  {t:"cor",n:"Anastomosis del colector a la aurícula izquierda",c:"Supracardíaco e infracardíaco.",h:"CEC: anastomosis amplia del colector venoso a la cara posterior de la AI, cierre de la CIA y ligadura (o no) de la vena vertical.",x:"Estenosis de la anastomosis o de las venas pulmonares (~10-15 %), crisis de HTP en el postoperatorio, arritmias."},
  {t:"cor",n:"Destechamiento del seno coronario",c:"DVPAT al seno coronario.",h:"Se abre el techo del seno coronario hacia la AI y se cierra el defecto resultante con un parche, de modo que las venas pulmonares drenen a la AI.",x:"Obstrucción residual, arritmias."},
- {t:"cor",n:"Técnica sin sutura (sutureless)",c:"Estenosis de venas pulmonares posoperatoria; en algunos centros, de primera intención en DVPAT obstruido.",h:"Se suturan la AI y el pericardio adyacente, no la vena, para evitar la hiperplasia intimal en la línea de sutura.",x:"Reestenosis progresiva."}],
- lp:"La estenosis de venas pulmonares posoperatoria es la principal causa de mortalidad tardía.",
- pe:["Radiografía con edema pulmonar intenso y corazón chico en el neonato cianótico: DVPAT obstruido (diagnóstico diferencial con enfermedad pulmonar).","Forma supracardíaca no obstruida: imagen en muñeco de nieve en el niño mayor."]},
+ {t:"cor",n:"Técnica sin sutura (sutureless)",c:"Estenosis de venas pulmonares posoperatoria; en algunos centros, de primera intención (menos obstrucción posoperatoria y reoperaciones en un metaanálisis de 1.293 pacientes).",h:"Se suturan la AI y el pericardio adyacente, no la vena, para evitar la hiperplasia intimal en la línea de sutura.",x:"Reestenosis progresiva."}],
+ lp:"Sobrevida a 3 años del 85 % (registro europeo de 422 pacientes). Obstrucción venosa posoperatoria en ≈ 10-15 % a los 1,5-3 meses, con mortalidad a 3 años de 41 %; es la principal causa de mortalidad tardía. Factores de riesgo: venas hipoplásicas al nacer, ausencia de colector común, cardiopatía compleja e HTP posoperatoria. También obstrucción de la VCS, disfunción sinusal y arritmias auriculares tardías.",
+ pe:["Radiografía con edema pulmonar intenso y corazón chico en el neonato cianótico: DVPAT obstruido. Diferencial con enfermedad pulmonar e HTP persistente; los síntomas no suelen empezar en las primeras 12 h.","Forma supracardíaca no obstruida: imagen en muñeco de nieve en el niño mayor (no en los primeros meses).","La vena vertical no es una VCS izquierda: no la confundas al intervenir.","El tamaño de las venas pulmonares al diagnóstico es un predictor independiente de sobrevida.","Doppler de obstrucción: flujo continuo, turbulento y sin fasicidad; el colector se dilata antes de la estenosis.","Infradiafragmático: llorar, pujar o tragar empeoran la cianosis."]},
 
 {id:"truncus",n:"Tronco arterioso común",ab:"Truncus",g:3,
  res:"Un solo vaso arterial sale del corazón sobre una CIV infundibular grande y da origen a la aorta, las coronarias y las pulmonares. Collett-Edwards I (48-68 %), II (29-48 %), III (6-10 %); Van Praagh A3 (rama ausente, del lado del arco) y A4 (arco hipoplásico o interrumpido, 11-19 %). Válvula truncal tricúspide 69 %, cuadricúspide 22 %, a menudo displásica o insuficiente. Arco derecho 21-36 %, ductus ausente en ~50 %, anomalías coronarias de ostios en 37-49 %. ~Un tercio con 22q11.",
@@ -870,14 +870,14 @@ CC.push(
  pe:["Pulsos saltones como en el ductus grande, pero el soplo suele ser sistólico y no continuo.","Diferencia con truncus: hay dos válvulas semilunares y el septum infundibular está presente."]},
 
 {id:"dvpap",n:"Drenaje venoso pulmonar anómalo parcial",ab:"DVPAP",g:0,
- res:"Una o más venas pulmonares (no todas) drenan al sistema venoso sistémico: VCS (asociado a CIA seno venoso superior), AD, VCI (síndrome de la cimitarra, con hipoplasia pulmonar derecha y secuestro) o vena innominada (venas izquierdas). Fisiología de cortocircuito izquierda-derecha, similar a una CIA.",
+ res:"Una o más venas (no todas) llegan al sistema venoso sistémico; se halla en 0,6-0,7 % de las autopsias. En el seno venoso y en la malposición del septum primum las venas están bien conectadas pero drenan a la VCS o la AD. En el DVPAP propiamente dicho, lo más frecuente son las venas izquierdas a la innominada y luego las derechas a la VCI (cimitarra: hipoplasia pulmonar derecha, dextroposición, colaterales aortopulmonares, secuestro). Fisiología de CIA: una vena ≈ 20-25 % del flujo; todas menos una ≈ 80 % (como un DVPAT). Asociado a Turner (13-25 %) y Noonan.",
  ind:"Qp/Qs > 1,5 o dilatación de cavidades derechas. Cimitarra: según síntomas, HTP y circulación sistémica anómala al pulmón.",
  opts:[
  {t:"cor",n:"Parche que redirige las venas por la CIA",c:"Venas derechas que entran bajo en la VCS o en la AD.",h:"Parche intraauricular que conduce las venas anómalas a través de la CIA hacia la AI.",x:"Estenosis venosa pulmonar o de VCS, disfunción sinusal."},
  {t:"cor",n:"Operación de Warden",c:"Venas que entran alto en la VCS.",h:"Se secciona la VCS por encima de las venas anómalas y se anastomosa a la orejuela derecha; el muñón inferior de la VCS se dirige con un parche a la AI.",x:"Obstrucción de VCS, disfunción sinusal."},
  {t:"cor",n:"Reimplante de la vena anómala",c:"Venas izquierdas a la innominada; cimitarra.",h:"Anastomosis directa de la vena anómala a la AI (o a la orejuela izquierda); en cimitarra, túnel o reimplante y embolización de la arteria sistémica anómala.",x:"Estenosis de la vena reimplantada (más frecuente en cimitarra)."}],
- lp:"Muy buen pronóstico. Controlar estenosis venosa pulmonar y de VCS.",
- pe:["Toda CIA seno venoso tiene DVPAP hasta que se demuestre lo contrario.","Cimitarra: radiografía con la vena en forma de sable a la derecha, dextroposición cardíaca."]},
+ lp:"Muy buen pronóstico si no hay enfermedad vascular pulmonar. Venas izquierdas a la orejuela: 94 % de sobrevida a 15 años. Cimitarra: mortalidad temprana 5,9 % y 85 % libres de estenosis a 13 años. Controlar la estenosis venosa pulmonar, la de la VCS, la disfunción sinusal y las arritmias.",
+ pe:["En el seno venoso la comunicación es el orificio nativo de la vena destechada: se re-techa la vena, no se 'cierra la CIA'.","El seno venoso inferior se confunde con una CIA ostium secundum posterior: solo el 36 % se diagnosticó bien antes de la cirugía.","Sobrecarga del VD sin CIA = buscar DVPAP (RM ideal).","Buscar DVPAP en todo Turner o Noonan.","Cimitarra: radiografía con la vena en forma de sable a la derecha y dextroposición cardíaca. La forma infantil cursa con HTP; la del adulto suele ser benigna.","ECG del seno venoso: eje de P ≤ 15°."]},
 
 {id:"cortri",n:"Cor triatriatum",ab:"Cor triatriatum",g:1,
  res:"Membrana fibromuscular que divide la aurícula izquierda en una cámara posterior (recibe las venas pulmonares) y otra anterior (orejuela y mitral). El orificio de la membrana determina la obstrucción: se comporta como una estenosis mitral, con hipertensión venocapilar pulmonar.",
@@ -885,8 +885,8 @@ CC.push(
  opts:[
  {t:"cor",n:"Resección de la membrana",c:"Tratamiento definitivo.",h:"Con CEC, por vía auricular derecha transeptal o por la AI, se reseca completa la membrana; se reparan lesiones asociadas (CIA, DVPAP).",x:"Membrana residual, lesión mitral, arritmias auriculares."},
  {t:"per",n:"Dilatación con balón",c:"Paliación o pacientes de alto riesgo.",h:"Balón a través del orificio de la membrana por vía transeptal.",x:"Reestenosis frecuente."}],
- lp:"Excelente tras la resección completa; recurrencia rara.",
- pe:["Diferencial con estenosis mitral supravalvular: el anillo supramitral está por debajo de la orejuela; el cor triatriatum, por encima.","Edema pulmonar con VI normal: buscar obstrucción en la AI o en las venas pulmonares."]},
+ lp:"Excelente tras la resección completa: la HTP revierte y la recurrencia es rara. Sin cirugía, la sobrevida media es de 3 meses si el orificio mide < 3 mm y de 16 años si mide > 3 mm.",
+ pe:["Diferencial con el anillo supramitral: este está pegado a la base de las valvas, es inmóvil y tiene la orejuela y la fosa oval proximales. En el cor triatriatum la orejuela y el FOP quedan distales a la membrana.","Edema pulmonar con VI normal: buscar obstrucción en la AI o en las venas pulmonares.","Cateterismo: enclavamiento alto con AI verdadera normal.","Variantes: la cámara puede descomprimirse a la AD o por un DVPAT (fisiología de DVPAT), o ser subtotal (un solo pulmón).","En el adulto se confunde con estenosis mitral, pero no hay chasquido de apertura y la fibrilación auricular es rara."]},
 
 {id:"evp",n:"Estenosis de venas pulmonares",ab:"EVP",g:1,
  res:"Estrechez progresiva de una o más venas pulmonares por proliferación miofibroblástica intimal. Puede ser primaria (más en prematuros y con displasia broncopulmonar) o secundaria a reparación de DVPAT. Tiende a progresar a venas no afectadas y causa hipertensión pulmonar grave.",
@@ -895,8 +895,8 @@ CC.push(
  {t:"cor",n:"Reparación sin sutura (sutureless)",c:"Técnica quirúrgica de elección.",h:"Se reseca el tejido obstructivo y se sutura la AI al pericardio alrededor de los orificios venosos, sin tocar la íntima de la vena.",x:"Reestenosis, HTP persistente."},
  {t:"per",n:"Angioplastia con balón o stent",c:"Paliación, recurrencias o venas no accesibles quirúrgicamente.",h:"Balones de corte o stents en las venas por vía transeptal; reintervenciones frecuentes.",x:"Reestenosis rápida, perforación."},
  {t:"cor",n:"Tratamiento antiproliferativo y trasplante",c:"Enfermedad progresiva multivaso.",h:"Algunos centros agregan sirolimus o imatinib. Trasplante pulmonar en enfermedad difusa.",x:"Efectos adversos del tratamiento sistémico."}],
- lp:"Pronóstico reservado en la forma multivaso progresiva.",
- pe:["Prematuro con DBP e HTP que empeora: pedir eco dirigida a venas pulmonares.","Doppler: flujo continuo turbulento, sin la fasicidad normal."]},
+ lp:"Pronóstico malo en la forma multivaso progresiva, aun con tratamiento multimodal. La cirugía y el cateterismo alivian a corto plazo, pero la recurrencia es casi universal. El imatinib enlenteció la progresión. El trasplante pulmonar puede ser curativo.",
+ pe:["Prematuro con DBP e HTP que empeora: pedir eco dirigida a venas pulmonares (prematurez en 38 % de las series).","Doppler: flujo continuo turbulento, sin la fasicidad normal.","Forma unilateral en 62 %, casi siempre izquierda.","La proliferación intimal alcanza las venas intraparenquimatosas, incluso del pulmón 'sano'.","Gammagrafía de perfusión: segmentos afectados sin perfusión; la Rx muestra vascularización asimétrica."]},
 
 {id:"esubao",n:"Estenosis subaórtica",ab:"Subaórtica",g:1,
  res:"Obstrucción por debajo de la válvula aórtica: membrana o rodete fibromuscular discreto (la forma más común) o túnel fibromuscular difuso. Es adquirida y progresiva; se asocia a CIV, coartación y complejo de Shone. El jet daña la válvula aórtica (insuficiencia).",
@@ -2522,6 +2522,16 @@ const ALG=[
  uni:{r:"Vía univentricular (o reconstrucción quirúrgica si se busca 1½ ventrículo)",p:["Si el TSVD queda atrésico, es improbable que el VD crezca.","Un VD 'límite' con fisiología restrictiva puede funcionar mejor con la vía univentricular."],sch:["stages"]},
  eb:{r:"Mal pronóstico: trasplante o conversión a atresia tricuspídea (Starnes)",p:["La reparación o el reemplazo tricuspídeo con valvotomía tuvieron malos resultados.","Starnes: cierre de la tricúspide, fístula y luego vía cavopulmonar."],sch:["starnes"]}
 }},
+{id:"dvpat",n:"DVPAT: evaluación y conducta",cc:["dvpat"],start:"a",intro:"Sospecha: neonato con sobrecarga del VD, AI pequeña y venas que no entran en la AI. Eco completo: cada vena, colector, canal, CIA y lesiones asociadas.",nodes:{
+ a:{q:"¿Hay obstrucción venosa pulmonar? (flujo continuo, turbulento y no fásico; edema pulmonar con corazón chico; HTP suprasistémica)",o:[["Sí","ob"],["No","nob"]]},
+ ob:{r:"Emergencia: cirugía inmediata",p:["Estabilizar sin demorar: intubación, inotrópicos, corrección de la acidosis.","Operar con el diagnóstico por eco; si no alcanza, angio-RM o TC rápidas.","Evitar el cateterismo diagnóstico y la septostomía (demoran y pueden empeorar).","La PGE1 no lo resuelve; ECMO como puente si es necesario."],n:"t"},
+ nob:{r:"Cirugía electiva temprana",p:["Operar apenas se haga el diagnóstico, antes de que aparezcan insuficiencia cardíaca y enfermedad vascular pulmonar.","Tratar la insuficiencia cardíaca mientras tanto."],n:"t"},
+ t:{q:"¿A dónde conecta el colector?",o:[["Vena innominada o VCS (supracardíaco)","sup"],["Seno coronario","cs"],["Porta, ductus venoso o suprahepáticas (infradiafragmático)","inf"],["Mixto","mix"]]},
+ sup:{r:"Anastomosis latero-lateral amplia del colector a la AI",p:["Cierre de la CIA con parche (para dar volumen a la AI) y ligadura de la vena vertical.","Evitar la término-lateral (se acoda) y el uso aislado de la orejuela (boca chica).","Considerar la técnica sin sutura si las venas son pequeñas."],sch:["dvpat"]},
+ cs:{r:"Destechamiento del seno coronario (Van Praagh)",p:["Resección de la pared común seno coronario-AI por la AD y cierre del ostium del seno con sutura o parche.","Descartar estenosis en la unión del colector con el seno."]},
+ inf:{r:"Anastomosis del colector a la AI y ligadura del canal descendente",p:["Casi siempre está obstruido: cirugía de urgencia.","Misma técnica que en el supracardíaco, con el colector bajo, detrás de la AI."],sch:["dvpat"]},
+ mix:{r:"Reparación individualizada",p:["Definir el destino de cada vena (a menudo con RM o TC).","Combinación de técnicas (p. ej., destechar el seno coronario y reimplantar la vena que va a la innominada)."]}
+}},
 {id:"dsvd",n:"DSVD: elección de la reparación",cc:["dsvd"],start:"a",intro:"La clave es la relación de la CIV con las grandes arterias y la presencia de obstrucción pulmonar.",nodes:{
  a:{q:"¿Dónde está la CIV?",o:[["Subaórtica o doblemente relacionada","b"],["Subpulmonar (Taussig-Bing)","tb"],["No relacionada (remota)","rem"]]},
  b:{q:"¿Hay estenosis pulmonar significativa?",o:[["No","civt"],["Sí","tof"]]},
@@ -2718,7 +2728,7 @@ if(CC.some(c=>c.id===startId)||startId==="procedimientos"||startId==="apuntes"||
 else { openCC("tof",true); if(window.matchMedia("(max-width:760px)").matches) $("#v-cc").classList.remove("showdetail"); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v24" defer></script>
+<script src="data/moss.js?v=v25" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
