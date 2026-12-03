@@ -1153,7 +1153,7 @@ function openCC(id,fromHash){
     <p class="note">Material de estudio. Las indicaciones, edades y técnicas varían según el centro; contrastá con Moss &amp; Adams, Jonas y las guías de tu institución.</p>
   </div>`;
   $("#mark").onclick=()=>{done.has(id)?done.delete(id):done.add(id);store.set("cc_done",[...done]);openCC(id,true);};
-  $("#back").onclick=()=>{$("#v-cc").classList.remove("showdetail");};
+  $("#back").onclick=()=>{$("#v-cc").classList.remove("showdetail");if(location.hash)history.replaceState(null,"",location.pathname+location.search);};
   $("#fav").onclick=()=>{favs.has(id)?favs.delete(id):favs.add(id);store.set("cc_fav",[...favs]);const on=favs.has(id);const b=$("#fav");b.textContent=on?"★":"☆";b.classList.toggle("fav",on);b.setAttribute("aria-pressed",on);renderList();};
   $("#print").onclick=printFicha;
   document.querySelectorAll("#detail [data-alg]").forEach(b=>b.onclick=()=>openAlg(b.dataset.alg));
@@ -2715,7 +2715,7 @@ function finishSim(){
 
 
 /* ---------- fuentes y autoría ---------- */
-const APP_VER="v28 · diciembre de 2026";
+const APP_VER="v29 · diciembre de 2026";
 const MOSS_REF="Shaddy RE, Penny DJ, Feltes TF, et al., eds. Moss & Adams' Heart Disease in Infants, Children, and Adolescents: Including the Fetus and Young Adult. 10.ª ed. Philadelphia: Wolters Kluwer; 2021 (©2022). ISBN 978-1-9751-1660-6.";
 function renderFuentes(){
   const caps={};
@@ -2785,10 +2785,11 @@ function route(){
 renderGloss(); qzHome();
 const startId=location.hash.slice(1);
 if(CC.some(c=>c.id===startId)||startId==="procedimientos"||startId==="apuntes"||startId==="estudiar"||startId.startsWith("esq-")||startId.startsWith("uci")||isExtraRoute(startId)) route();
-else { openCC("tof",true); if(window.matchMedia("(max-width:760px)").matches) $("#v-cc").classList.remove("showdetail"); }
+else if(window.matchMedia("(max-width:760px)").matches){ $("#v-cc").classList.remove("showdetail"); if(location.hash) history.replaceState(null,"",location.pathname+location.search); }
+else { const rc=store.get("cc_recent",[]).find(x=>CC.some(c=>c.id===x)); openCC(rc||CC[0].id,true); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v28" defer></script>
+<script src="data/moss.js?v=v29" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
