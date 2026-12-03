@@ -2188,4 +2188,300 @@ QUIZ.push(
  {tg:"Obstrucciones izquierdas",q:"Estudio que muestra la falta de perfusión de los segmentos afectados en la estenosis de venas pulmonares:",a:["Gammagrafía de perfusión con tecnecio-99m","Ecocardiograma fetal","Holter","Prueba de ejercicio"],r:0,e:"La Rx muestra vascularización asimétrica y desplazamiento del corazón hacia el lado afectado. (Moss & Adams, cap. 35)"},
  {tg:"Obstrucciones izquierdas",q:"Opción potencialmente curativa en la estenosis de venas pulmonares difusa:",a:["Digoxina","Trasplante pulmonar","Septostomía","Banding pulmonar"],r:1,e:"(Moss & Adams, cap. 35)"}
 );
+MOSS.iaa={cap:"Cap. 33 · Aortic Arch and Vascular Anomalies (Ezon DS, Penny DJ)",sec:[
+ {t:"Anatomía y clasificación (Celoria y Patton)",p:[
+  "Discontinuidad en cualquier punto del arco aórtico.",
+  "Tipo A: en el istmo, distal a la última subclavia y proximal a la inserción del ductus. Tipo B: entre la carótida y la subclavia (casi siempre izquierdas). Tipo C: entre el tronco braquiocefálico y la carótida.",
+  "El arco es casi siempre izquierdo. Los raros casos con arco derecho fueron todos tipo B y con síndrome de DiGeorge.",
+  "Tipo A: hay un cordón atrésico entre el arco transverso distal y la aorta descendente. Van Mierop propuso que comparte su origen con la coartación; los otros tipos tendrían otra causa.",
+  "Tipo B: regresión inapropiada del cuarto arco izquierdo. Si además regresa el cuarto arco derecho, la subclavia derecha nace aberrante de la aorta descendente proximal, hallazgo frecuente en el tipo B.",
+  "El tipo B se asocia a CIV perimembranosa con septo desalineado hacia atrás y estenosis subaórtica (válvula bicúspide): el menor flujo hacia el arco contribuiría a la interrupción."]},
+ {t:"Genética y epidemiología",p:[
+  "Deleción 22q11 (DiGeorge) en 50-80 % del tipo B; rara en los tipos A y C. Es más frecuente en el tipo B aislado que cuando hay otras cardiopatías.",
+  "En una serie, el 43 % de los pacientes con 22q11 tenía interrupción del arco. Mecanismo: alteración de la migración de la cresta neural.",
+  "Frecuencia: 0,7-1,4 % de las cardiopatías congénitas. Tipo B 51-70 %, tipo A 30-44 % y tipo C 1-5 %."]},
+ {t:"Lesiones asociadas",p:[
+  "CIV en 72 %. Desalineación posterior del septo en ≥ 78 % del tipo B con CIV (y en la mitad del tipo A); obstrucción del TSVI frecuente.",
+  "Válvula aórtica bicúspide en 41 % del tipo A y 17 % del tipo B.",
+  "Subclavia anómala frecuente en el tipo B (rara en el A); se asocia a obstrucción del TSVI.",
+  "Otras asociaciones: truncus (11 %), TGA (6 %), ventana AP (4 %), ventrículo único funcional (3 %), DSVD (2 %) y canal AV (< 1 %)."]},
+ {t:"Clínica",p:[
+  "Shock cardiogénico al cerrarse el ductus: mala perfusión, oliguria, falla renal y acidosis.",
+  "Cianosis diferencial por cortocircuito D → I en el ductus. Tipo A: ambos brazos bien saturados y las piernas desaturadas. Tipo B: también el brazo izquierdo desaturado, porque la subclavia izquierda depende del ductus.",
+  "Tipo A: examen parecido a la coartación (brazos iguales, piernas débiles). Tipo B: diferencia entre brazos (derecho normal; izquierdo y piernas disminuidos). Hay que evaluar siempre los dos brazos y una pierna.",
+  "Rara vez se presenta en el adulto, como una coartación no reparada: hipertensión, gradiente brazo-pierna, hipertrofia del VI y colaterales."]},
+ {t:"Diagnóstico",p:[
+  "Fetal: la vista del arco puede mostrar la interrupción. Signo de la 'y' en el tipo B: la aorta ascendente sube recta al cuello y se divide en subclavia y carótida. Aorta más chica que la pulmonar; en el tipo A, discrepancia entre ventrículos.",
+  "El eco reemplazó al cateterismo. Evaluar: sitio de la interrupción, origen de las subclavias, hipoplasia de la válvula y el arco aórticos, CIV desalineada y TSVI, permeabilidad del ductus con flujo anterógrado a la aorta descendente.",
+  "Flujos esperados: tipo A, anterógrado por la aorta ascendente y el arco hasta la subclavia izquierda; tipo B, anterógrado hasta la carótida izquierda y retrógrado desde el ductus hacia la subclavia izquierda.",
+  "La TC define rápido el arco; la RM evita la radiación, pero tarda más y puede requerir intubación."]},
+ {t:"Manejo inicial",p:[
+  "Casi universalmente fatal sin cirugía: muerte a una media de 11 días de vida.",
+  "PGE1 al diagnóstico para mantener el ductus. En shock: reanimación, inotrópicos y ventilación mecánica.",
+  "Es habitual suspender la alimentación enteral por el riesgo de enterocolitis necrotizante (circulación sistémica ductus dependiente), aunque no hay consenso sobre su eficacia."]},
+ {t:"Cirugía: reparación primaria o por etapas",p:[
+  "Reparación simple: anastomosis del arco distal al arco transverso y cierre de la CIV.",
+  "Por etapas (era temprana): tubo interpuesto entre aorta ascendente y descendente más banding pulmonar, y luego cierre de la CIV y recambio del tubo. Hoy es de segunda línea: varias operaciones, el banding puede empeorar la obstrucción subaórtica y la mortalidad global es mayor.",
+  "Se reserva la estrategia por etapas para prematuros < 1.500 g, infección grave, hemorragia intracraneana, falla multiorgánica o anatomía desfavorable.",
+  "Actual: reparación completa neonatal en un tiempo. Se liga el ductus, se moviliza ampliamente la aorta y se anastomosa la descendente a la ascendente; la ampliación con homoinjerto o pericardio redujo la obstrucción del arco.",
+  "La subclavia derecha aberrante alarga la distancia entre los cabos: a veces hay que resecar la subclavia, y algunos usaron la carótida izquierda como conducto sin secuelas neurológicas."]},
+ {t:"Obstrucción del TSVI",p:[
+  "La CIV desalineada hacia atrás puede obstruir el TSVI; decidir si tratarla es difícil.",
+  "Criterios propuestos: intervenir si el TSVI mide < 3,5-4 mm; no tratarlo si el diámetro del TSVI (mm) > peso (kg) + 2; vía univentricular si es menor que el peso. Anillo aórtico < peso + 1,5 predijo reintervención sin Yasui. Raíz aórtica con Z < −2,5: más reoperación.",
+  "Opciones: resección del músculo obstructivo (septo infundibular) por la tricúspide y la CIV, si el anillo aórtico es adecuado; o parche de CIV más chico, fijado al lado izquierdo del septo infundibular, que lo tracciona.",
+  "La valvuloplastia con balón alivia una obstrucción localizada, pero recurre (100 % a 16 años).",
+  "Obstrucción grave: Yasui (reconstrucción tipo Norwood del arco, DKS, túnel de la CIV que incorpora ambas grandes arterias al VI y conducto VD-AP) o Ross-Konno. Con hipoplasia de cavidades izquierdas: Norwood con fístula y vía univentricular."]},
+ {t:"Resultados",p:[
+  "CHSS 2005 (16 años): con anastomosis directa y ampliación con parche, 18 % murió, 23 % requirió reintervención y 59 % sobrevivió sin reintervención (47 % sin parche). Con tubo interpuesto sin ampliación: 30 % muertos y solo 16 % sin reintervención.",
+  "Paciente ideal (> 3,5 kg, CIV de mala alineación grande, reparación en un tiempo con parche): 69 % libre de reintervención y 7 % de mortalidad a 16 años.",
+  "Otras series: 79 % de sobrevida a 13 años; reintervención 18 % a 5 y 10 años (riesgo: < 2,5 kg y era temprana).",
+  "Factores de mortalidad temprana: gravedad preoperatoria, acidosis, falla renal, era antigua, estrategia por etapas, menor edad y peso, sexo femenino, tipos B o C, Norwood/DKS. El PTFE en el arco aumentó la reintervención."]}
+]};
+QUIZ.push(
+ {tg:"Obstrucciones izquierdas",q:"Tipo de interrupción del arco aórtico más frecuente:",a:["Tipo A (istmo)","Tipo B (entre carótida y subclavia izquierdas)","Tipo C (entre braquiocefálico y carótida)","Todos por igual"],r:1,e:"Tipo B 51-70 %, tipo A 30-44 % y tipo C 1-5 %. (Moss & Adams, cap. 33)"},
+ {tg:"Obstrucciones izquierdas",q:"Frecuencia de deleción 22q11 en la interrupción del arco tipo B:",a:["< 5 %","10-20 %","50-80 %","100 %"],r:2,e:"Es rara en los tipos A y C. (Moss & Adams, cap. 33)"},
+ {tg:"Obstrucciones izquierdas",q:"Neonato con interrupción tipo B: patrón de pulsos esperado:",a:["Cuatro pulsos iguales","Brazo derecho normal; brazo izquierdo y piernas disminuidos","Brazos disminuidos y piernas normales","Solo las piernas disminuidas"],r:1,e:"La subclavia izquierda nace distal a la interrupción y depende del ductus. (Moss & Adams, cap. 33)"},
+ {tg:"Obstrucciones izquierdas",q:"'Signo de la y' en el eco fetal:",a:["Coartación","Interrupción del arco tipo B: la aorta ascendente sube recta y se divide en subclavia y carótida","Doble arco aórtico","Sling pulmonar"],r:1,e:"Además, la aorta suele ser más chica que la pulmonar. (Moss & Adams, cap. 33)"},
+ {tg:"Obstrucciones izquierdas",q:"Estrategia quirúrgica preferida hoy en la interrupción del arco:",a:["Tubo interpuesto + banding y luego cierre de CIV","Reparación completa neonatal en un tiempo, con anastomosis directa (± ampliación con parche) y cierre de la CIV","Solo PGE1 hasta el año","Stent ductal definitivo"],r:1,e:"La estrategia por etapas queda para < 1.500 g, infección grave, hemorragia intracraneana, falla multiorgánica o anatomía desfavorable. (Moss & Adams, cap. 33)"},
+ {tg:"Obstrucciones izquierdas",q:"Mecanismo de obstrucción del TSVI en la interrupción tipo B:",a:["Membrana subaórtica aislada","Desalineación posterior del septo infundibular con la CIV","Hipertrofia septal asimétrica","Insuficiencia mitral"],r:1,e:"Ocurre en ≥ 78 % del tipo B con CIV. (Moss & Adams, cap. 33)"},
+ {tg:"Obstrucciones izquierdas",q:"Componentes de la operación de Yasui:",a:["Switch arterial y Lecompte","Reconstrucción del arco tipo Norwood, DKS, túnel de la CIV al VI que incorpora ambas grandes arterias y conducto VD-AP","Ross aislado","Banding bilateral"],r:1,e:"Se usa en la obstrucción grave del TSVI con ventrículos adecuados. (Moss & Adams, cap. 33)"},
+ {tg:"Obstrucciones izquierdas",q:"Sin cirugía, la interrupción del arco lleva a la muerte a una media de:",a:["11 días de vida","6 meses","2 años","10 años"],r:0,e:"Por eso la PGE1 se inicia al diagnóstico. (Moss & Adams, cap. 33)"},
+ {tg:"Obstrucciones izquierdas",q:"Según el estudio CHSS, ¿qué técnica tuvo los peores resultados a 16 años?",a:["Anastomosis directa con parche","Anastomosis directa sin parche","Tubo interpuesto sin ampliación del arco","Yasui"],r:2,e:"Solo el 16 % sobrevivió sin reintervención y murió el 30 %. (Moss & Adams, cap. 33)"}
+);
+MOSS.anillos={cap:"Cap. 33 · Aortic Arch and Vascular Anomalies (Ezon DS, Penny DJ)",sec:[
+ {t:"Conceptos básicos",p:[
+  "El lado del arco se define por el bronquio sobre el que cruza el arco transverso.",
+  "Hay anillo vascular cuando el ductus o el ligamento arterioso queda del lado contrario al arco transverso y cierra el círculo alrededor de la tráquea y el esófago.",
+  "Un divertículo de Kommerell indica que existe (o existió) un ductus que llega a él: siempre hay anillo vascular.",
+  "Causas más frecuentes de anillo: el doble arco aórtico (≈ 55 %) y el arco derecho con ligamento izquierdo (≈ 45 %), en general con subclavia izquierda aberrante y Kommerell."]},
+ {t:"Arco aórtico derecho",p:[
+  "Prevalencia ≈ 0,1 % (0,35 % de los fetos estudiados sin otra cardiopatía). Se asocia a 22q11 aun sin cardiopatía (5-13 % de los fetos afectados).",
+  "Imagen en espejo verdadera: el ductus es derecho y va a la aorta descendente; primera rama, braquiocefálico izquierdo.",
+  "Más frecuente: ductus izquierdo que nace de la base del braquiocefálico izquierdo. Queda anterior y no forma anillo, salvo que se inserte en la aorta descendente.",
+  "Hasta el 98 % de los arcos derechos con ramificación en espejo tiene cardiopatía: Fallot ± atresia pulmonar (79 %) y truncus. El 25 % de los Fallot y el 35-60 % de los truncus tienen arco derecho."]},
+ {t:"Subclavia aberrante y divertículo de Kommerell",p:[
+  "El arco izquierdo con subclavia derecha aberrante es la anomalía del arco más frecuente (0,4-2 % de la población). Sin ductus derecho no forma anillo. Más frecuente en Down, 22q11 y Turner (8 %).",
+  "Arco derecho con subclavia izquierda aberrante: ≈ 0,1 %; el 25 % de los arcos derechos la tiene.",
+  "Kommerell: dilatación del origen de la subclavia aberrante por el flujo fetal del ductus. La subclavia conserva su calibre: estrechamiento brusco en la unión.",
+  "Suele ser un anillo laxo: muchos asintomáticos o con síntomas leves (disfagia, estridor) por compresión esofágica.",
+  "A largo plazo: aterosclerosis y tortuosidad (5 %) y aneurisma (hasta 8 %), y casi la mitad de los aneurismas se rompe. Algunos recomiendan operar aun sin síntomas; se halló necrosis medial en el 50 % de los divertículos resecados en niños.",
+  "Con Fallot puede no haber divertículo, por el menor flujo ductal fetal."]},
+ {t:"Doble arco aórtico",p:[
+  "La aorta ascendente se divide en dos arcos, uno a cada lado de la tráquea, que se unen detrás del esófago. La descendente está a la izquierda. Ramas simétricas.",
+  "Siempre forma anillo. Arco derecho dominante en 70-89 %. Puede ser incompleto (un tercio), siempre con atresia del arco izquierdo, en general distal a la subclavia; el cordón fibroso mantiene el anillo.",
+  "Predominio masculino (67 %). Rara vez sindrómico. Cardiopatía asociada en 17 % (CIV, CIA, Fallot); también atresia esofágica.",
+  "Es el anillo que se presenta más temprano: la mayoría en el período neonatal y todos antes de los 3 años en una serie de 81. Síntomas respiratorios en 91 % (estridor, sibilancias), digestivos en 40 % (atragantamiento) y cardíacos en 28 %. Puede haber apneas reflejas con cianosis.",
+  "También es la causa principal de anillo en adultos (46 %), en ellos más con síntomas respiratorios que con disfagia."]},
+ {t:"Diagnóstico del doble arco",p:[
+  "Objetivo: confirmar el diagnóstico, definir el arco dominante (indica el lado de la toracotomía) y buscar segmentos atrésicos.",
+  "TC y RM son las mejores. En una serie, la RM predijo siempre el arco dominante; la TC y la angiografía se equivocaron en algunos casos.",
+  "El doble arco incompleto se confunde con el arco derecho en espejo. Orientan: ramas simétricas respecto de la tráquea, trayecto más posterior del arco izquierdo incompleto y divertículo de Kommerell en la descendente.",
+  "Rx: estrechez traqueal con indentación bilateral, pero solo es positiva en 47 % (26 % normal). Esofagograma: impresiones bilaterales (la derecha más alta) e indentación posterior.",
+  "El eco puede diagnosticarlo (fetal o posnatal) y descarta cardiopatía asociada."]},
+ {t:"Tratamiento del doble arco",p:[
+  "Casi todos requieren cirugía: sección del arco no dominante y del ligamento homolateral, y liberación de la tráquea y el esófago. Mediana: 1,4 meses de edad.",
+  "Toracotomía del lado del arco no dominante (casi siempre izquierda); esternotomía si hay reparación intracardíaca; o abordaje videotoracoscópico.",
+  "Arco derecho en espejo con ligamento izquierdo: basta seccionar el ligamento. Doble arco incompleto: seccionar el segmento atrésico y el ligamento si contribuye al anillo.",
+  "Resultados: sobrevida 97 % al mes y 96 % a 5 años. Quilotórax 9 % y parálisis cordal 3 %; rara reintervención (suspensión del braquiocefálico)."]},
+ {t:"Sling de la arteria pulmonar",p:[
+  "La rama izquierda nace de la derecha y pasa entre la tráquea y el esófago. No es un anillo completo, pero la tráquea queda 'en una morsa'.",
+  "Tipo 1: bifurcación bronquial normal. Tipo 2: bronquio puente hacia el pulmón derecho, carina baja (T6), estenosis traqueal frecuente con anillos cartilaginosos completos e hipoplasia del pulmón derecho.",
+  "Anillos traqueales en 38 % (autopsias) y estenosis bronquial derecha en 22 %. 90 % se presenta en la lactancia: estridor, neumonías, distrés y falla respiratoria.",
+  "Asociaciones: VCS izquierda (22 %), ductus (39 %), CIV, CIA, Fallot; ano imperforado en 14 % del tipo 2; atresia esofágica.",
+  "Diagnóstico: Rx con desviación mediastinal e hiperinsuflación (sobre todo derecha). Esofagograma con indentación anterior (los anillos dan indentación posterior o lateral), pero pierde > 20 %. La TC multicorte define vasos y vía aérea; la broncoscopía es riesgosa y no ve más allá de la estenosis.",
+  "Tratamiento: reimplante de la rama izquierda en el tronco y traqueoplastia (por deslizamiento; en estenosis largas, con parche). Mortalidad en series recientes ≈ 8 %. Estenosis de la rama reimplantada en 74 % (45 % reintervenidos)."]},
+ {t:"Otras anomalías",p:[
+  "Compresión traqueal por el tronco braquiocefálico: nace más posterior y cruza por delante de la tráquea. Puede causar apneas, tos, estridor e infecciones; también ocurre con anatomía normal en pacientes con compromiso neurológico. Tratamiento: aortopexia.",
+  "Origen de una rama pulmonar de la aorta ascendente (mal llamado hemitruncus): más frecuente la derecha. Actúa como una gran colateral, con hiperflujo y enfermedad vascular pulmonar precoz si no se corrige.",
+  "Circunfleja aórtica, quinto arco persistente y arco cervical: variantes raras descriptas en el capítulo."]}
+]};
+QUIZ.push(
+ {tg:"Otras",q:"Causa más frecuente de anillo vascular:",a:["Sling pulmonar","Doble arco aórtico","Subclavia derecha aberrante con arco izquierdo","Compresión por el tronco braquiocefálico"],r:1,e:"≈ 55 %; le sigue el arco derecho con ligamento izquierdo (≈ 45 %). (Moss & Adams, cap. 33)"},
+ {tg:"Otras",q:"La anomalía del arco aórtico más frecuente en la población es:",a:["Doble arco","Arco izquierdo con subclavia derecha aberrante (0,4-2 %)","Arco derecho en espejo","Sling pulmonar"],r:1,e:"Sin ductus derecho no forma anillo; puede dar disfagia lusoria. (Moss & Adams, cap. 33)"},
+ {tg:"Otras",q:"¿Qué indica la presencia de un divertículo de Kommerell?",a:["Coartación","Que existe un ductus o ligamento que llega a él: hay anillo vascular","Interrupción del arco","Nada relevante"],r:1,e:"Riesgo tardío de aneurisma (hasta 8 %), y casi la mitad se rompe. (Moss & Adams, cap. 33)"},
+ {tg:"Otras",q:"En el doble arco aórtico, el arco dominante suele ser:",a:["El izquierdo","El derecho (70-89 %)","Ambos iguales siempre","Depende del sexo"],r:1,e:"Se secciona el no dominante por toracotomía de ese lado, casi siempre la izquierda. (Moss & Adams, cap. 33)"},
+ {tg:"Otras",q:"Estudio que mejor predijo el arco dominante en el doble arco aórtico:",a:["Rx de tórax","RM","Esofagograma","Eco"],r:1,e:"La TC y la angiografía se equivocaron en algunos casos; la Rx fue positiva solo en el 47 %. (Moss & Adams, cap. 33)"},
+ {tg:"Otras",q:"Indentación esofágica típica del sling pulmonar:",a:["Posterior","Anterior (la rama pasa entre tráquea y esófago)","Bilateral posterior","Ninguna"],r:1,e:"Los anillos vasculares dan indentación posterior o lateral. (Moss & Adams, cap. 33)"},
+ {tg:"Otras",q:"Asociación respiratoria clave del sling pulmonar tipo 2:",a:["Fístula traqueoesofágica","Anillos traqueales completos, bronquio puente y estenosis traqueal","Secuestro pulmonar","Hernia diafragmática"],r:1,e:"También hipoplasia del pulmón derecho; ano imperforado en 14 %. (Moss & Adams, cap. 33)"},
+ {tg:"Otras",q:"Cardiopatía más asociada al arco aórtico derecho con ramificación en espejo:",a:["CIA","Fallot ± atresia pulmonar (79 %)","Coartación","SHVI"],r:1,e:"Hasta el 98 % de estos arcos tiene cardiopatía; también el truncus. (Moss & Adams, cap. 33)"},
+ {tg:"Otras",q:"Complicación más frecuente tras el reimplante de la rama izquierda en el sling pulmonar:",a:["Quilotórax","Estenosis de la rama reimplantada (74 %)","BAV","Endocarditis"],r:1,e:"El 45 % de ellos requirió al menos una reintervención. (Moss & Adams, cap. 33)"}
+);
+MOSS.alcapa={cap:"Cap. 32 · Congenital Anomalies of the Coronary Vessels and the Aortic Root (Frommelt PC)",sec:[
+ {t:"Clasificación de las anomalías coronarias",p:[
+  "Sin isquemia: por ejemplo, duplicación coronaria; sin riesgo de muerte súbita.",
+  "Isquemia obligada: ALCAPA y atresia o estenosis grave de un ostium; síntomas frecuentes, insuficiencia cardíaca grave en el lactante y muerte súbita.",
+  "Isquemia excepcional: origen aórtico anómalo desde el seno opuesto (AAOCA); isquemia solo ante estrés intenso.",
+  "ALCAPA ≈ 1 en 300.000 niños. El ARCAPA (coronaria derecha desde la pulmonar) es mucho más raro (0,002 %)."]},
+ {t:"Historia y asociaciones",p:[
+  "Primera descripción anatomopatológica en 1885. Bland, White y Garland correlacionaron clínica y autopsia en 1933 (síndrome de Bland-White-Garland).",
+  "En 1962, Fontana y Edwards reunieron 58 autopsias: la mayoría murió antes de los 13 meses.",
+  "Suele ser aislada; rara vez con ductus, CIV, Fallot, coartación o SHVI. En el SHVI puede manifestarse tras el Norwood si la coronaria anómala queda separada de la neoaorta."]},
+ {t:"Fisiopatología",p:[
+  "En el feto no hay isquemia: la resistencia pulmonar alta y el contenido de O₂ de la AP mantienen el flujo anterógrado por la coronaria izquierda.",
+  "Al nacer caen la presión y la saturación de la AP: disminuye el flujo anterógrado y el VI pasa a depender de colaterales desde la coronaria derecha.",
+  "Al seguir cayendo la presión diastólica pulmonar, la coronaria derecha es la única fuente, y aparece robo: flujo retrógrado de la izquierda hacia la AP.",
+  "Sin colaterales suficientes, hasta el 90 % muere en el primer año. Con buenas colaterales puede presentarse en la niñez o la adultez, con función del VI más conservada."]},
+ {t:"Clínica",p:[
+  "Lactante en los primeros meses: signos sutiles de bajo gasto e irritabilidad con la alimentación; luego insuficiencia cardíaca franca (sudoración, taquipnea, palidez, sibilancias, falla de crecimiento).",
+  "La isquemia progresiva dilata el VI, dilata el anillo mitral y fibrosa los papilares: insuficiencia mitral. Puede presentarse en shock, igual que cualquier miocardiopatía dilatada grave.",
+  "Niños mayores y adultos con buenas colaterales: a menudo asintomáticos; se detecta por soplo de insuficiencia mitral o cardiomegalia. Rara vez disnea, síncope o angina de esfuerzo; muerte súbita con el esfuerzo descripta pero rara.",
+  "La insuficiencia mitral es frecuente aun con buena función, porque los papilares son el territorio más 'distante' de la circulación coronaria."]},
+ {t:"Diagnóstico",p:[
+  "ECG: infarto anterolateral con Q en DI, aVL y V4-V6. Aumenta la sospecha, pero se necesita imagen.",
+  "El eco transtorácico es el estudio de elección y reemplazó al cateterismo; TC, RM o cateterismo si hay dudas.",
+  "Toda disfunción sistólica del VI obliga a descartar ALCAPA.",
+  "Sensibilidad de los signos eco: flujo reverso en la coronaria izquierda 91 %, flujo colateral 85 %, coronaria derecha dilatada 81 %, Doppler anormal en la AP 79 %, insuficiencia mitral 74 %, disfunción del VI 66 %, fibroelastosis 57 %. La visualización directa del origen anómalo solo en 54 %.",
+  "La coronaria suele entrar en la cara posterior e izquierda del tronco pulmonar, pero pasa cerca del seno aórtico izquierdo y puede parecer normal: no confiar solo en la imagen 2D.",
+  "Color: flujo en la DA hacia la AP (azul) y chorro diastólico en la AP. Colaterales: señales lineales diastólicas en el septo (diferencia con la CIV, que es sistólica y de alta velocidad).",
+  "La dilatación de la coronaria derecha puede ser poco llamativa en el lactante con pocas colaterales, y muy marcada y tortuosa en el niño mayor."]},
+ {t:"Tratamiento y evolución",p:[
+  "Cirugía siempre al diagnóstico, a cualquier edad: el objetivo es restablecer el flujo anterógrado desde la aorta a la coronaria izquierda.",
+  "La ligadura de la coronaria en su origen (para frenar el robo) fue el primer tratamiento eficaz, pero se abandonó por muerte súbita tardía.",
+  "Reimplante directo en la aorta: técnica de elección, con recuperación rápida de la función y excelente sobrevida aun con el VI muy deprimido. Mejoró con la experiencia del switch arterial.",
+  "Takeuchi (túnel intrapulmonar desde una ventana aortopulmonar): más complicaciones (estenosis supravalvular pulmonar y fugas del túnel).",
+  "Remodelado rápido esperable: mejor geometría y fracción de eyección, menos insuficiencia mitral. A veces persisten disfunción e insuficiencia mitral, y se requiere plástica o reemplazo mitral o, rara vez, trasplante."]},
+ {t:"Origen aórtico anómalo (AAOCA): diferencial",p:[
+  "La forma de riesgo es la coronaria que nace del seno opuesto con trayecto interarterial. Prevalencia: izquierda desde el seno derecho 0,03-0,15 %; derecha desde el izquierdo 0,28-0,92 %. Los trayectos prepulmonar, retroaórtico e intraconal (intraseptal) se consideran benignos.",
+  "La muerte súbita es rara y siempre con ejercicio vigoroso. Mecanismos: ostium en hendidura, origen en ángulo agudo y, sobre todo, segmento intramural que se aplana cuando sube la presión aórtica.",
+  "Solo ≈ 50 % de quienes mueren tuvo síntomas previos (dolor torácico o síncope de esfuerzo); el ECG y la ergometría suelen ser normales. Los síntomas son raros antes de la adolescencia.",
+  "Eco: origen alto cerca de la unión sinotubular, ángulo oblicuo y trayecto dentro de la pared aórtica anterior. Confirmar con TC o RM, que además ven cicatriz y perfusión con estrés.",
+  "La coronaria izquierda interarterial intramural desde el seno derecho es la de mayor riesgo: según las guías AHA/ACC y AATS, es razonable operarla aun sin isquemia demostrada."]}
+]};
+QUIZ.push(
+ {tg:"Otras",q:"¿Por qué el ALCAPA no da isquemia en la vida fetal?",a:["Porque el VI no trabaja","Porque la resistencia pulmonar alta y el O₂ de la AP mantienen flujo anterógrado en la coronaria","Porque la coronaria derecha la irriga","Porque el ductus está cerrado"],r:1,e:"Al caer la presión pulmonar posnatal aparece el robo hacia la AP. (Moss & Adams, cap. 32)"},
+ {tg:"Otras",q:"Signo eco más sensible de ALCAPA:",a:["Ver el origen en la AP (54 %)","Flujo reverso en la coronaria izquierda (91 %)","Fibroelastosis (57 %)","Disfunción del VI (66 %)"],r:1,e:"También flujo colateral (85 %) y coronaria derecha dilatada (81 %). (Moss & Adams, cap. 32)"},
+ {tg:"Otras",q:"Mortalidad del ALCAPA no operado con colaterales insuficientes:",a:["≈ 10 % al año","Hasta 90 % en el primer año","≈ 50 % a los 10 años","Igual a la población general"],r:1,e:"(Moss & Adams, cap. 32)"},
+ {tg:"Otras",q:"¿Por qué se abandonó la ligadura de la coronaria izquierda en el ALCAPA?",a:["Por sangrado","Por muerte súbita tardía","Por estenosis pulmonar","Porque era técnicamente imposible"],r:1,e:"El objetivo actual es restablecer un sistema de dos coronarias con flujo anterógrado. (Moss & Adams, cap. 32)"},
+ {tg:"Otras",q:"Complicaciones propias del Takeuchi:",a:["Insuficiencia aórtica","Estenosis supravalvular pulmonar y fugas del túnel","BAV completo","Quilotórax"],r:1,e:"Por eso el reimplante directo es la técnica de elección. (Moss & Adams, cap. 32)"},
+ {tg:"Otras",q:"Hallazgo Doppler que diferencia una colateral septal del ALCAPA de una CIV:",a:["Señal sistólica de alta velocidad","Señal lineal diastólica de baja velocidad","Ausencia de flujo","Flujo continuo de alta velocidad"],r:1,e:"La CIV da flujo sistólico de alta velocidad. (Moss & Adams, cap. 32)"},
+ {tg:"Otras",q:"Variante de AAOCA de mayor riesgo, en la que las guías consideran razonable la cirugía aun sin isquemia demostrada:",a:["Derecha desde el seno izquierdo con trayecto retroaórtico","Izquierda desde el seno derecho, interarterial e intramural","Circunfleja desde la derecha retroaórtica","Coronaria única con trayecto prepulmonar"],r:1,e:"Suele tener un segmento intramural más largo. (Moss & Adams, cap. 32)"},
+ {tg:"Otras",q:"Mecanismo más probable de isquemia en el AAOCA intramural con ejercicio:",a:["Compresión entre aorta y pulmonar por presión pulmonar alta","Aplanamiento del segmento intramural al aumentar la presión aórtica, con ostium en hendidura y origen en ángulo agudo","Espasmo coronario","Trombosis"],r:1,e:"La compresión por la AP es improbable por su baja presión. (Moss & Adams, cap. 32)"}
+);
+MOSS.vu={cap:"Cap. 50 · Univentricular Atrioventricular Connection (Earing MG, Hagler DJ, Edwards WD)",sec:[
+ {t:"Nomenclatura",p:[
+  "Hay mucha controversia: 'ventrículo único', 'corazón univentricular' o 'ventrículo común'. Casi siempre existen dos cámaras ventriculares.",
+  "Un ventrículo tiene porción de entrada (del anillo AV a los papilares), trabecular y de salida. En el VI la entrada y la salida están en continuidad fibrosa; en el VD las separa la cresta supraventricular.",
+  "Anderson: una cámara con ≥ 50 % de una entrada es un ventrículo; con < 50 % es rudimentaria ('cámara de salida' si tiene tracto de salida, 'bolsa trabecular' si no).",
+  "Conexión AV univentricular (1984): las aurículas se conectan a un solo ventrículo, porque falta una conexión (atresia tricuspídea o mitral) o porque ambas se comprometen con el mismo (doble entrada). El capítulo usa el término 'ventrículo único funcional'."]},
+ {t:"Morfología y conexiones",p:[
+  "Lo más frecuente es la doble entrada de VI (DEVI) con VD hipoplásico anterosuperior; habitualmente con conexión VA discordante (aorta desde el VD rudimentario).",
+  "Morfología del ventrículo dominante: continuidad AV-semilunar = VI; conus muscular entre ambas = VD. Puede ser indeterminado.",
+  "Seis conexiones AV posibles: concordante, discordante, ambigua (isomerismo), doble entrada, ausencia derecha y ausencia izquierda. La doble entrada por válvula común (casi siempre de VD) es menos frecuente que la DEVI (12 % frente a 88 %).",
+  "Override (anular, por desalineación de septos): una aurícula conecta con el ventrículo que recibe ≥ 50 % de su válvula. Straddling (cordal): las cuerdas se insertan en el ventrículo contralateral a través de la CIV; la válvula que cabalga suele estar del lado de la cámara hipoplásica.",
+  "Estenosis de alguna válvula AV en 30 % de las dobles entradas (más la izquierda); puede haber válvula en paracaídas."]},
+ {t:"Conexiones VA y la CIV (foramen bulboventricular)",p:[
+  "Cualquier conexión VA es posible. En la DEVI predomina la transposición (86 %), sobre todo con asa L (63 %); el 23 % tiene TGA en asa D y el 14 %, grandes arterias normales (corazón de Holmes).",
+  "Obstrucción pulmonar frecuente: subpulmonar por desviación posterior del septo infundibular, inserciones anómalas o herniación valvular, o valvular (bicúspide, anillo hipoplásico).",
+  "La comunicación con la cámara rudimentaria es muscular. Es restrictiva en 47 % y puede volverse restrictiva con el tiempo, sobre todo con TGA sin estenosis pulmonar."]},
+ {t:"Formas de DEVI (Van Praagh)",p:[
+  "La DEVI representa el 78 % de la serie de Van Praagh.",
+  "A-I, grandes arterias normales (corazón de Holmes, 15 %): la CIV suele crear obstrucción subpulmonar y una circulación balanceada.",
+  "A-II, VD hipoplásico a la derecha y TGA (25 %): aorta anterior derecha; puede haber estenosis subaórtica y pulmonar.",
+  "A-III, VD hipoplásico a la izquierda y TGA (38 %, la más frecuente): parecida a la TGA congénitamente corregida.",
+  "Obstrucción subaórtica: en la CIV o por hipertrofia del VD rudimentario. Más frecuente tras un banding pulmonar y con atresia de la válvula AV derecha; suele asociarse a coartación.",
+  "Doble entrada de VD (5 %): VI rudimentario posteroinferior; DSVD o salida única con estenosis o atresia pulmonar frecuentes. Formas mixtas o indeterminadas (≈ 5 %)."]},
+ {t:"Conducción y ECG",p:[
+  "En la doble entrada, el nodo AV conector es anterolateral (en el margen agudo de la válvula AV derecha), y el haz no ramificado corre por el borde derecho de la CIV, como en la TGA corregida.",
+  "Con VD rudimentario izquierdo, el haz da un rodeo por delante de la válvula pulmonar posterior: hay que tenerlo en cuenta al ampliar la CIV.",
+  "En la atresia tricuspídea clásica, el haz es como en una CIV aislada.",
+  "ECG de la DEVI: despolarización septal anormal, vector inicial hacia la izquierda y adelante; falta la Q precordial."]},
+ {t:"Clínica",p:[
+  "Depende sobre todo de la obstrucción pulmonar o sistémica.",
+  "Sin estenosis pulmonar: como una CIV grande, con insuficiencia cardíaca en los primeros 3 meses y poca cianosis. Si la insuficiencia aparece antes, en el período neonatal, pensar en lesiones asociadas (obstrucción aórtica, coartación, válvula AV).",
+  "Flujo preferencial: favorable en la DEVI con VI derecho y TGA (la sangre venosa sistémica va a la pulmonar); desfavorable, tipo TGA, con VD subaórtico derecho y straddling.",
+  "Con estenosis o atresia pulmonar: cianosis neonatal; soplo eyectivo y R2 único; soplo continuo por ductus o colaterales.",
+  "Sin protección del lecho pulmonar, la enfermedad vascular puede instalarse hacia los 2 años."]},
+ {t:"Imágenes y cateterismo",p:[
+  "Eco secuencial: situs abdominal, aurículas, conexión AV (el apical 4 cámaras define el compromiso de cada válvula), conexión VA. El eje corto muestra papilares, cuerdas, la cámara rudimentaria y el tamaño de la CIV.",
+  "Gradiente subaórtico: usar el gradiente medio por Doppler (el pico instantáneo sobreestima). Si hay obstrucción subaórtica, buscar hipoplasia del anillo y coartación.",
+  "Rx en la DEVI con aorta anterior izquierda: borde superior izquierdo prominente (como la TGA corregida) e hilio derecho 'en cascada'.",
+  "La RM define venas, arco, ramas pulmonares y masa, volumen y función ventricular; es el estándar en el seguimiento.",
+  "Cateterismo pre-Fontan: venas sistémicas y pulmonares; si hay VCS izquierda y se piensa ligar, ocluir con balón (si la presión sube > 20 mmHg no se liga). CIA adecuada (septostomía si hay obstrucción). Válvulas AV, ventrículo (presión de fin de diástole), ramas y resistencia pulmonar, arco y colaterales.",
+  "Un gradiente subaórtico de reposo ≥ 40 mmHg se asoció a alta mortalidad del Fontan; el isoproterenol puede desenmascararlo. Presiones auriculares o de fin de diástole > 14 mmHg reflejan sobrecarga o mala distensibilidad. Índice de Nakata normal 330 mm²/m² (hubo sobrevivientes con 188)."]},
+ {t:"Tratamiento: etapas",p:[
+  "Rara vez, una circulación balanceada sin cirugía llega a la 6.ª década; la mayoría necesita paliación por etapas.",
+  "Neonato: asegurar el retorno venoso, un flujo pulmonar adecuado pero protegido y una salida sistémica libre.",
+  "Banding sin estenosis pulmonar (insuficiencia cardíaca, hiperflujo, HTP), antes de los 6 meses. Una resistencia pulmonar de solo 3 U/m² ya impide el Fontan.",
+  "Tras el banding, vigilar la estenosis subaórtica. Si ya existe: interrumpir el tracto pulmonar con fístula, o ventana aortopulmonar con banding distal (alternativas al DKS).",
+  "Con estenosis pulmonar y cianosis progresiva: BT modificado.",
+  "Segunda etapa, Glenn bidireccional en la primera mitad de la lactancia: mantiene confluentes las ramas y no agrega volumen al ventrículo. El Glenn clásico se abandonó (fístulas AV pulmonares, ramas no confluentes, trombosis)."]},
+ {t:"Fontan",p:[
+  "El atriopulmonar original (1970s) llevaba válvulas, que se estenosaron; luego se dejó sin válvulas. La aurícula dilatada favorecía estasis, trombos y arritmias.",
+  "Túnel lateral (de Leval, fines de los 80) y extracardíaco (Marcelletti, 90s): conexión cavopulmonar total, más eficiente y sin necesidad de cerrar válvulas AV.",
+  "Fontan híbrido: stent cubierto en hemodinamia tras una preparación quirúrgica en el Glenn; faltan resultados a mediano y largo plazo.",
+  "Fenestración: menos días de drenaje y mejor gasto posoperatorio, a costa de una saturación de 75-92 % y riesgo de embolia paradójica; sin beneficio demostrado más allá del posoperatorio.",
+  "Edad recomendada: 2-3 años, para evitar la sobrecarga crónica, la hipoxemia, la insuficiencia AV, la distorsión de ramas y la HTP.",
+  "Mortalidad temprana actual ≈ 4 % (atresia tricuspídea y DEVI) y ≈ 11 % en formas complejas con válvula común y situs ambiguo."]},
+ {t:"Evolución tardía del Fontan",p:[
+  "La mayoría refiere mejor calidad de vida y tolerancia al ejercicio, pero la circulación de Fontan falla con el tiempo.",
+  "Morbilidad: arritmias (sobre todo supraventriculares: flutter, taquicardia auricular, fibrilación, taquicardia de la unión), tromboembolias, enteropatía perdedora de proteínas, disfunción ventricular e insuficiencia cardíaca.",
+  "Causas mecánicas de presión alta: obstrucción de las conexiones, ramas distorsionadas o hipoplásicas, enfermedad vascular pulmonar, obstrucción venosa pulmonar, insuficiencia valvular, mala función y cortocircuitos residuales.",
+  "Extracardíacas: enfermedad pulmonar restrictiva, disfunción renal y hepática (alteraciones de la coagulación, cirrosis, hepatocarcinoma).",
+  "El trasplante es útil en el Fontan que falla, pero no es la opción primaria."]}
+]};
+QUIZ.push(
+ {tg:"Univentricular",q:"Forma más frecuente de conexión AV univentricular:",a:["Doble entrada de VD","Doble entrada de VI con VD hipoplásico","Ventrículo indeterminado","Doble entrada por válvula común"],r:1,e:"La DEVI es el 78 % en la serie de Van Praagh; la doble entrada por válvula común es menos frecuente (12 % frente a 88 %). (Moss & Adams, cap. 50)"},
+ {tg:"Univentricular",q:"Regla para asignar la conexión de una válvula AV que cabalga (override):",a:["Según las cuerdas","Se conecta al ventrículo que recibe ≥ 50 % de su anillo","Según el papilar mayor","Siempre al VI"],r:1,e:"El straddling, en cambio, es cordal. (Moss & Adams, cap. 50)"},
+ {tg:"Univentricular",q:"Corazón de Holmes:",a:["DEVI con TGA en asa L","DEVI con grandes arterias normorrelacionadas","Doble entrada de VD","Atresia mitral"],r:1,e:"Representa ≈ 15 % de las DEVI; la CIV suele obstruir el flujo pulmonar. (Moss & Adams, cap. 50)"},
+ {tg:"Univentricular",q:"Factor que favorece la obstrucción subaórtica en la DEVI con TGA:",a:["BT previo","Banding pulmonar previo y atresia de la válvula AV derecha","Fontan fenestrado","Insuficiencia mitral"],r:1,e:"La CIV (foramen bulboventricular) es restrictiva en 47 % y puede achicarse con el tiempo. (Moss & Adams, cap. 50)"},
+ {tg:"Univentricular",q:"Gradiente subaórtico de reposo asociado a alta mortalidad del Fontan:",a:["≥ 10 mmHg","≥ 20 mmHg","≥ 40 mmHg","≥ 80 mmHg"],r:2,e:"El isoproterenol puede desenmascarar una obstrucción latente. (Moss & Adams, cap. 50)"},
+ {tg:"Univentricular",q:"Resistencia vascular pulmonar que ya impide un Fontan exitoso según Moss & Adams:",a:["1 U/m²","3 U/m²","8 U/m²","15 U/m²"],r:1,e:"Por eso el banding debe hacerse antes de los 6 meses cuando no hay estenosis pulmonar. (Moss & Adams, cap. 50)"},
+ {tg:"Univentricular",q:"Ubicación del nodo AV conector en la doble entrada ventricular:",a:["Posterior, en el triángulo de Koch","Anterolateral, en el margen agudo de la válvula AV derecha","En el seno coronario","No hay nodo"],r:1,e:"El haz corre por el borde derecho de la CIV, como en la TGA corregida. (Moss & Adams, cap. 50)"},
+ {tg:"Univentricular",q:"Ventaja principal del Glenn bidireccional sobre el clásico:",a:["Mayor saturación","Mantiene las ramas confluentes y evita las fístulas AV del Glenn clásico","No requiere CEC","Permite omitir el Fontan"],r:1,e:"Además no agrega volumen al ventrículo, a diferencia de una fístula. (Moss & Adams, cap. 50)"},
+ {tg:"Univentricular",q:"Ventaja y costo de la fenestración del Fontan:",a:["Mejor saturación a largo plazo","Menos drenaje y mejor gasto posoperatorio, a costa de una saturación de 75-92 % y riesgo de embolia paradójica","Previene la enteropatía","Ninguna ventaja"],r:1,e:"No hay beneficio demostrado más allá del posoperatorio temprano. (Moss & Adams, cap. 50)"},
+ {tg:"Univentricular",q:"Edad recomendada para el Fontan según Moss & Adams:",a:["6 meses","2-3 años","8-10 años","Adolescencia"],r:1,e:"Evita la sobrecarga crónica, la hipoxemia, la insuficiencia AV y la distorsión de ramas. (Moss & Adams, cap. 50)"}
+);
+MOSS.heterotaxia={cap:"Cap. 51 · Cardiac Malpositions and Abnormalities of Atrial and Visceral Situs (O'Leary PW, Qureshi MY, Hagler DJ)",sec:[
+ {t:"Definiciones",p:[
+  "La posición cardíaca se define por el eje base-ápex. Dextrocardia: corazón en el hemitórax derecho con el ápex a la derecha. Si el corazón solo está desplazado (hernia diafragmática, neumotórax) con el eje a la izquierda, es dextroposición.",
+  "Mesocardia: corazón en la línea media con el eje hacia abajo; a menudo se rotula mal como dextrocardia. Levocardia aislada: corazón normal con situs inverso o ambiguo.",
+  "Situs solitus (normal), inverso (en espejo) y ambiguo (indeterminado o simétrico). Situs ambiguo abdominal típico: hígado central simétrico.",
+  "Heterotaxia: anomalías del situs visceral con malformaciones cardiovasculares complejas, por pérdida de la asimetría izquierda-derecha.",
+  "Genética: herencia ligada al X (Xq26.2), autosómica dominante y recesiva. Genes: ZIC3, LEFTY A, CRYPTIC y ACVR2B."]},
+ {t:"Enfoque segmentario secuencial",p:[
+  "Primero situs visceral, situs auricular y posición cardíaca. Luego venas, conexiones venoauriculares, aurículas y septo, conexión AV, ventrículos, conexión VA y grandes arterias.",
+  "Situs abdominal: la VCI verdadera es intraperitoneal y atraviesa el hígado; la ácigos es retroperitoneal y queda detrás de la aorta.",
+  "En el solitus y en el inverso, la VCI y la aorta están a lados opuestos de la columna. En el situs ambiguo con asplenia están del mismo lado.",
+  "Aurícula derecha morfológica: limbo superior grueso de la fosa oval, orejuela piramidal grande, crista terminalis y pectíneos. Si falta el septo, los marcadores más fiables son la desembocadura de la VCI suprahepática y del seno coronario.",
+  "Situs bronquial: el bronquio izquierdo mide 1,5-2 veces lo que el derecho hasta su primera rama (relación cercana a 1 en el isomerismo). La arteria pulmonar pasa por delante del bronquio en el pulmón derecho y por encima en el izquierdo."]},
+ {t:"Isomerismo derecho (asplenia, Ivemark)",p:[
+  "Bilateralidad derecha: bronquios y pulmones trilobulados bilaterales, hígado simétrico, malrotación intestinal casi siempre. El bazo, que nace del lado izquierdo, no se desarrolla.",
+  "Frecuencias: hígado simétrico 80 %, VCS bilateral 45 %, suprahepáticas separadas 42 %, conexión venosa pulmonar anómala 74 % (total 64 %), VCI interrumpida 0 %, coartación 0 %.",
+  "Cardíacas: canal AV común 89 %, aorta desde el VD 89 %, atresia o estenosis pulmonar grave 85 %, dextrocardia 45 %. Ventrículo de morfología derecha 49 %, izquierda 22 % y mixta 29 %.",
+  "Patrón típico: aurícula común, válvula AV común a un VD, DVPAT, ausencia de seno coronario y estenosis o atresia pulmonar. La atresia aórtica es rara.",
+  "Diagnóstico de asplenia: no se ve bazo en el eco y hay cuerpos de Howell-Jolly en el frotis (certeza del 100 % si coinciden)."]},
+ {t:"Isomerismo izquierdo (poliesplenia)",p:[
+  "La simetría es menos marcada; la disposición abdominal más común es incluso el situs inverso. Múltiples bazos, en general de un solo lado (dorsal al estómago).",
+  "Frecuencias: VCI interrumpida con continuación ácigos o hemiácigos 64 % (casi exclusiva de la poliesplenia), suprahepáticas separadas 73 %, VCS bilateral 60 %, hígado simétrico 57 %, conexión venosa pulmonar anómala 51 % (total 26 %), coartación 18 %.",
+  "Cardíacas: canal AV común 53 %, aorta desde el VD 43 %, atresia o estenosis pulmonar 38 %. Lesiones más variadas y menos graves (también canal AV parcial).",
+  "Venas pulmonares de cada pulmón que drenan en la aurícula homolateral. Aorta abdominal en la línea media.",
+  "Muchos pacientes tienen potencial de reparación biventricular."]},
+ {t:"Dextrocardia: formas principales",p:[
+  "Dextrocardia aislada (situs solitus) con conexiones normales: el corazón está 'rotado' a la derecha. ECG con P normal (+70-80°), eje del QRS a la derecha y pérdida de voltaje en V4-V6; hay que registrar V3R-V6R.",
+  "La cardiopatía compleja más frecuente con dextrocardia y situs solitus es la TGA congénitamente corregida (también DSVD y DEVI).",
+  "Situs inverso total: espejo del normal, con P dirigida a la derecha. Sin otras lesiones, la sobrevida es normal.",
+  "Kartagener: situs inverso total, sinusitis y bronquiectasias por discinesia ciliar. La mitad de las discinesias ciliares primarias tiene situs inverso: las cilias son clave en la lateralidad.",
+  "La dextrocardia con situs ambiguo fue la forma más frecuente en la serie de Van Praagh (46 de 136)."]},
+ {t:"Tratamiento",p:[
+  "Depende de las lesiones. Siempre que sea posible, reparación biventricular: switch, DKS, Rastelli, Nikaidoh o Ross-Konno según el caso.",
+  "Las formas complejas (aurícula común con ventrículo único o desbalanceado, criss-cross, straddling grave) suelen ir a la vía univentricular: fístula, Glenn y Fontan.",
+  "Todos los procedimientos tienen un riesgo moderadamente mayor en el situs ambiguo. Hay que reparar las conexiones venosas anómalas y las estenosis venosas; el trasplante es técnicamente difícil.",
+  "Sin cirugía, mal pronóstico por hipoxemia progresiva, eritrocitosis, fibrosis y falla ventricular, ACV y absceso cerebral."]},
+ {t:"Asplenia: prevención de infecciones",p:[
+  "Alta frecuencia de sepsis fulminante por bacterias encapsuladas.",
+  "Menores de 6 meses: Klebsiella y E. coli. Después: neumococo y H. influenzae.",
+  "Profilaxis antibiótica diaria (AAP) en lactantes, niños y adultos: penicilina V oral 125 mg cada 12 h (< 5 años) o 250 mg cada 12 h (≥ 5 años); algunos usan amoxicilina 20 mg/kg/día.",
+  "Vacunas: H. influenzae b y hepatitis B en la lactancia; antineumocócica conjugada (4 dosis) y polisacárida a los 24 meses con refuerzo a los 3-5 años; meningocócica cuadrivalente desde los 2 años; antigripal anual."]}
+]};
+QUIZ.push(
+ {tg:"Univentricular",q:"Hallazgo venoso casi exclusivo del isomerismo izquierdo (poliesplenia):",a:["DVPAT obstruido","Interrupción de la VCI con continuación ácigos (64 %)","Ausencia de seno coronario","VCS izquierda aislada"],r:1,e:"En la asplenia la VCI interrumpida es prácticamente 0 %. (Moss & Adams, cap. 51)"},
+ {tg:"Univentricular",q:"En el situs ambiguo con asplenia, la VCI y la aorta abdominal están:",a:["A lados opuestos de la columna","Del mismo lado de la columna","Ausentes","La aorta detrás de la ácigos"],r:1,e:"En el solitus y en el inverso están a lados opuestos. (Moss & Adams, cap. 51)"},
+ {tg:"Univentricular",q:"Frecuencia de atresia o estenosis pulmonar grave en la asplenia:",a:["≈ 10 %","≈ 38 %","≈ 85 %","100 %"],r:2,e:"En la poliesplenia ≈ 38 %. (Moss & Adams, cap. 51)"},
+ {tg:"Univentricular",q:"Diagnóstico de asplenia con certeza del 100 %:",a:["Rx con hígado central","Bazo no visible en el eco + cuerpos de Howell-Jolly en el frotis","ECG con P inferior izquierda","TC de abdomen siempre"],r:1,e:"(Moss & Adams, cap. 51)"},
+ {tg:"Univentricular",q:"Marcadores más fiables de la aurícula derecha morfológica cuando falta el septo:",a:["Orejuela tubular","Desembocadura de la VCI suprahepática y del seno coronario","Venas pulmonares","Válvula mitral"],r:1,e:"En el isomerismo derecho, además, el seno coronario suele faltar. (Moss & Adams, cap. 51)"},
+ {tg:"Univentricular",q:"Diferencia entre dextrocardia y dextroposición:",a:["Ninguna","En la dextroposición el corazón está desplazado, pero el eje base-ápex sigue hacia la izquierda","La dextroposición tiene situs inverso","La dextrocardia nunca tiene cardiopatía"],r:1,e:"Ejemplos: hernia diafragmática o neumotórax a tensión. (Moss & Adams, cap. 51)"},
+ {tg:"Univentricular",q:"Gérmenes principales de sepsis en un lactante asplénico menor de 6 meses:",a:["Neumococo y H. influenzae","Klebsiella y E. coli","Estafilococo","Pseudomonas"],r:1,e:"Después de los 6 meses predominan el neumococo y H. influenzae; se indica profilaxis antibiótica diaria. (Moss & Adams, cap. 51)"},
+ {tg:"Univentricular",q:"Cardiopatía compleja más frecuente con dextrocardia y situs solitus:",a:["Fallot","TGA congénitamente corregida","CIA","Coartación"],r:1,e:"También DSVD y DEVI. (Moss & Adams, cap. 51)"},
+ {tg:"Univentricular",q:"ECG en la dextrocardia aislada con conexiones normales:",a:["P invertida","P normal, eje del QRS a la derecha y voltaje decreciente en V4-V6 (registrar V3R-V6R)","Onda delta","Bajo voltaje difuso"],r:1,e:"En el situs inverso total, en cambio, la P se dirige a la derecha. (Moss & Adams, cap. 51)"}
+);
 if(typeof mossLoaded==="function")mossLoaded();
