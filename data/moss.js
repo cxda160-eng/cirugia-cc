@@ -2610,4 +2610,143 @@ X("Postoperatorio",29,"Tras reparar un canal AV en un lactante de 7 meses con s�
 X("Postoperatorio",50,"Fontan extracardíaco con derrames pleurales que persisten más de 2 semanas. ¿Qué evaluar?",["Nada: es normal hasta 2 meses","Causas de presión venosa alta (obstrucción del circuito, disfunción ventricular o valvular) y quilotórax","Endocarditis","Bloqueo AV","Recoartación"],1,"Los derrames prolongados reflejan presión del circuito elevada o lesiones residuales; se estudian y se tratan (incluida la fenestración).");
 })();
 
+MOSS.mitral={cap:"Cap. 43 · Anatomical and Functional Mitral Valve Abnormalities in the Pediatric Population (Khoo NS, Lin LQ, Alaklabi M, Mackie AS)",sec:[
+ {t:"Generalidades",p:[
+  "Las anomalías mitrales congénitas son raras: la estenosis mitral es 0,6 % de las cardiopatías en autopsias y 0,21-0,42 % en series clínicas (relación varón:mujer ≈ 1,5:1).",
+  "La insuficiencia mitral congénita aislada es aún más rara: ante ella pensar en causas secundarias (fiebre reumática o, en el lactante, ALCAPA).",
+  "Con frecuencia forman parte de un espectro de lesiones izquierdas: toda coartación o estenosis aórtica obliga a evaluar la mitral.",
+  "La mitral funciona como una unidad (anillo, valvas, cuerdas, papilares y VI). El anillo normal tiene forma de silla de montar, que reduce el estrés de valvas y cuerdas; los anillos protésicos planos fallan antes."]},
+ {t:"Tipos morfológicos",p:[
+  "Displasia e hipoplasia: valvas engrosadas, espacios intercordales obliterados y papilares deformados; es la lesión más asociada a estenosis mitral aislada y puede sumar insuficiencia.",
+  "Displasia de la valva mural: valva posterior retraída por cuerdas cortas; causa insuficiencia en niños pequeños; se repara con división de cuerdas, anuloplastia o ampliación de la valva.",
+  "Anillo supramitral: membrana que nace en el anillo, por debajo de la orejuela (a diferencia del cor triatriatum). Casi siempre coexiste con otras lesiones valvulares (por ejemplo, paracaídas); a veces distorsiona un seno coronario dilatado por VCS izquierda.",
+  "Mitral en paracaídas: un papilar dominante recibe casi todas las cuerdas. Por sí sola no implica estenosis ni insuficiencia; la mayoría no requiere intervención.",
+  "Arcada mitral (válvula en hamaca): cuerdas muscularizadas, difíciles de distinguir de valvas y papilares; suele dar insuficiencia, se presenta temprano y tiene mal pronóstico con muchas re-reparaciones.",
+  "Doble orificio: más frecuente en el canal AV; rara vez estenótico y en general sin necesidad de intervención."]},
+ {t:"Cleft y cabalgamiento",p:[
+  "El cleft aislado afecta más a la valva anterior y apunta hacia el TSVI, a diferencia del cleft del canal AV; los papilares están en posición normal. Las cuerdas del cleft pueden obstruir el TSVI.",
+  "La insuficiencia depende de la extensión del cleft; si es más que leve al inicio, tiende a progresar y requerir cirugía.",
+  "En la TGA también hay cleft de la valva anterior, con orientación excéntrica; en general no progresa tras el switch y, si la insuficiencia es importante, se cierra en el mismo acto.",
+  "Straddling mitral: casi siempre con discordancia VA o DSVD. Tipo A: cuerdas a la cresta septal; B: a un papilar del otro lado del septo; C: a la pared libre del ventrículo contralateral. A y B se resuelven con el parche de la CIV; el C suele obligar a la vía univentricular. Cortar esas cuerdas provoca insuficiencia."]},
+ {t:"Evaluación",p:[
+  "El eco (con 3D) es la base: define el nivel de la lesión (anillo, valva, aparato subvalvular) y guía al cirujano.",
+  "El gradiente medio depende del gasto (subestima con bajo gasto); el hemitiempo de presión es difícil de interpretar con frecuencias cardíacas altas.",
+  "Insuficiencia: vena contracta, tamaño de AI y VI (el diámetro de fin de sístole guía el momento quirúrgico), reversión sistólica en las venas pulmonares, onda E dominante, PISA (3D más exacta). La RM cuantifica el volumen regurgitante.",
+  "Prolapso: diagnosticarlo en el eje largo paraesternal (puntos altos del anillo), nunca en el apical 4 cámaras. En niños sin conectivopatía es infrecuente: buscar Marfan o Ehlers-Danlos.",
+  "Clínica: soplo mesodiastólico y presistólico de tono grave en la estenosis (sin R1 aumentado, a diferencia de la reumática); holosistólico en la insuficiencia; clic mesosistólico en el prolapso, que se adelanta al pararse y se retrasa en cuclillas.",
+  "El cateterismo diagnóstico rara vez es necesario; la angiografía es riesgosa con hipertensión pulmonar."]},
+ {t:"Manejo de la estenosis mitral",p:[
+  "Leve o moderada: seguimiento de por vida y diuréticos. Palivizumab en menores de 2 años y vacuna antigripal anual.",
+  "Serie de Boston (108 pacientes): la valvuloplastia con balón bajó el gradiente medio ≈ 38 %, pero dejó insuficiencia significativa en 28 %.",
+  "Se prefiere cirugía si el mecanismo es un anillo supramitral, si hay lesiones asociadas quirúrgicas o insuficiencia significativa. La plástica reduce el gradiente 60-70 % con mortalidad hospitalaria ≤ 10 %; reoperación en 10-25 %.",
+  "El anillo supramitral aislado tiene excelente pronóstico (solo ≈ 10 % con insuficiencia posoperatoria significativa).",
+  "En el lactante con estenosis grave que no se puede aliviar, considerar desde el período neonatal la vía univentricular (Norwood o híbrido) o el trasplante antes de que se fije la hipertensión pulmonar.",
+  "Predictores de intervención o muerte (estenosis diagnosticada antes de los 6 meses): gradiente medio inicial alto y VI corto. Con gradiente < 2 mmHg ninguno murió ni se intervino; con > 5,5 mmHg, el 85 %."]},
+ {t:"Reemplazo valvular mitral",p:[
+  "Evitarlo como primera intervención: faltan prótesis chicas y la posición supraanular reduce la distensibilidad auricular y causa hipertensión pulmonar.",
+  "Prótesis mecánicas en menores de 5 años: 28 % de recambio a una media de 4,8 años, casi siempre por estenosis protésica; más riesgo con < 2 años y prótesis < 20 mm.",
+  "Mayor mortalidad con reemplazo antes del año, reoperación temprana y procedimientos asociados. La prótesis sobredimensionada empeora el pronóstico: elegirla cercana al Z del anillo.",
+  "Bioprótesis: sin anticoagulación (útil en adolescentes mujeres), pero degeneran rápido. La válvula Melody en posición mitral sirve en anillos hipoplásicos y puede dilatarse con el crecimiento (mortalidad hospitalaria 12 %). Ross II: experiencia inicial en lactantes."]},
+ {t:"Insuficiencia mitral y prolapso",p:[
+  "Manejo médico y, si es posible, cirugía después del año. Cerrar antes cortocircuitos grandes que dilaten el VI y el anillo.",
+  "Objetivo quirúrgico: restaurar la función, no la anatomía normal. Serie de Stellin: libre de reintervención 80 % a 10 años; sobrevida ≈ 95 % a 15 años.",
+  "En lactantes, anuloplastia con tira de pericardio autólogo; ampliación de valvas retraídas con pericardio; cuerdas artificiales si faltan o son insuficientes.",
+  "La insuficiencia residual predice muerte o reoperación; una estenosis leve residual se tolera bien.",
+  "Prolapso: plástica preferida al reemplazo (la de valva anterior se reopera más). Indicación en adolescentes: insuficiencia grave con clase III-IV, o asintomático con FE < 60 %."]}
+]};
+QUIZ.push(
+ {tg:"Obstrucciones izquierdas",q:"Lesión más frecuente en la estenosis mitral congénita aislada:",a:["Mitral en paracaídas","Displasia e hipoplasia valvular","Doble orificio","Cleft aislado"],r:1,e:"Valvas engrosadas, espacios intercordales obliterados y papilares deformados. (Moss & Adams, cap. 43)"},
+ {tg:"Obstrucciones izquierdas",q:"Hacia dónde apunta el cleft mitral aislado:",a:["Hacia el septo de entrada","Hacia el TSVI","Hacia la orejuela","Hacia el papilar posterior"],r:1,e:"El cleft del canal AV apunta al septo. (Moss & Adams, cap. 43)"},
+ {tg:"Obstrucciones izquierdas",q:"Complicación principal de la valvuloplastia mitral con balón en la serie de Boston:",a:["Perforación ventricular","Insuficiencia mitral significativa (28 %)","BAV","Embolia"],r:1,e:"(Moss & Adams, cap. 43)"},
+ {tg:"Obstrucciones izquierdas",q:"Pronóstico del anillo supramitral aislado tras la resección:",a:["Malo, con reemplazo frecuente","Excelente, con insuficiencia posoperatoria significativa en ≈ 10 %","Siempre recurre","Requiere Ross II"],r:1,e:"(Moss & Adams, cap. 43)"},
+ {tg:"Obstrucciones izquierdas",q:"¿En qué vista se diagnostica el prolapso mitral?",a:["Apical 4 cámaras","Eje largo paraesternal","Subcostal","Supraesternal"],r:1,e:"El apical 4 cámaras corta los puntos bajos del anillo y sobrediagnostica. (Moss & Adams, cap. 43)"},
+ {tg:"Obstrucciones izquierdas",q:"Ante una insuficiencia mitral aislada en un lactante, hay que descartar:",a:["Coartación","ALCAPA","CIA","Ebstein"],r:1,e:"Papilares ecogénicos y flujo colateral orientan. (Moss & Adams, cap. 43)"},
+ {tg:"Obstrucciones izquierdas",q:"Mitral en paracaídas: ¿qué es correcto?",a:["Siempre causa estenosis grave","La mayoría no requiere intervención por la válvula","Se trata con balón de rutina","Se asocia a Ebstein"],r:1,e:"Las intervenciones suelen ser por las lesiones asociadas. (Moss & Adams, cap. 43)"}
+);
+MOSS.raiz={cap:"Cap. 34 · Abnormalities of the Aortic Root (Prapa M, Pepper JR, Gatzoulis MA)",sec:[
+ {t:"Concepto",p:[
+  "La dilatación de la raíz se observa en muchas cardiopatías, reparadas o no. Hoy se entiende como una aortopatía intrínseca de la media y no solo como dilatación postestenótica.",
+  "Suele ser silenciosa hasta que da insuficiencia aórtica progresiva o disección aguda: importa detectarla temprano."]},
+ {t:"Síndrome de Marfan",p:[
+  "Mutación de FBN1 (15q21.1), autosómica dominante con alta penetrancia; 1 en 5.000-10.000; ≈ 25 % de novo. El exceso de señal de TGF-β participa en la dilatación.",
+  "Criterios de Ghent revisados (2010): la dilatación de la raíz (Z ≥ 2) y la ectopia lentis son cardinales, más un puntaje sistémico (≥ 7). En menores de 20 años se usan categorías provisorias hasta que la raíz alcance Z ≥ 3.",
+  "Dilatación en los senos de Valsalva: 35 % a los 5 años y 68 % a los 19. Complicaciones graves (disección o rotura) ≈ 4,3 % en la infancia y ≈ 20 % en la adolescencia; insuficiencia aórtica en 15-44 %.",
+  "Eco a los 6 meses del diagnóstico y luego anual (cada 6 meses en niños en crecimiento rápido); en sospechosos sin criterios, al menos cada 5 años. TC/RM miden el diámetro externo (0,2-0,4 cm mayor).",
+  "Tratamiento médico: betabloqueantes (o calcioantagonistas). El losartán no fue superior al atenolol en el ensayo de 608 pacientes ni en el metaanálisis. Evitar ejercicio máximo e isométrico.",
+  "Cirugía (sin consenso pediátrico): umbral de ≈ 50 mm, crecimiento > 10 mm/año, insuficiencia aórtica o necesidad de cirugía mitral. Técnicas: preservación valvular (reimplante o remodelado) o tubo valvulado. Hasta la mitad requiere luego cirugía de la aorta descendente."]},
+ {t:"Válvula aórtica bicúspide",p:[
+  "Malformación más frecuente (0,5-2 %); ≈ 9 % de los familiares de primer grado la tiene; predominio masculino 3:1.",
+  "Disección menos frecuente que en el Marfan (5 % frente a 40 %), pero causa más disecciones por su prevalencia. Asociación con NOTCH1, Turner y coartación.",
+  "Fenotipo: las de orientación anteroposterior tienden a la insuficiencia; las derecha-izquierda, a la estenosis. La dilatación es más distal (aorta ascendente), por lo que el eco puede no verla: RM.",
+  "En niños la disección es excepcional (981 niños sin casos). Imágenes anuales hasta definir la velocidad de crecimiento y rastreo ecográfico de familiares.",
+  "Betabloqueantes por consenso con aorta > 40 mm sin insuficiencia significativa. Cirugía con 50 mm, crecimiento > 10 mm/año o > 45 mm si se opera la válvula. Preservación valvular si el anillo es > 18 mm; homoinjertos con ≈ 40 % de reoperación; el Ross es controvertido."]},
+ {t:"Fallot, coartación y TGA",p:[
+  "Fallot: dilatación progresiva en 15-48 % tras la reparación, mayor con atresia pulmonar. Factores: sexo masculino, intervalo largo entre paliación y reparación, atresia pulmonar y arco derecho. La reparación en el primer año 'normaliza' la raíz hacia los 7 años. Considerar cirugía con > 55 mm (o > 50 mm con insuficiencia aórtica).",
+  "Coartación: > 50 % tiene bicúspide; la disección causó 19 % de las muertes en la historia natural (50 % con bicúspide). Aneurismas tardíos en ≈ 9 %, más con parche y con reparación antes de los 14 años; aneurismas intracraneales en ≈ 10 %. Imágenes de toda la aorta de por vida.",
+  "TGA tras el switch: dilatación de la raíz neoaórtica (Z ≥ 3) en 33 % a 5 años, que suele estabilizarse; factores: banding previo y cirugía tardía. Libre de reoperación neoaórtica 95 % a 10 años; insuficiencia ≥ grado 2 en 9 % a 15 años."]}
+]};
+QUIZ.push(
+ {tg:"Obstrucciones izquierdas",q:"Segmento aórtico típicamente dilatado en el síndrome de Marfan:",a:["Aorta descendente","Senos de Valsalva","Istmo","Arco transverso"],r:1,e:"En la bicúspide la dilatación es más distal, en la ascendente. (Moss & Adams, cap. 34)"},
+ {tg:"Obstrucciones izquierdas",q:"Criterios cardinales de Ghent revisados:",a:["Prolapso mitral y escoliosis","Dilatación de la raíz aórtica y ectopia lentis","Neumotórax y estrías","Pectus y miopía"],r:1,e:"(Moss & Adams, cap. 34)"},
+ {tg:"Obstrucciones izquierdas",q:"Resultado del ensayo losartán frente a atenolol en Marfan (608 pacientes):",a:["Losartán claramente superior","Sin diferencias en la velocidad de dilatación de la raíz","Atenolol aumentó las disecciones","Se suspendió por toxicidad"],r:1,e:"(Moss & Adams, cap. 34)"},
+ {tg:"Obstrucciones izquierdas",q:"Prevalencia de válvula aórtica bicúspide en la población:",a:["0,01 %","0,5-2 %","5-8 %","10 %"],r:1,e:"Es la malformación cardíaca más frecuente. (Moss & Adams, cap. 34)"},
+ {tg:"Obstrucciones izquierdas",q:"Fallot reparado: factor asociado a mayor dilatación de la raíz aórtica:",a:["Sexo femenino","Atresia pulmonar y arco derecho","Reparación neonatal","Ausencia de fístula previa"],r:1,e:"También sexo masculino e intervalo largo entre paliación y reparación. (Moss & Adams, cap. 34)"},
+ {tg:"Obstrucciones izquierdas",q:"Frecuencia de aneurismas intracraneales en coartación o bicúspide:",a:["< 1 %","≈ 10 %","≈ 30 %","≈ 50 %"],r:1,e:"(Moss & Adams, cap. 34)"}
+);
+MOSS.fistcor={cap:"Cap. 32 · Congenital Anomalies of the Coronary Vessels and the Aortic Root (Frommelt PC)",sec:[
+ {t:"Definición y anatomía",p:[
+  "Comunicación directa entre una coronaria y una cavidad cardíaca, el seno coronario o un vaso venoso sistémico o pulmonar, que saltea los capilares: es una anomalía de terminación con origen normal.",
+  "Se atribuye a la persistencia de sinusoides primitivos. La mayoría es única, más a menudo de la coronaria izquierda, y drena en el VD o la AD.",
+  "En cardiopatías se asocia a la atresia pulmonar con septum íntegro y al SHVI; también hay fístulas iatrogénicas tras resecar bandas del VD (Fallot)."]},
+ {t:"Fisiopatología y clínica",p:[
+  "Las pequeñas suelen ser benignas, silenciosas y pueden cerrarse; las grandes rara vez cierran, crecen y dilatan la coronaria proximal (a veces aneurismática).",
+  "Complicaciones: insuficiencia cardíaca por cortocircuito, isquemia por robo, trombosis del segmento dilatado, arritmias, endocarditis, hipertensión pulmonar, síncope, ACV y muerte súbita.",
+  "La mayoría es asintomática, con soplo continuo precordial parecido al del ductus pero de localización paraesternal."]},
+ {t:"Diagnóstico",p:[
+  "Eco: coronaria proximal dilatada y tortuosa (signo principal) y cámara receptora dilatada; el color muestra origen, trayecto y salida.",
+  "Flujo continuo de alta velocidad si drena en cavidades de baja presión (AD, seno coronario); solo diastólico si drena en el VI o en un VD hipertenso.",
+  "El cateterismo fue el estándar y se indica si hay repercusión o para cierre percutáneo. La TC 3D define la anatomía; la RM cuantifica el cortocircuito, la isquemia y la fibrosis."]},
+ {t:"Tratamiento",p:[
+  "Guías ACC/AHA: cerrar toda fístula grande, aun asintomática; las pequeñas o moderadas si hay síntomas, isquemia, arritmias, disfunción o dilatación ventricular inexplicada o endarteritis.",
+  "Cierre percutáneo o ligadura quirúrgica, sin comprometer las ramas normales.",
+  "Tras cerrar una fístula con coronaria proximal muy dilatada, riesgo de trombosis y oclusión de ramas por flujo lento; también estenosis intimal en fístulas operadas."]}
+]};
+QUIZ.push(
+ {tg:"Otras",q:"Sitio de drenaje más frecuente de una fístula coronaria congénita:",a:["Aurícula izquierda","VD o AD","Vena cava superior","VI"],r:1,e:"Suele originarse en la coronaria izquierda. (Moss & Adams, cap. 32)"},
+ {tg:"Otras",q:"Fístula coronaria que drena en el VI: patrón Doppler esperable:",a:["Continuo de alta velocidad","Solo diastólico","Solo sistólico","Sin flujo"],r:1,e:"En cámaras de baja presión el flujo es continuo. (Moss & Adams, cap. 32)"},
+ {tg:"Otras",q:"Indicación de cierre según las guías ACC/AHA:",a:["Solo con síntomas","Toda fístula grande, aun asintomática","Nunca en niños","Solo si hay endocarditis"],r:1,e:"(Moss & Adams, cap. 32)"},
+ {tg:"Otras",q:"Riesgo específico tras cerrar una fístula con coronaria proximal muy dilatada:",a:["Insuficiencia aórtica","Trombosis del segmento ectásico con oclusión de ramas","BAV","Hipertensión pulmonar"],r:1,e:"(Moss & Adams, cap. 32)"}
+);
+MOSS.aopa={cap:"Cap. 33 · Aortic Arch and Vascular Anomalies (Ezon DS, Penny DJ)",sec:[
+ {t:"Anatomía",p:[
+  "Una rama pulmonar nace de la aorta ascendente; es rara y más a menudo es la derecha.",
+  "Se la llamó 'hemitruncus', pero es un nombre incorrecto: hay dos válvulas semilunares y no una válvula truncal.",
+  "Debe diferenciarse de las ramas discontinuas en las que una rama recibe sangre de un ductus.",
+  "Suele asociarse a cardiopatía intracardíaca, sobre todo CIV, que agrava el cuadro."]},
+ {t:"Fisiopatología y clínica",p:[
+  "La rama anómala actúa como una gran colateral aortopulmonar: devuelve sangre oxigenada al pulmón y sobrecarga de volumen al corazón izquierdo.",
+  "Expone ese lecho a presión sistémica: enfermedad vascular pulmonar grave si no se corrige.",
+  "Se presenta en los primeros meses con taquipnea, falla de crecimiento, dificultad respiratoria e insuficiencia cardíaca. Sin tratamiento, la sobrevida al año puede ser de solo 30 %."]},
+ {t:"Diagnóstico y tratamiento",p:[
+  "Eco, TC o RM confirman el diagnóstico.",
+  "El diagnóstico es indicación quirúrgica: reimplante de la rama en el tronco pulmonar.",
+  "Buenos resultados con cirugía temprana, aunque no es rara la reintervención por estenosis aórtica o pulmonar; en una serie de 12 pacientes, libertad de reoperación del 81 % a 20 años."]}
+]};
+QUIZ.push(
+ {tg:"Otras",q:"¿Por qué 'hemitruncus' es un nombre incorrecto para el origen aórtico de una rama pulmonar?",a:["Porque siempre es la izquierda","Porque hay dos válvulas semilunares","Porque no hay CIV","Porque es adquirido"],r:1,e:"(Moss & Adams, cap. 33)"},
+ {tg:"Otras",q:"Rama que con más frecuencia nace de la aorta ascendente:",a:["Izquierda","Derecha","Ambas por igual","Ninguna: siempre del ductus"],r:1,e:"(Moss & Adams, cap. 33)"},
+ {tg:"Otras",q:"Conducta ante el diagnóstico de origen aórtico de una rama pulmonar en un lactante:",a:["Seguimiento hasta los 2 años","Reimplante quirúrgico temprano en el tronco pulmonar","Banding de la rama","Vasodilatadores pulmonares"],r:1,e:"Sin cirugía, enfermedad vascular pulmonar y sobrevida al año de hasta solo 30 %. (Moss & Adams, cap. 33)"}
+);
+(function(){const X=(tg,c,q,a,r,e)=>{let h=0;for(const ch of q)h=(h*31+ch.charCodeAt(0))>>>0;const ix=a.map((_,i)=>i);for(let i=ix.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=(h>>>16)%(i+1);[ix[i],ix[j]]=[ix[j],ix[i]];}QUIZ.push({tg,q,a:ix.map(i=>a[i]),r:ix.indexOf(r),e:e+" (Moss & Adams, cap. "+c+")",lv:3});};
+X("Obstrucciones izquierdas",43,"Lactante de 4 meses con estenosis mitral congénita: gradiente medio 12 mmHg, presión pulmonar suprasistémica, anillo mitral con Z −3 y VI corto. Coartación ya reparada. ¿Qué es más razonable considerar?",["Reemplazo mitral mecánico sobredimensionado para que dure más","Valvuloplastia con balón de rutina y alta","Si la válvula no puede aliviarse, discutir tempranamente vía univentricular o trasplante antes de que se fije la hipertensión pulmonar","Esperar al año con diuréticos sin más estudios","Cierre del foramen oval"],2,"Las intervenciones fallidas en el lactante dejan pocas opciones; la hipertensión pulmonar fija complica el trasplante y la prótesis grande aumenta la mortalidad.");
+X("Obstrucciones izquierdas",43,"Niño de 3 años con anillo supramitral, mitral en paracaídas, estenosis subaórtica y coartación reparada. ¿Cuál es el abordaje de la lesión mitral?",["Valvuloplastia con balón: es la opción de elección","Cirugía: resección del anillo supramitral (y gestos sobre el aparato subvalvular), aprovechando para tratar la subaórtica","Reemplazo mitral primario","Observación indefinida","Ross II"],1,"Con anillo supramitral o lesiones asociadas que requieren cirugía, se prefiere la vía quirúrgica; el balón no trata la membrana.");
+X("Obstrucciones izquierdas",43,"Se necesita reemplazo mitral en un niño de 18 meses. ¿Qué decisión empeora el pronóstico según las series?",["Elegir una prótesis cercana al Z del anillo","Implantar una prótesis sobredimensionada para retrasar el recambio","Considerar la válvula Melody en un anillo hipoplásico","Anticoagular la prótesis mecánica","Evaluar el TSVI antes de implantar"],1,"La relación prótesis/peso o prótesis/anillo alta se asoció a mayor mortalidad (obstrucción del TSVI, BAV, compresión coronaria).");
+X("Obstrucciones izquierdas",43,"Neonato con TGA y septum íntegro con cleft de la valva anterior mitral e insuficiencia leve. ¿Qué esperar tras el switch?",["Progresión inevitable a insuficiencia grave","En general no progresa; si la insuficiencia fuera moderada a grave, cerrar el cleft en el mismo acto","Contraindica el switch","Indica Senning","Requiere reemplazo mitral"],1,"La orientación del cleft en la TGA es excéntrica y puede confundirse con la comisura en la cirugía.");
+X("Obstrucciones izquierdas",43,"DSVD con CIV de salida y cabalgamiento mitral con cuerdas insertadas en un papilar de la pared libre del VD (tipo C). Implicancia:",["Se cierra la CIV con parche simple","Con frecuencia obliga a la vía univentricular por gran override e hipoplasia del VI","No tiene implicancia","Se cortan las cuerdas sin consecuencias","Indica valvuloplastia"],1,"En los tipos A y B se rodea la cuerda con el parche; el tipo C es el más desfavorable.");
+X("Obstrucciones izquierdas",34,"Adolescente de 15 años con Marfan: raíz aórtica de 44 mm que creció 11 mm en el último año, sin insuficiencia aórtica. Conducta:",["Seguimiento anual: no alcanza 50 mm","Considerar cirugía de raíz (preservación valvular) por crecimiento > 10 mm/año","Suspender betabloqueantes","Cambiar a losartán y repetir en 5 años","Solo restringir deportes"],1,"Además del umbral de diámetro, la velocidad de crecimiento > 10 mm/año es criterio quirúrgico.");
+X("Obstrucciones izquierdas",34,"Adulto joven con Fallot reparado: raíz aórtica de 52 mm con insuficiencia aórtica moderada, en evaluación para implante valvular pulmonar. ¿Qué considerar?",["Ignorar la raíz: el Fallot no tiene aortopatía","Evaluar reemplazo de raíz en el mismo acto (indicación blanda: > 50 mm con insuficiencia)","Betabloqueantes obligatorios por guías","Disección inminente: cirugía urgente","Ross"],1,"Las disecciones en Fallot se describieron con ≥ 55 mm y otros factores; los umbrales son arbitrarios.");
+X("Otras",32,"Niño de 6 años con soplo continuo paraesternal izquierdo bajo, coronaria derecha muy dilatada y tortuosa que drena en el VD con flujo continuo; VD levemente dilatado y asintomático. Conducta:",["Observación: es asintomático","Cerrar la fístula (percutánea si la anatomía lo permite), preservando ramas, con plan antitrombótico por la ectasia","Ligadura de la coronaria derecha en su origen","Esperar el cierre espontáneo","Betabloqueantes"],1,"Una fístula grande se cierra aun sin síntomas; ligar el origen comprometería las ramas normales.");
+X("Otras",33,"Lactante de 2 meses con taquipnea y falla de crecimiento. El eco muestra la rama pulmonar derecha naciendo de la aorta ascendente, dos válvulas semilunares y CIV. ¿Qué es correcto?",["Es un truncus tipo A2","El diagnóstico ya indica reimplante temprano de la rama en el tronco pulmonar","Requiere solo banding de la rama derecha","Se espera al año","Es un ductus derecho"],1,"La rama anómala está a presión sistémica: enfermedad vascular pulmonar si se demora.");
+})();
+
 if(typeof mossLoaded==="function")mossLoaded();
