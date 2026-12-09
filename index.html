@@ -1187,7 +1187,7 @@ function openCC(id,fromHash){
     <div class="block"><h3>Anatomía y fisiopatología</h3><p>${esc(c.res)}</p></div>
     <div class="block"><h3>Indicación y momento quirúrgico</h3><p>${esc(c.ind)}</p></div>
     ${c.ruta?`<div class="block"><h3>Secuencia habitual</h3><div class="route">${c.ruta.map(r=>`<div class="step"><div class="bar"></div><div class="age">${esc(r[0])}</div><div class="pr">${esc(r[1])}</div></div>`).join("")}</div></div>`:""}
-    ${(()=>{const sc=SCH.filter(p=>p.cc.includes(id));return sc.length?`<div class="block"><h3>Esquemas interactivos</h3><div class="chips">${sc.map(p=>`<button class="chip" data-sch="${p.id}">▶ ${esc(p.n)}</button>`).join("")}</div></div>`:""})()}
+    ${(()=>{const sc=schFor(id);return sc.length?`<div class="block"><h3>Esquemas interactivos</h3><div class="chips">${sc.map(p=>`<button class="chip" data-sch="${p.id}">▶ ${esc(p.n)}</button>`).join("")}</div></div>`:""})()}
     ${(()=>{const al=ALG.filter(a=>a.cc.includes(id)),ca=CASES.filter(x=>x.cc.includes(id));return al.length||ca.length?`<div class="block"><h3>Decidir y practicar</h3><div class="chips">${al.map(a=>`<button class="chip" data-alg="${a.id}">⑂ Algoritmo: ${esc(a.n)}</button>`).join("")}${ca.map(x=>`<button class="chip" data-case="${x.id}">🩺 Caso: ${esc(x.n)}</button>`).join("")}</div></div>`:""})()}
     <div class="block"><h3>Opciones de tratamiento</h3>
       <div class="legend" style="margin-bottom:10px">${usedTypes.map(t=>`<span class="tag t-${t}">${TYPES[t]}</span>`).join("")}</div>
@@ -1919,6 +1919,15 @@ const MOSS={};
 
 
 
+/* esquema de la anatomía (patología sin operar) para cada cardiopatía */
+const ANATOV={
+ tof:{t:"Tetralogía de Fallot",sat:"SatO₂ variable según la obstrucción del TSVD",x:"CIV grande por desalineación anterior del septo infundibular, obstrucción del tracto de salida del VD (infundibular ± valvular), aorta que cabalga sobre la CIV e hipertrofia del VD. El cortocircuito por la CIV es derecha-izquierda cuanto más grave es la obstrucción.",st:{anat:"tof",civ:1,paw:13,col:{ad:"D",vd:"D",ao:"M",ai:"O",vi:"O",pa:"D",civ:"M"},hi:["civ","pa"]}},
+ apsi:{t:"Atresia pulmonar con septum íntegro",sat:"Flujo pulmonar ductus dependiente · PGE1",x:"La válvula pulmonar es una membrana imperforada y no hay CIV: el VD, hipertrófico y a menudo pequeño, no tiene salida (puede haber sinusoides coronarios). El retorno sistémico cruza la CIA y los pulmones reciben sangre de la aorta por el ductus.",st:{anat:"normal",paAtr:1,cia:1,dap:1,dapLR:1,col:{ad:"D",vd:"D",cia:"D",ai:"M",vi:"M",ao:"M",pa:"M"},hi:["pa","dap"]}},
+ civ:{t:"Comunicación interventricular",sat:"SatO₂ normal · cortocircuito izquierda-derecha",x:"Defecto en el septo interventricular. Al bajar la resistencia pulmonar, el VI eyecta parte de su volumen al VD y la pulmonar: hiperflujo pulmonar y sobrecarga de volumen de AI y VI proporcionales al tamaño del defecto.",st:{anat:"normal",civ:1,paw:20,col:{vd:"M",pa:"M"},hi:["civ"]}},
+ dap:{t:"Ductus arterioso persistente",sat:"SatO₂ normal · cortocircuito izquierda-derecha",x:"El ductus une la aorta descendente con la pulmonar. Al bajar la resistencia pulmonar, la sangre pasa de la aorta a la pulmonar durante todo el ciclo: hiperflujo pulmonar, sobrecarga de AI y VI y robo diastólico sistémico.",st:{anat:"normal",dap:1,dapLR:1,col:{pa:"M",dap:"O"},hi:["dap"]}}
+};
+CC.forEach(c=>{const l=SCH.filter(p=>p.cc.includes(c.id));if(!l.length&&!ANATOV[c.id])return;const own=l.find(p=>p.id===c.id)||l.find(p=>p.cc[0]===c.id)||l[0];const s0=ANATOV[c.id]||own.steps[0];
+  SCH.push({id:"anat-"+c.id,n:"Anatomía: "+c.n,cc:[c.id],steps:[{t:s0.t,sat:s0.sat,x:s0.x,st:s0.st}]});SCHGR["anat-"+c.id]="Anatomía";});
 let sch={p:SCH[0],i:0,timer:null,mode:store.get("sch_mode","cc"),cc:null};
 function stopPlay(){if(sch.timer){clearInterval(sch.timer);sch.timer=null;}$("#splay").textContent="▶ Reproducir";}
 function renderSch(){
@@ -1930,7 +1939,7 @@ function renderSch(){
   $("#schcc").innerHTML=GROUPS.map((gn,gi)=>`<optgroup label="${esc(gn)}">${CC.filter(c=>c.g===gi).map(c=>`<option value="${c.id}"${c.id===sch.cc?" selected":""}>${esc(c.n)}</option>`).join("")}</optgroup>`).join("");
   $("#schccn").textContent=ccm?(lst.length>1?`${lst.length} esquemas para esta cardiopatía:`:"1 esquema para esta cardiopatía"):"";
   $("#schlist").innerHTML=lst.map(p=>`<button class="chip" data-id="${p.id}" aria-pressed="${p===P}">${esc(p.n)}</button>`).join("");
-  const GRS=["Correctoras","Paliativas","Univentricular","Cateterismo"];
+  const GRS=["Anatomía","Correctoras","Paliativas","Univentricular","Cateterismo"];
   $("#schsel").innerHTML=GRS.map(gname=>`<optgroup label="${gname}">${SCH.filter(p=>(SCHGR[p.id]||"Correctoras")===gname).map(p=>`<option value="${p.id}"${p===P?" selected":""}>${esc(p.n)}</option>`).join("")}</optgroup>`).join("");
   $("#cnum").textContent=`Paso ${sch.i+1} de ${P.steps.length}`;$("#ctitle").textContent=S.t;$("#csat").textContent=S.sat;$("#ctext").textContent=S.x;
   $("#cprev").disabled=sch.i===0;$("#cnext").disabled=sch.i===P.steps.length-1;
@@ -1955,7 +1964,7 @@ function renderSch(){
 }
 function statHTML(list){return list.length?`<div class="statlist">${list.map(([n,c])=>`<span class="stat s${c}"><b>${c?"STAT "+c:"—"}</b>${esc(n)}</span>`).join("")}</div>`:"";}
 $("#schsel").onchange=e=>openSch(e.target.value,0);
-function schFor(cid){const l=SCH.filter(p=>(p.cc||[]).includes(cid));return l.sort((a,b)=>(b.id===cid||b.cc[0]===cid)-(a.id===cid||a.cc[0]===cid));}
+function schFor(cid){const k=p=>p.id==="anat-"+cid?2:(p.id===cid||p.cc[0]===cid)?1:0;return SCH.filter(p=>(p.cc||[]).includes(cid)).sort((a,b)=>k(b)-k(a));}
 $("#schcc").onchange=e=>{const c=e.target.value;const l=schFor(c);sch.cc=c;if(l.length)openSch(l[0].id,0);};
 $("#smcc").onclick=()=>{sch.mode="cc";store.set("sch_mode","cc");renderSch();};
 $("#smpr").onclick=()=>{sch.mode="pr";store.set("sch_mode","pr");renderSch();};
@@ -2816,7 +2825,7 @@ function finishSim(){
 
 
 /* ---------- fuentes y autoría ---------- */
-const APP_VER="v31 · diciembre de 2026";
+const APP_VER="v32 · diciembre de 2026";
 const MOSS_REF="Shaddy RE, Penny DJ, Feltes TF, et al., eds. Moss & Adams' Heart Disease in Infants, Children, and Adolescents: Including the Fetus and Young Adult. 10.ª ed. Philadelphia: Wolters Kluwer; 2021 (©2022). ISBN 978-1-9751-1660-6.";
 function renderFuentes(){
   const caps={};
@@ -2890,7 +2899,7 @@ else if(window.matchMedia("(max-width:760px)").matches){ $("#v-cc").classList.re
 else { const rc=store.get("cc_recent",[]).find(x=>CC.some(c=>c.id===x)); openCC(rc||CC[0].id,true); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v31" defer></script>
+<script src="data/moss.js?v=v32" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
