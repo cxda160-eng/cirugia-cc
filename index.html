@@ -287,7 +287,14 @@ details.po .pol{margin:8px 0}
 .schsel{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-weight:500}
 #schsel,.schsel-l{display:none}
 .schmode{display:flex;gap:6px;margin:12px 0 8px}
-.opgo{width:100%;margin-top:10px;font-weight:700;border-color:var(--accent);color:var(--accent)}
+.opgos{display:flex;flex-direction:column;gap:8px;margin-top:10px}.opgos[hidden]{display:none}.opgos .btn{width:100%;font-weight:700}
+.opgo{border-color:var(--accent);color:var(--accent)}
+.opbox .schbtns{display:flex!important;flex-wrap:wrap;gap:6px}
+body.demo .opbox .oponly,body:not(.demo) .opbox .dmonly{display:none!important}
+.dmsteps{display:flex;flex-direction:column;gap:2px;margin-top:10px;max-height:220px;overflow:auto;font-size:13px}
+.dmsteps button{text-align:left;border:0;background:none;padding:4px 6px;border-radius:6px;color:var(--muted);cursor:pointer;font:inherit}
+.dmsteps button.cur{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink);font-weight:700}
+.dmsteps button.past{color:var(--ink)}
 .opbox{border:1.5px solid var(--accent);border-radius:12px;padding:12px;margin-top:8px;background:var(--panel)}
 .opbox h3{margin:6px 0 4px}
 .opprog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
@@ -484,13 +491,15 @@ body.fsopen{overflow:hidden}
         <span class="sathip" id="stsat"></span>
         <p id="sttext"></p>
         <div class="schbtns"><button class="btn" id="sprev">← Anterior</button><button class="btn primary" id="snext">Siguiente →</button><button class="btn" id="splay">▶ Reproducir</button></div>
-        <button class="btn opgo" id="opgo" hidden>🩺 Operar en 3D (modo cirugía)</button>
+        <div class="opgos" id="opgos" hidden><button class="btn primary" id="dmgo">▶ Ver la cirugía paso a paso</button><button class="btn opgo" id="opgo">🩺 Practicar operando</button></div>
         <div class="opbox" id="opbox" hidden>
           <div class="opprog"><div class="opbar"><i id="opbar"></i></div><span id="opcount"></span></div>
           <h3 id="optitle"></h3>
           <p id="optext"></p>
           <div class="opfb" id="opfb" aria-live="polite"></div>
-          <div class="schbtns"><button class="btn" id="ophint">💡 Pista</button><button class="btn" id="opguide" aria-pressed="true">🎯 Guía visual</button><button class="btn" id="opreset">↺ Reiniciar</button><button class="btn" id="opexit">Salir</button></div>
+          <div class="schbtns dmonly"><button class="btn" id="dmprev">← Anterior</button><button class="btn primary" id="dmplay">⏸ Pausa</button><button class="btn" id="dmnext">Siguiente →</button><button class="btn" id="dmvoice" aria-pressed="false">🔊 Narración</button><button class="btn" id="dmexit">Salir</button></div>
+          <div class="dmsteps dmonly" id="dmsteps"></div>
+          <div class="schbtns oponly"><button class="btn" id="ophint">💡 Pista</button><button class="btn" id="opguide" aria-pressed="true">🎯 Guía visual</button><button class="btn" id="opreset">↺ Reiniciar</button><button class="btn" id="opexit">Salir</button></div>
         </div>
         <div class="toggles">
           <label><input type="checkbox" id="o-sat"> Color por saturación</label>
@@ -1957,7 +1966,7 @@ CC.forEach(c=>{const l=SCH.filter(p=>p.cc.includes(c.id));if(!l.length&&!ANATOV[
 let sch={p:SCH[0],i:0,timer:null,mode:store.get("sch_mode","cc"),cc:null};
 function stopPlay(){if(sch.timer){clearInterval(sch.timer);sch.timer=null;}$("#splay").textContent="▶ Reproducir";}
 function renderSch(){
-  if(!sch.op){const og=$("#opgo");if(og)og.hidden=!OPS[sch.p.id];}
+  if(!sch.op){const og=$("#opgos");if(og)og.hidden=!OPS[sch.p.id];}
   const P=sch.p, S=P.steps[sch.i];
   const ccm=sch.mode==="cc";document.body.classList.toggle("schcc",ccm);
   $("#smcc").setAttribute("aria-pressed",ccm);$("#smpr").setAttribute("aria-pressed",!ccm);
@@ -2021,10 +2030,10 @@ function opStates(op){const out=[];let s=JSON.parse(JSON.stringify(op.base));out
 let opTool=null,opGuide=store.get("op_guide",true);
 function opStart(){const op=OPS[sch.p.id];if(!op)return;const states=opStates(op);
   sch.op={op,states,i:0,st:states[0],err:0,hint:0,t0:Date.now(),done:false};stopPlay();opTool=null;
-  document.body.classList.add("opmode");$("#opbox").hidden=false;$("#opgo").hidden=true;$("#ophud").hidden=false;$("#optools").hidden=false;
+  document.body.classList.add("opmode");$("#opbox").hidden=false;$("#opgos").hidden=true;$("#ophud").hidden=false;$("#optools").hidden=false;
   if(!view3d) setView3d(true); else render3D();
   opRender(true);}
-function opExit(){if(!sch.op)return;sch.op=null;document.body.classList.remove("opmode");$("#opbox").hidden=true;$("#ophud").hidden=true;$("#optools").hidden=true;
+function opExit(){if(!sch.op)return;dmStop();sch.op=null;document.body.classList.remove("opmode","demo");$("#opbox").hidden=true;$("#ophud").hidden=true;$("#optools").hidden=true;
   if(T3){T3.onFrame=null;if(T3.opMk){T3.heart.remove(T3.opMk);T3.opMk=null;}}renderSch();}
 function opRender(first){const o=sch.op,N=o.op.tasks.length;
   $("#opbar").style.width=(o.i/N*100)+"%";$("#opcount").textContent=o.done?`${N}/${N} pasos`:`Paso ${o.i+1} de ${N}`;
@@ -2066,6 +2075,57 @@ $("#opguide").onclick=()=>{opGuide=!opGuide;store.set("op_guide",opGuide);$("#op
 $("#ophint").onclick=()=>{const o=sch.op;if(!o||o.done)return;o.hint++;const tk=o.op.tasks[o.i];const tn=OPTOOLS.find(x=>x[0]===tk.tool);
   if(!opGuide){opGuide=true;opMarker();$("#opguide").setAttribute("aria-pressed",true);}
   opFb("info",`Instrumento: ${tn[1]} ${tn[2]}. El sitio está marcado con el anillo amarillo.`);};
+
+/* ===== Demostración guiada: el sistema realiza y explica la cirugía ===== */
+let dmTimer=null,dmVoice=store.get("dm_voice",false),dmPlaying=true;
+function dmStop(){clearTimeout(dmTimer);dmTimer=null;try{speechSynthesis.cancel();}catch(e){}}
+function dmStart(){const op=OPS[sch.p.id];if(!op)return;const states=opStates(op);
+  sch.op={op,states,i:0,st:states[0],demo:true,done:false};stopPlay();dmPlaying=true;
+  document.body.classList.add("opmode","demo");$("#opbox").hidden=false;$("#opgos").hidden=true;$("#ophud").hidden=false;$("#optools").hidden=true;
+  $("#pname").innerHTML="Demostración: el sistema realiza la operación y explica cada paso. Podés girar el corazón en cualquier momento.";
+  if(!view3d) setView3d(true); else render3D();
+  setTimeout(()=>dmGo(0),900);}
+function dmToolSprite(tool,a,done){if(!T3||!a){done();return;}const tl=OPTOOLS.find(x=>x[0]===tool);
+  const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");g.font="88px system-ui,'Apple Color Emoji','Segoe UI Emoji'";g.textAlign="center";g.textBaseline="middle";g.fillText(tl?tl[1]:"•",64,70);
+  const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true}));sp.scale.set(.55,.55,1);sp.renderOrder=101;T3.heart.add(sp);
+  const from=a.clone().add(new T.Vector3(.9,.9,.9)),t0=performance.now(),D=RM?10:900;
+  const f=()=>{const u=Math.min(1,(performance.now()-t0)/D),e=1-Math.pow(1-u,3);sp.position.copy(from.clone().lerp(a,e));
+    if(u<1){requestAnimationFrame(f);return;}opBurst(a,true);setTimeout(()=>{T3.heart.remove(sp);done();},350);};f();}
+function dmGo(k){const o=sch.op;if(!o||!o.demo)return;dmStop();const N=o.op.tasks.length;
+  if(k>=N){o.i=N;o.done=true;o.st=o.states[N];build3D();dmRender();return;}
+  if(k<0)k=0;o.i=k;o.done=false;o.st=o.states[k];const tk=o.op.tasks[k];
+  build3D();if(tk.view&&T3){T3.rot.x=tk.view[0];T3.rot.y=tk.view[1];T3.rot.vx=T3.rot.vy=0;T3.rot.idle=0;}
+  o.phase=0;dmRender();
+  const step=()=>{if(!sch.op||sch.op.i!==k)return;const a=T3&&T3.anch?T3.anch[tk.a]:null;opMarkerAt(a);
+    dmTimer=setTimeout(()=>dmToolSprite(tk.tool,a,()=>{if(!sch.op||sch.op.i!==k)return;o.st=o.states[k+1];build3D();opMarkerAt(null);o.phase=1;dmRender();
+      const txt=tk.t+". "+tk.x+" "+tk.ok;const wait=Math.max(6500,txt.length*62);
+      dmSpeak(txt,()=>{if(dmPlaying&&sch.op&&sch.op.i===k)dmTimer=setTimeout(()=>dmGo(k+1),dmVoice?900:0);});
+      if(!dmVoice&&dmPlaying)dmTimer=setTimeout(()=>{if(sch.op&&sch.op.i===k)dmGo(k+1);},wait);}),700);};
+  setTimeout(step,T3?250:900);}
+function dmSpeak(txt,end){if(!dmVoice||!("speechSynthesis" in window)){return;}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="es-AR";u.rate=1.02;const v=speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.onend=end;speechSynthesis.speak(u);}catch(e){}}
+function opMarkerAt(a){if(!T3)return;if(T3.opMk){T3.heart.remove(T3.opMk);T3.opMk=null;}if(!a)return;
+  const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");g.strokeStyle="#ffd34d";g.lineWidth=9;g.beginPath();g.arc(64,64,48,0,7);g.stroke();
+  const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true}));sp.position.copy(a);sp.renderOrder=99;T3.heart.add(sp);T3.opMk=sp;
+  T3.onFrame=now=>{if(T3.opMk){const s=.32+.07*Math.sin(now/220);T3.opMk.scale.set(s,s,1);}};}
+function dmRender(){const o=sch.op,N=o.op.tasks.length;
+  $("#opbar").style.width=((o.done?N:o.i+(o.phase?1:0))/N*100)+"%";$("#opcount").textContent=o.done?"Operación completa":`Paso ${o.i+1} de ${N}`;
+  $("#dmplay").textContent=dmPlaying?"⏸ Pausa":"▶ Continuar";$("#dmvoice").setAttribute("aria-pressed",dmVoice);
+  $("#dmprev").disabled=o.i<=0;$("#dmnext").disabled=o.done;
+  $("#dmsteps").innerHTML=o.op.tasks.map((tk,j)=>`<button data-k="${j}" class="${j===o.i&&!o.done?"cur":j<o.i?"past":""}">${j<o.i||o.done?"✔":j+1+"."} ${esc(tk.t)}</button>`).join("");
+  const cur=$("#dmsteps .cur");if(cur)cur.scrollIntoView({block:"nearest"});
+  if(o.done){$("#optitle").textContent=o.op.n+": resultado";$("#optext").textContent=o.op.fin;$("#opinst").textContent="✔ Operación completa";
+    opFb("info","Podés repasar cualquier paso tocándolo en la lista, o practicar la operación vos mismo con 🩺 Practicar operando.");return;}
+  const tk=o.op.tasks[o.i],tl=OPTOOLS.find(x=>x[0]===tk.tool);
+  $("#optitle").textContent=tk.t;$("#optext").textContent=tk.x;$("#opinst").textContent=`${o.i+1}/${N} · ${tk.t} · ${tl[1]} ${tl[2]}`;
+  if(o.phase) opFb("ok","✔ "+tk.ok); else opFb("info",`Instrumento: ${tl[1]} ${tl[2]}`);}
+$("#dmgo").onclick=dmStart;
+$("#dmexit").onclick=opExit;
+$("#dmprev").onclick=()=>{const o=sch.op;if(o&&o.demo)dmGo((o.done?o.op.tasks.length:o.i)-1);};
+$("#dmnext").onclick=()=>{const o=sch.op;if(o&&o.demo)dmGo(o.i+1);};
+$("#dmplay").onclick=()=>{const o=sch.op;if(!o||!o.demo)return;dmPlaying=!dmPlaying;if(dmPlaying){if(o.done)dmGo(0);else dmGo(o.phase?o.i+1:o.i);}else{dmStop();}dmRender();};
+$("#dmvoice").onclick=()=>{dmVoice=!dmVoice;store.set("dm_voice",dmVoice);if(!dmVoice)try{speechSynthesis.cancel();}catch(e){}dmRender();};
+$("#dmsteps").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b&&sch.op&&sch.op.demo){dmPlaying=false;dmGo(+b.dataset.k);}});
 function schFor(cid){const k=p=>p.id==="anat-"+cid?2:(p.id===cid||p.cc[0]===cid)?1:0;return SCH.filter(p=>(p.cc||[]).includes(cid)).sort((a,b)=>k(b)-k(a));}
 $("#schcc").onchange=e=>{const c=e.target.value;const l=schFor(c);sch.cc=c;if(l.length)openSch(l[0].id,0);};
 $("#smcc").onclick=()=>{sch.mode="cc";store.set("sch_mode","cc");renderSch();};
@@ -2963,7 +3023,7 @@ function finishSim(){
 
 
 /* ---------- fuentes y autoría ---------- */
-const APP_VER="v33 · diciembre de 2026";
+const APP_VER="v34 · diciembre de 2026";
 const MOSS_REF="Shaddy RE, Penny DJ, Feltes TF, et al., eds. Moss & Adams' Heart Disease in Infants, Children, and Adolescents: Including the Fetus and Young Adult. 10.ª ed. Philadelphia: Wolters Kluwer; 2021 (©2022). ISBN 978-1-9751-1660-6.";
 function renderFuentes(){
   const caps={};
@@ -3037,7 +3097,7 @@ else if(window.matchMedia("(max-width:760px)").matches){ $("#v-cc").classList.re
 else { const rc=store.get("cc_recent",[]).find(x=>CC.some(c=>c.id===x)); openCC(rc||CC[0].id,true); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v33" defer></script>
+<script src="data/moss.js?v=v34" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
