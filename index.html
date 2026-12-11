@@ -1175,7 +1175,7 @@ function showView(v){
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
   showView(b.dataset.v);
   if(b.dataset.v==="cc"){ if(current) history.replaceState(null,"","#"+current); }
-  else if(b.dataset.v==="sc") history.replaceState(null,"","#esq-"+sch.p.id);
+  else if(b.dataset.v==="sc"){ if(current&&!(sch.p.cc||[]).includes(current)&&schFor(current).length){sch.cc=current;openSch(schFor(current)[0].id,0);} else {if(current&&(sch.p.cc||[]).includes(current))sch.cc=current;history.replaceState(null,"","#esq-"+sch.p.id);renderSch();} }
   else if(b.dataset.v==="uci"){history.replaceState(null,"","#uci");renderUCI();}
   else if(b.dataset.v==="src"){history.replaceState(null,"","#fuentes");renderFuentes();}
   else history.replaceState(null,"","#"+(b.dataset.v==="pr"?"procedimientos":"estudiar"));
@@ -3069,7 +3069,7 @@ function finishSim(){
 
 
 /* ---------- fuentes y autoría ---------- */
-const APP_VER="v38 · diciembre de 2026";
+const APP_VER="v39 · diciembre de 2026";
 const MOSS_REF="Shaddy RE, Penny DJ, Feltes TF, et al., eds. Moss & Adams' Heart Disease in Infants, Children, and Adolescents: Including the Fetus and Young Adult. 10.ª ed. Philadelphia: Wolters Kluwer; 2021 (©2022). ISBN 978-1-9751-1660-6.";
 function renderFuentes(){
   const caps={};
@@ -3143,7 +3143,7 @@ else if(window.matchMedia("(max-width:760px)").matches){ $("#v-cc").classList.re
 else { const rc=store.get("cc_recent",[]).find(x=>CC.some(c=>c.id===x)); openCC(rc||CC[0].id,true); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v38" defer></script>
+<script src="data/moss.js?v=v39" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
