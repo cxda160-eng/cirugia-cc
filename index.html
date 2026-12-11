@@ -2355,6 +2355,13 @@ function build3D(){
   const raa=reg(new T.Mesh(blob(-0.3,1.32,0.55,0.3,0.17,0.2),CH.ra.material),"Orejuela derecha","ad");
   const laa=reg(new T.Mesh(blob(1.08,1.12,0.02,0.27,0.15,0.17),CH.la.material),"Orejuela izquierda","ai");
   raa.renderOrder=laa.renderOrder=1;
+  if(R){ // atrios unidos: techo y septum interauricular, base sobre el surco AV
+    const atMat=chMat(0);
+    const roof=reg(new T.Mesh(blob(0.0,0.82,-0.3,0.95,0.48,0.45,{noise:.06}),atMat),"Aurículas (techo y septum interauricular)","ai");roof.renderOrder=1;
+    const base=reg(new T.Mesh(blob(-0.02,0.26,-0.04,1.08,0.36,0.7,{noise:.05}),atMat),"Base auricular sobre el surco auriculoventricular","ad");base.renderOrder=1;
+    CH.ra.geometry.dispose();CH.ra.geometry=blob(-0.68,0.7,0.06,0.6,0.66,0.55,{noise:.07});
+    CH.la.geometry.dispose();CH.la.geometry=blob(0.6,0.78,-0.48,0.64,0.54,0.5,{noise:.07});
+  }
   if(!R)for(const k in CH){const b=new T.Mesh(CH[k].geometry,new T.MeshBasicMaterial({color:CH[k].material.color,transparent:true,opacity:.1,side:T.BackSide,depthWrite:false}));G.add(b);
     addRim(CH[k],CH[k].material.color.clone().lerp(new T.Color(0xffffff),.5),.5,2.4);}
   // miocardio ventricular
@@ -3034,7 +3041,7 @@ function finishSim(){
 
 
 /* ---------- fuentes y autoría ---------- */
-const APP_VER="v35 · diciembre de 2026";
+const APP_VER="v36 · diciembre de 2026";
 const MOSS_REF="Shaddy RE, Penny DJ, Feltes TF, et al., eds. Moss & Adams' Heart Disease in Infants, Children, and Adolescents: Including the Fetus and Young Adult. 10.ª ed. Philadelphia: Wolters Kluwer; 2021 (©2022). ISBN 978-1-9751-1660-6.";
 function renderFuentes(){
   const caps={};
@@ -3108,7 +3115,7 @@ else if(window.matchMedia("(max-width:760px)").matches){ $("#v-cc").classList.re
 else { const rc=store.get("cc_recent",[]).find(x=>CC.some(c=>c.id===x)); openCC(rc||CC[0].id,true); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v35" defer></script>
+<script src="data/moss.js?v=v36" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
