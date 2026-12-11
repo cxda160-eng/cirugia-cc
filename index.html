@@ -1967,7 +1967,7 @@ CC.forEach(c=>{const l=SCH.filter(p=>p.cc.includes(c.id));if(!l.length&&!ANATOV[
 let sch={p:SCH[0],i:0,timer:null,mode:store.get("sch_mode","cc"),cc:null};
 function stopPlay(){if(sch.timer){clearInterval(sch.timer);sch.timer=null;}$("#splay").textContent="▶ Reproducir";}
 function renderSch(){
-  if(!sch.op){const og=$("#opgos");if(og)og.hidden=!OPS[sch.p.id];}
+  if(!sch.op){const og=$("#opgos");if(og){og.hidden=!dmAvail(sch.p);$("#opgo").hidden=!OPS[sch.p.id];$("#dmgo").textContent=sch.p.id.startsWith("anat-")?"▶ Explicar la fisiología paso a paso":"▶ Ver la cirugía paso a paso";}}
   const P=sch.p, S=P.steps[sch.i];
   const ccm=sch.mode==="cc";document.body.classList.toggle("schcc",ccm);
   $("#smcc").setAttribute("aria-pressed",ccm);$("#smpr").setAttribute("aria-pressed",!ccm);
@@ -2003,7 +2003,7 @@ function statHTML(list){return list.length?`<div class="statlist">${list.map(([n
 $("#schsel").onchange=e=>openSch(e.target.value,0);
 
 /* ===== Modo cirugía 3D (interactivo) ===== */
-const OPTOOLS=[["bis","🔪","Bisturí"],["tij","✂️","Tijera"],["can","💉","Cánula"],["clamp","🗜️","Clamp"],["lig","🧵","Ligadura"],["pinza","🤏","Pinza"],["sut","🪡","Sutura"],["parche","🩹","Parche"]];
+const OPTOOLS=[["cat","🎈","Catéter"],["bis","🔪","Bisturí"],["tij","✂️","Tijera"],["can","💉","Cánula"],["clamp","🗜️","Clamp"],["lig","🧵","Ligadura"],["pinza","🤏","Pinza"],["sut","🪡","Sutura"],["parche","🩹","Parche"]];
 const OPS={switch:{n:"Switch arterial (Jatene)",
  base:{anat:"tga",cia:2,dap:1,cor:1,col:{ad:"M",vd:"M",ao:"M",ai:"O",vi:"O",pa:"O"}},
  tasks:[
@@ -2080,10 +2080,34 @@ $("#ophint").onclick=()=>{const o=sch.op;if(!o||o.done)return;o.hint++;const tk=
 /* ===== Demostración guiada: el sistema realiza y explica la cirugía ===== */
 let dmTimer=null,dmVoice=store.get("dm_voice",false),dmPlaying=true;
 function dmStop(){clearTimeout(dmTimer);dmTimer=null;try{speechSynthesis.cancel();}catch(e){}}
-function dmStart(){const op=OPS[sch.p.id];if(!op)return;const states=opStates(op);
+function dmAvail(p){return !!OPS[p.id]||p.id.startsWith("anat-")||p.steps.length>=2;}
+function physOp(p){const cid=p.cc[0],c=CC.find(x=>x.id===cid)||{n:p.n,res:"",pe:[]},S=p.steps[0],st=S.st;
+  const sent=(s,n)=>{const m=(s||"").match(/[^.!?]+[.!?]+/g)||[s||""];return m.slice(0,n).join(" ").trim();};
+  let fis="";const M=(typeof MOSS!=="undefined")&&MOSS[cid];
+  if(M){const sec=M.sec.find(s=>/fisiopat|hemodin|fisiolog/i.test(s.t))||M.sec.find(s=>/clínic|presentaci/i.test(s.t));if(sec)fis=sec.p.slice(0,2).join(" ");}
+  if(!fis)fis=(c.pe||[]).slice(0,2).join(" ");
+  const base=Object.assign({},st);
+  const s1=Object.assign({},base,{hi:[],xray:0,optOv:{sat:false,flow:false}}),s2=Object.assign({},base,{xray:1,optOv:{sat:false,flow:false}}),
+        s3=Object.assign({},base,{xray:1,optOv:{sat:true,flow:true}}),s4=Object.assign({},base,{xray:1,optOv:{sat:true,flow:true}});
+  const tasks=[{t:"Anatomía: "+c.n,x:sent(c.res,2)||S.x,ok:"",tool:null,a:"hi"},
+    {t:"La lesión",x:S.x,ok:"",tool:null,a:"hi"},
+    {t:"Flujo y saturaciones",x:(S.sat?S.sat+". ":"")+"Rojo: sangre oxigenada · azul: desaturada · violeta: mezcla. Los puntos luminosos muestran el sentido del flujo.",ok:"",tool:null,a:"hi"},
+    {t:"Repercusión clínica",x:fis||"Ver la ficha de la cardiopatía.",ok:"",tool:null,a:"hi"}];
+  return {n:"Fisiología: "+c.n,tasks,states:[s1,s1,s2,s3,s4],fin:"Para ver cómo se corrige, elegí uno de sus esquemas quirúrgicos en la lista.",phys:true};}
+function dmTool(s){const x=(s.t+" "+s.x).toLowerCase();
+  if(/septostom|balón|balon|valvuloplast|dispositivo|stent|percut|catéter|cateter|coil|rashkind|angioplast|hemodinamia/.test(x))return "cat";
+  if(/parche/.test(x))return "parche";if(/banding|cerclaje|ligadura|ligar|liga /.test(x))return "lig";
+  if(/sección|seccion|resec|incisi/.test(x))return "tij";return "sut";}
+function genOp(p){const S=p.steps;const tasks=[{t:S[0].t,x:S[0].x,ok:S[0].sat||"",tool:null,a:"hi"}].concat(S.slice(1).map(s=>({t:s.t,x:s.x,ok:s.sat||"",tool:dmTool(s),a:"hi"})));
+  const states=[S[0].st,S[0].st].concat(S.slice(1).map(s=>s.st));
+  return {n:p.n,tasks,states,fin:(S[S.length-1].sat?S[S.length-1].sat+". ":"")+"Repasá cualquier paso tocándolo en la lista.",gen:true};}
+function hiAnchor(){if(!T3||!T3.group)return null;const ids=new Set((sch.op.st.hi)||[]);const box=new T.Box3();let n=0;
+  T3.group.children.forEach(m=>{if(m.isMesh&&ids.has(m.userData.id)){m.updateMatrix();m.geometry.computeBoundingBox();const b=m.geometry.boundingBox.clone().applyMatrix4(m.matrix);box.union(b);n++;}});
+  return n?box.getCenter(new T.Vector3()):new T.Vector3(0,0.4,0.7);}
+function dmStart(){const op=OPS[sch.p.id]||(sch.p.id.startsWith("anat-")?physOp(sch.p):genOp(sch.p));const states=op.states||opStates(op);
   sch.op={op,states,i:0,st:states[0],demo:true,done:false};stopPlay();dmPlaying=true;
   document.body.classList.add("opmode","demo");$("#opbox").hidden=false;$("#opgos").hidden=true;$("#ophud").hidden=false;$("#optools").hidden=true;
-  $("#pname").innerHTML="Demostración: el sistema realiza la operación y explica cada paso. Podés girar el corazón en cualquier momento.";
+  $("#pname").innerHTML=op.phys?"Explicación guiada de la fisiología: anatomía, lesión, flujo y repercusión. Podés girar el corazón en cualquier momento.":"Demostración: el sistema realiza la operación y explica cada paso. Podés girar el corazón en cualquier momento.";
   if(!view3d) setView3d(true); else render3D();
   setTimeout(()=>dmGo(0),900);}
 function dmToolSprite(tool,a,done){if(!T3||!a){done();return;}const tl=OPTOOLS.find(x=>x[0]===tool);
@@ -2097,7 +2121,11 @@ function dmGo(k){const o=sch.op;if(!o||!o.demo)return;dmStop();const N=o.op.task
   if(k<0)k=0;o.i=k;o.done=false;o.st=o.states[k];const tk=o.op.tasks[k];
   build3D();if(tk.view&&T3){T3.rot.x=tk.view[0];T3.rot.y=tk.view[1];T3.rot.vx=T3.rot.vy=0;T3.rot.idle=0;}
   o.phase=0;dmRender();
-  const step=()=>{if(!sch.op||sch.op.i!==k)return;const a=T3&&T3.anch?T3.anch[tk.a]:null;opMarkerAt(a);
+  const step=()=>{if(!sch.op||sch.op.i!==k)return;let a=null;
+    if(tk.a==="hi"){if(T3){o.st=o.states[k+1];build3D();a=hiAnchor();o.st=o.states[k];build3D();}}else a=T3&&T3.anch?T3.anch[tk.a]:null;
+    if(!tk.tool){o.st=o.states[k+1];o.phase=1;build3D();dmRender();const txt=tk.t+". "+tk.x;dmSpeak(txt,()=>{if(dmPlaying&&sch.op&&sch.op.i===k)dmTimer=setTimeout(()=>dmGo(k+1),900);});
+      if(!dmVoice&&dmPlaying)dmTimer=setTimeout(()=>{if(sch.op&&sch.op.i===k)dmGo(k+1);},Math.max(6500,txt.length*62));return;}
+    opMarkerAt(a);
     dmTimer=setTimeout(()=>dmToolSprite(tk.tool,a,()=>{if(!sch.op||sch.op.i!==k)return;o.st=o.states[k+1];build3D();opMarkerAt(null);o.phase=1;dmRender();
       const txt=tk.t+". "+tk.x+" "+tk.ok;const wait=Math.max(6500,txt.length*62);
       dmSpeak(txt,()=>{if(dmPlaying&&sch.op&&sch.op.i===k)dmTimer=setTimeout(()=>dmGo(k+1),dmVoice?900:0);});
@@ -2118,8 +2146,9 @@ function dmRender(){const o=sch.op,N=o.op.tasks.length;
   if(o.done){$("#optitle").textContent=o.op.n+": resultado";$("#optext").textContent=o.op.fin;$("#opinst").textContent="✔ Operación completa";
     opFb("info","Podés repasar cualquier paso tocándolo en la lista, o practicar la operación vos mismo con 🩺 Practicar operando.");return;}
   const tk=o.op.tasks[o.i],tl=OPTOOLS.find(x=>x[0]===tk.tool);
-  $("#optitle").textContent=tk.t;$("#optext").textContent=tk.x;$("#opinst").textContent=`${o.i+1}/${N} · ${tk.t} · ${tl[1]} ${tl[2]}`;
-  if(o.phase) opFb("ok","✔ "+tk.ok); else opFb("info",`Instrumento: ${tl[1]} ${tl[2]}`);}
+  $("#optitle").textContent=tk.t;$("#optext").textContent=tk.x;$("#opinst").textContent=`${o.i+1}/${N} · ${tk.t}`+(tl?` · ${tl[1]} ${tl[2]}`:"");
+  if(!tl){opFb("info",o.op.phys?["Vista exterior del corazón.","El corazón se vuelve transparente para mostrar la lesión.","Colores por saturación y flujo animado.","Consecuencias de la fisiopatología."][Math.min(3,o.i)]:(tk.ok?tk.ok+". ":"")+"Punto de partida: anatomía antes del procedimiento.");return;}
+  if(o.phase) opFb("ok","✔ "+(tk.ok||"Paso completado")); else opFb("info",`Instrumento: ${tl[1]} ${tl[2]}`);}
 $("#dmgo").onclick=dmStart;
 $("#dmexit").onclick=opExit;
 $("#dmprev").onclick=()=>{const o=sch.op;if(o&&o.demo)dmGo((o.done?o.op.tasks.length:o.i)-1);};
@@ -2265,7 +2294,7 @@ function build3D(){
   const st=sch.op?sch.op.st:sch.p.steps[sch.i].st;
   if(T3.group){T3.heart.remove(T3.group);T3.group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map&&o.material.map!==T3.glowTex)o.material.map.dispose();o.material.dispose();}});}
   const G=new T.Group();T3.group=G;T3.heart.add(G);T3.pick=[];T3.hls=[];T3.flows=[];
-  const hi=new Set(st.hi||[]), o=schOpt;
+  const hi=new Set(st.hi||[]), o=Object.assign({},schOpt,st.optOv||{});
   const col=Object.assign({ad:"D",ai:"O",vd:"D",vi:"O",pa:"D",ao:"O",vcs:"D",vci:"D",pv:"O",cia:"M",civ:"M",dap:"M"},st.col||{});
   if(!col.desc)col.desc=col.ao;
   const R=!!o.real, INT=["cia","civ","tv","mv","avsd","patch","ciaPatch","tvpatch","dilv","ad","ai","vd","vi","baffle","tunnel","ebs","plic","sept","mvs","ciaD"];
@@ -2287,7 +2316,7 @@ function build3D(){
       p.setXYZ(i,cx+x*rx,cy+y*ry,cz+z*rz);}
     g.computeVertexNormals();return g;
   }
-  const chMat=hex=>R?new T.MeshPhysicalMaterial({color:0x9e4652,roughness:.42,clearcoat:.75,clearcoatRoughness:.25,sheen:.8,sheenColor:new T.Color(0xffb0bc),bumpMap:T3.bump,bumpScale:2.6,envMapIntensity:1,transparent:xr,opacity:xr?.4:1,depthWrite:!xr,emissive:new T.Color(0),emissiveIntensity:0})
+  const chMat=hex=>(R&&!(o.sat&&xr))?new T.MeshPhysicalMaterial({color:0x9e4652,roughness:.42,clearcoat:.75,clearcoatRoughness:.25,sheen:.8,sheenColor:new T.Color(0xffb0bc),bumpMap:T3.bump,bumpScale:2.6,envMapIntensity:1,transparent:xr,opacity:xr?.4:1,depthWrite:!xr,emissive:new T.Color(0),emissiveIntensity:0})
     :new T.MeshPhysicalMaterial({color:hex,roughness:.34,clearcoat:.85,clearcoatRoughness:.18,sheen:.7,sheenColor:new T.Color(0xffd0d8),bumpMap:T3.bump,bumpScale:1.4,envMapIntensity:.9,transparent:true,opacity:.6,depthWrite:false,emissive:new T.Color(0),emissiveIntensity:0});
   const vMat=(hex,op=.92)=>new T.MeshPhysicalMaterial({color:hex,roughness:.3,clearcoat:.9,clearcoatRoughness:.15,sheen:.45,sheenColor:new T.Color(0xffe0e6),bumpMap:T3.bumpV,bumpScale:.8,envMapIntensity:1,transparent:op<1,opacity:op,depthWrite:op>=.9,emissive:new T.Color(0),emissiveIntensity:0});
   // halo de Fresnel: bordes luminosos que dan volumen a las estructuras translúcidas
@@ -2303,7 +2332,7 @@ function build3D(){
 
   // vaso: tubo por puntos; opciones: graft, narrow {p,r,k}, flow, wire
   function vessel(id,name,pts,r,hex,op={}){
-    if(R&&!op.mat&&!op.wire&&!op.graft&&hex!==0){if(REALV[id]!==undefined)hex=REALV[id];if(!op.op)op=Object.assign({},op,{op:1});}
+    if(R&&!op.mat&&!op.wire&&!op.graft&&hex!==0){if(REALV[id]!==undefined&&!(o.sat&&xr))hex=REALV[id];if(!op.op)op=Object.assign({},op,{op:1});}
     if((st.fade||[]).includes(id)&&!op.mat&&!op.wire){op=Object.assign({},op,{op:.26});}
     const curve=new T.CatmullRomCurve3(pts.map(V3),false,"centripetal");
     const len=curve.getLength(), segs=Math.max(24,Math.round(len*40)), RS=20;
@@ -3041,7 +3070,7 @@ function finishSim(){
 
 
 /* ---------- fuentes y autoría ---------- */
-const APP_VER="v36 · diciembre de 2026";
+const APP_VER="v37 · diciembre de 2026";
 const MOSS_REF="Shaddy RE, Penny DJ, Feltes TF, et al., eds. Moss & Adams' Heart Disease in Infants, Children, and Adolescents: Including the Fetus and Young Adult. 10.ª ed. Philadelphia: Wolters Kluwer; 2021 (©2022). ISBN 978-1-9751-1660-6.";
 function renderFuentes(){
   const caps={};
@@ -3115,7 +3144,7 @@ else if(window.matchMedia("(max-width:760px)").matches){ $("#v-cc").classList.re
 else { const rc=store.get("cc_recent",[]).find(x=>CC.some(c=>c.id===x)); openCC(rc||CC[0].id,true); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v36" defer></script>
+<script src="data/moss.js?v=v37" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
