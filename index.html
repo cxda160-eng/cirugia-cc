@@ -497,7 +497,7 @@ body.fsopen{overflow:hidden}
           <h3 id="optitle"></h3>
           <p id="optext"></p>
           <div class="opfb" id="opfb" aria-live="polite"></div>
-          <div class="schbtns dmonly"><button class="btn" id="dmprev">← Anterior</button><button class="btn primary" id="dmplay">⏸ Pausa</button><button class="btn" id="dmnext">Siguiente →</button><button class="btn" id="dmvoice" aria-pressed="false">🔊 Narración</button><button class="btn" id="dmexit">Salir</button></div>
+          <div class="schbtns dmonly"><button class="btn" id="dmprev">← Anterior</button><button class="btn primary" id="dmplay">⏸ Pausa</button><button class="btn" id="dmnext">Siguiente →</button><button class="btn" id="dmexit">Salir</button></div>
           <div class="dmsteps dmonly" id="dmsteps"></div>
           <div class="schbtns oponly"><button class="btn" id="ophint">💡 Pista</button><button class="btn" id="opguide" aria-pressed="true">🎯 Guía visual</button><button class="btn" id="opreset">↺ Reiniciar</button><button class="btn" id="opexit">Salir</button></div>
         </div>
@@ -2078,7 +2078,7 @@ $("#ophint").onclick=()=>{const o=sch.op;if(!o||o.done)return;o.hint++;const tk=
   opFb("info",`Instrumento: ${tn[1]} ${tn[2]}. El sitio está marcado con el anillo amarillo.`);};
 
 /* ===== Demostración guiada: el sistema realiza y explica la cirugía ===== */
-let dmTimer=null,dmVoice=store.get("dm_voice",false),dmPlaying=true;
+let dmTimer=null,dmVoice=false,dmPlaying=true;
 function dmStop(){clearTimeout(dmTimer);dmTimer=null;try{speechSynthesis.cancel();}catch(e){}}
 function dmAvail(p){return !!OPS[p.id]||p.id.startsWith("anat-")||p.steps.length>=2;}
 function physOp(p){const cid=p.cc[0],c=CC.find(x=>x.id===cid)||{n:p.n,res:"",pe:[]},S=p.steps[0],st=S.st;
@@ -2139,7 +2139,7 @@ function opMarkerAt(a){if(!T3)return;if(T3.opMk){T3.heart.remove(T3.opMk);T3.opM
   T3.onFrame=now=>{if(T3.opMk){const s=.32+.07*Math.sin(now/220);T3.opMk.scale.set(s,s,1);}};}
 function dmRender(){const o=sch.op,N=o.op.tasks.length;
   $("#opbar").style.width=((o.done?N:o.i+(o.phase?1:0))/N*100)+"%";$("#opcount").textContent=o.done?"Operación completa":`Paso ${o.i+1} de ${N}`;
-  $("#dmplay").textContent=dmPlaying?"⏸ Pausa":"▶ Continuar";$("#dmvoice").setAttribute("aria-pressed",dmVoice);
+  $("#dmplay").textContent=dmPlaying?"⏸ Pausa":"▶ Continuar";
   $("#dmprev").disabled=o.i<=0;$("#dmnext").disabled=o.done;
   $("#dmsteps").innerHTML=o.op.tasks.map((tk,j)=>`<button data-k="${j}" class="${j===o.i&&!o.done?"cur":j<o.i?"past":""}">${j<o.i||o.done?"✔":j+1+"."} ${esc(tk.t)}</button>`).join("");
   const cur=$("#dmsteps .cur");if(cur)cur.scrollIntoView({block:"nearest"});
@@ -2154,7 +2154,6 @@ $("#dmexit").onclick=opExit;
 $("#dmprev").onclick=()=>{const o=sch.op;if(o&&o.demo)dmGo((o.done?o.op.tasks.length:o.i)-1);};
 $("#dmnext").onclick=()=>{const o=sch.op;if(o&&o.demo)dmGo(o.i+1);};
 $("#dmplay").onclick=()=>{const o=sch.op;if(!o||!o.demo)return;dmPlaying=!dmPlaying;if(dmPlaying){if(o.done)dmGo(0);else dmGo(o.phase?o.i+1:o.i);}else{dmStop();}dmRender();};
-$("#dmvoice").onclick=()=>{dmVoice=!dmVoice;store.set("dm_voice",dmVoice);if(!dmVoice)try{speechSynthesis.cancel();}catch(e){}dmRender();};
 $("#dmsteps").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b&&sch.op&&sch.op.demo){dmPlaying=false;dmGo(+b.dataset.k);}});
 function schFor(cid){const k=p=>p.id==="anat-"+cid?2:(p.id===cid||p.cc[0]===cid)?1:0;return SCH.filter(p=>(p.cc||[]).includes(cid)).sort((a,b)=>k(b)-k(a));}
 $("#schcc").onchange=e=>{const c=e.target.value;const l=schFor(c);sch.cc=c;if(l.length)openSch(l[0].id,0);};
@@ -3070,7 +3069,7 @@ function finishSim(){
 
 
 /* ---------- fuentes y autoría ---------- */
-const APP_VER="v37 · diciembre de 2026";
+const APP_VER="v38 · diciembre de 2026";
 const MOSS_REF="Shaddy RE, Penny DJ, Feltes TF, et al., eds. Moss & Adams' Heart Disease in Infants, Children, and Adolescents: Including the Fetus and Young Adult. 10.ª ed. Philadelphia: Wolters Kluwer; 2021 (©2022). ISBN 978-1-9751-1660-6.";
 function renderFuentes(){
   const caps={};
@@ -3144,7 +3143,7 @@ else if(window.matchMedia("(max-width:760px)").matches){ $("#v-cc").classList.re
 else { const rc=store.get("cc_recent",[]).find(x=>CC.some(c=>c.id===x)); openCC(rc||CC[0].id,true); }
 window.addEventListener("hashchange",route);
 </script>
-<script src="data/moss.js?v=v37" defer></script>
+<script src="data/moss.js?v=v38" defer></script>
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(r=>r.update()).catch(()=>{})})}</script>
 </body>
 </html>
