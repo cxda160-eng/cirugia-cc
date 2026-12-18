@@ -1,9 +1,9 @@
 // Cirugía en Cardiopatías Congénitas - funcionamiento sin conexión
 // Cambiá VERSION cada vez que actualices index.html para que los celulares bajen la versión nueva.
-const VERSION = "v41";
+const VERSION = "v42";
 const CACHE = "cirugia-cc-" + VERSION;
-const CORE = ["./", "./index.html", "./lib/three.module.min.js", "./manifest.webmanifest", "./data/moss.js?v=v41",
-  "./eco/index.html?v=v41", "./eco/ccmap.js", "./eco/data1.js", "./eco/data2.js", "./eco/data3.js", "./eco/data4.js", "./eco/data5.js", "./eco/data6.js", "./eco/views.js", "./eco/ecg.js", "./eco/app.js",
+const CORE = ["./", "./index.html", "./lib/three.module.min.js", "./manifest.webmanifest", "./data/moss.js?v=v42",
+  "./eco/index.html?v=v42", "./eco/ccmap.js", "./eco/data1.js", "./eco/data2.js", "./eco/data3.js", "./eco/data4.js", "./eco/data5.js", "./eco/data6.js", "./eco/views.js", "./eco/ecg.js", "./eco/app.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/icon-maskable-512.png",
   "./fonts/ibm-plex-sans-latin-400-normal.woff2", "./fonts/ibm-plex-sans-latin-400-italic.woff2", "./fonts/ibm-plex-sans-latin-500-normal.woff2", "./fonts/ibm-plex-sans-latin-600-normal.woff2",
   "./fonts/ibm-plex-sans-condensed-latin-500-normal.woff2", "./fonts/ibm-plex-sans-condensed-latin-600-normal.woff2", "./fonts/ibm-plex-sans-condensed-latin-700-normal.woff2"];

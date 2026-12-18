@@ -102,7 +102,11 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <div id="modal" hidden><div class="mcard"><button id="mclose" aria-label="Cerrar">×</button><div id="mbody"></div></div></div>
 <script src="data1.js"></script><script src="data2.js"></script><script src="data3.js"></script><script src="data4.js"></script><script src="data5.js"></script><script src="data6.js"></script><script src="views.js"></script><script src="ecg.js"></script><script src="app.js"></script>
 <script src="ccmap.js"></script><script>
-if(document.documentElement.classList.contains("emb")&&window.CCMAP){const _rc=renderCP;renderCP=function(id){_rc(id);const m=CCMAP[id],d=document.getElementById("cp-detail");if(!m||!d)return;const h2=d.querySelector("h2");const b=document.createElement("button");b.className="ccl";b.textContent="🔪 Ver cirugía: "+m[1]+" →";b.onclick=()=>parent.postMessage({ccOpen:m[0]},"*");(h2||d.firstChild).after(b);};route();}
+if(document.documentElement.classList.contains("emb")&&window.CCMAP){
+const KEEP=/eco|ecg|imagen|rx|radiogr|doppler|fetal|cateter|electro|diagn/i;
+for(const id in CCMAP){const mo=typeof MOSSECO!=="undefined"&&MOSSECO[id];if(mo){const k=mo.sec.filter(s=>KEEP.test(s.t));if(k.length&&k.length<mo.sec.length){mo.sec=k;mo.trim=1;}}}
+const _rc=renderCP;renderCP=function(id){_rc(id);const m=CCMAP[id],d=document.getElementById("cp-detail");if(!m||!d)return;const go=()=>parent.postMessage({ccOpen:m[0]},"*");const h2=d.querySelector("h2");const b=document.createElement("button");b.className="ccl";b.textContent="🔪 Ver cirugía: "+m[1]+" →";b.onclick=go;(h2||d.firstChild).after(b);
+const mc=d.querySelector(".moss");if(mc&&MOSSECO[id]&&MOSSECO[id].trim){const p=document.createElement("p");p.className="muted";p.style.fontSize="13.5px";p.innerHTML="Acá se muestran solo las secciones de diagnóstico, ECG e imágenes. El resto del capítulo (epidemiología, anatomía, historia natural, tratamiento) está en la ficha de cirugía. ";const a=document.createElement("button");a.className="ccl";a.style.margin="6px 0 0";a.textContent="Ver capítulo completo →";a.onclick=go;p.appendChild(a);mc.appendChild(p);}};route();}
 </script>
 
 </body>
